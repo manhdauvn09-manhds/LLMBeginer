@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 48 — Chốt cấu hình cuối: chạy cấu hình thắng + đo VMLU và năng lượng</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.75;font-size:16.5px;}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:27px;line-height:1.3;margin:8px 0 6px;}
+h2{font-size:21px;color:var(--gold);margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px;}
+h3{font-size:18px;color:var(--cyan);margin:22px 0 6px;}
+p{margin:10px 0;}
+.sub{color:var(--muted);}
+.hero{width:100%;border-radius:14px;border:1px solid var(--line);margin:14px 0 6px;}
+.cap{color:var(--muted);font-size:14px;text-align:center;margin:0 0 14px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;}
+.card.energy{border-left:5px solid var(--gold);background:#1a1607;}
+.warn{border-left:5px solid var(--red);background:#2a1218;}
+.good{border-left:5px solid var(--green);background:#0f2233;}
+.formula{background:#0a1428;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;text-align:center;font-size:19px;overflow-x:auto;}
+.formula small{display:block;font-size:14px;color:var(--muted);margin-top:6px;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;}
+th{background:#16224a;color:var(--gold);}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;}
+ul,ol{margin:8px 0 8px 22px;padding:0;}
+li{margin:6px 0;}
+code{background:#1a2447;padding:2px 7px;border-radius:6px;font-size:15px;}
+a{color:var(--cyan);}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;text-decoration:none;margin:10px 8px 0 0;}
+.tag{display:inline-block;background:#1a2447;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13.5px;color:var(--muted);margin:2px 4px 2px 0;}
+svg{display:block;margin:14px auto;max-width:100%;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="sub">Phase 2 — Đề tài Tiny Vietnamese LM • Ngày 48 / 60 • Nhóm ngày 45–53: thí nghiệm</p>
+<h1>Ngày 48 — Chốt cấu hình cuối: chạy cấu hình thắng + đo VMLU và năng lượng</h1>
+<p class="sub">Advisor buổi sáng — đọc ~15 phút, nhiệm vụ chạy cấu hình cuối thật vào buổi lab tối nay. E4 tối qua (Day 47) là ô cuối cùng của ma trận E0–E5: ba cấu hình A, B, C đã leo dọc biên Chinchilla, bảng so sánh đã có chỗ điền. Hôm nay là ngày bản lề của cả đề tài: <b>chốt cấu hình cuối</b> — bản mô hình duy nhất được mang đi đo đạc, viết báo cáo và bảo vệ — rồi đo nó bằng hai thước đo mà PPL một mình không trả lời được: <b>VMLU</b> (mô hình có thật sự biết tiếng Việt không) và <b>năng lượng</b> (mỗi token tốn bao nhiêu điện).</p>
+<img class="hero" src="img/hero48.webp" alt="Mô hình nhỏ được đo bằng bài trắc nghiệm VMLU và đồng hồ năng lượng">
+<p class="cap">Chốt xong cấu hình cuối, đề tài có một "bản đóng băng" duy nhất để đo — VMLU đo trí tuệ, đồng hồ đo cái giá phải trả.</p>
+
+<div class="card">
+🎯 <b>Mục tiêu buổi học</b>
+<ul>
+<li><b>Chốt được cấu hình cuối</b> từ bảng E4 bằng ba tiêu chí đã khóa ở Day 47 — không chốt bằng cảm tính, không chốt khi số liệu chưa đủ.</li>
+<li><b>Hiểu "bản đóng băng" (freeze):</b> sau khi chốt, N, D, epoch, tokenizer, kiến trúc và seed không đổi nữa — mọi đo đạc sau này đo đúng một bản duy nhất.</li>
+<li><b>Đo VMLU đúng cách:</b> mẫu 200 câu trên checkpoint cấu hình cuối, cùng prompt format, và đọc kết quả kèm khoảng tin cậy — mẫu nhỏ thì không kết luận to.</li>
+<li><b>Đo năng lượng đúng cách:</b> ghi đủ tokens/s, MFU, kWh và joules/token cho cả huấn luyện lẫn suy luận, rồi tính PPL/kWh cho cấu hình cuối.</li>
+</ul>
+<p>⏱️ Ước lượng: §1 chốt cấu hình ~4 phút • §2 đo VMLU ~4 phút • §3 đo năng lượng ~4 phút • §4 thiết kế + nhiệm vụ ~3 phút.</p>
+</div>
+
+<h2>Bối cảnh — ma trận đã đóng, giờ là lúc chọn một bản duy nhất</h2>
+<p>Ma trận E0–E5 đã chạy xong theo thứ tự đã khóa ở Day 41: E0 baseline, E1 chốt dữ liệu sạch, E2 chốt tokenizer, E5 đo dao động seed, E3 chốt hình dạng kiến trúc, E4 leo dọc biên Chinchilla. Mỗi ô trả lời đúng một câu hỏi, và không ô nào được chạy lại "cho đẹp hơn" — chạy lại có chọn lọc là gian lận chọn lọc (Day 45). Bây giờ cả sáu ô gộp lại thành một bảng duy nhất, và bảng đó chỉ còn một việc: <b>chỉ ra cấu hình nào thắng</b>.</p>
+<p>Nhưng "thắng" ở đây không có nghĩa là PPL thấp nhất. Day 47 đã khóa ba tiêu chí xếp theo thứ tự: (1) PPL có vượt ngưỡng nhiễu của E5 không; (2) chi phí cho mỗi điểm PPL có chấp nhận được không; (3) chi phí suy luận tương lai — A rẻ hơn C khoảng 4,3 lần ở 10 tỉ token suy luận (Day 35). Ba tiêu chí này là hợp đồng đã ký với chính mình trước khi thấy kết quả E4 — hôm nay chỉ việc áp nó vào bảng, không viết lại tiêu chí cho vừa với kết quả mình thích.</p>
+<div class="card">
+📌 <b>Nhắc lại — số liệu thật vẫn đang chờ nộp:</b> mọi con số dao động cụ thể trong bài hôm nay vẫn là <b>ví dụ minh họa</b>. Ngưỡng dao động seed của E5, PPL held-out của A/B/C ở E4, trần PPL P — tất cả đều là số đo thật, chỉ có sau khi lab tối chạy xong và nộp số liệu. Bài hôm nay dạy <i>cách chốt</i> và <i>cách đo</i>; quyết định cuối chỉ viết khi số thật đã về. Nếu số liệu E4 tối qua chưa đủ thì hôm nay chưa chốt được cấu hình — để trống còn hơn điền số bịa, và buổi lab tối nay chạy bù phần còn thiếu trước khi chốt.
+</div>
+
+<h2>1. Chốt cấu hình cuối — áp ba tiêu chí vào bảng E4</h2>
+<p><b>Định nghĩa ngắn:</b> cấu hình cuối là một bộ sáu thứ đã khóa cứng: <b>N</b> (số tham số), <b>D</b> (số token), <b>epoch</b>, <b>tokenizer</b> (đã chốt ở E2), <b>hình dạng kiến trúc</b> (tied/untied, sâu/rộng — đã chốt ở E3) và <b>seed</b>. Sáu thứ này ghi vào một dòng duy nhất trong phụ lục thí nghiệm của đề cương, và từ hôm nay trở đi chúng được <b>đóng băng (freeze)</b>: không đổi bất cứ thứ gì nữa, kể cả khi phát hiện một lựa chọn khác "có vẻ tốt hơn một chút".</p>
+<p><b>Vì sao phải đóng băng?</b> Vì từ hôm nay, mọi con số của đề tài — VMLU, năng lượng, bảng tổng kết, báo cáo, slide bảo vệ — đều đo trên đúng một bản mô hình. Nếu giữa chừng đổi tokenizer hay thêm một epoch "cho tốt hơn", thì VMLU đo trước và VMLU đo sau không còn so được với nhau nữa, và báo cáo mất tính nhất quán. Đóng băng không phải là cứng nhắc — nó là cách duy nhất để các phép đo sau này có ý nghĩa. Muốn thử một lựa chọn khác thì đó là một thí nghiệm mới, ghi tên mới, chạy riêng — không lặng lẽ sửa bản đã chốt.</p>
+<table>
+<tr><th>Trường</th><th>Ghi vào bản đóng băng</th><th>Nguồn</th></tr>
+<tr><td><b>N / D / epoch</b></td><td class="num">— (điền sau lab tối nay)</td><td>E4 — cấu hình thắng theo 3 tiêu chí</td></tr>
+<tr><td><b>Tokenizer</b></td><td class="num">— (đã chốt ở E2)</td><td>E2 — BPE 8k hay 16k</td></tr>
+<tr><td><b>Kiến trúc</b></td><td class="num">— (đã chốt ở E3)</td><td>E3 — tied/untied, sâu hay rộng</td></tr>
+<tr><td><b>Dữ liệu</b></td><td class="num">Wikipedia-vi sạch, đã khử trùng lặp</td><td>E1</td></tr>
+<tr><td><b>Seed + held-out</b></td><td class="num">— (ghi rõ số seed)</td><td>E5 — ngưỡng dao động seed</td></tr>
+<tr><td><b>PPL held-out</b></td><td class="num">— (điền sau lab tối nay)</td><td>E4 — lần chạy của cấu hình thắng</td></tr>
+</table>
+<p><b>Áp ba tiêu chí — đọc theo kịch bản đã viết ở Day 47:</b></p>
+<ul>
+<li><b>C thắng rõ, chi phí mỗi điểm PPL hợp lý:</b> chốt C — leo tới đỉnh là đáng.</li>
+<li><b>B thắng A rõ, C không hơn B vượt ngưỡng nhiễu:</b> chốt B — điểm tối ưu nằm ở giữa; C là bậc thang phí điện.</li>
+<li><b>A, B, C không khác biệt vượt ngưỡng nhiễu:</b> chốt A — rẻ nhất, nhanh nhất, suy luận rẻ nhất; train dài hơn không mua được gì thêm.</li>
+<li><b>C plateau sau epoch 2 hoặc overfit:</b> kết luận ghi rõ "C dừng sớm / lấy checkpoint val thấp nhất" — và cân nhắc B mới là điểm tối ưu thực tế.</li>
+</ul>
+<div class="card warn">
+⚠️ <b>Bẫy hay gặp nhất khi chốt:</b> nhìn bảng E4 thấy C tốt hơn A "một chút" rồi chốt C vì "dù sao C cũng tốt nhất". Một chút đó phải so với ngưỡng dao động seed của E5: nếu chênh lệch nhỏ hơn ngưỡng nhiễu thì đó không phải là "C tốt hơn A", mà là "chưa đo được ai hơn ai" — và khi đó tiêu chí thứ hai và thứ ba (chi phí huấn luyện, chi phí suy luận) mới là thứ quyết định. Chốt C trong vùng nhiễu là mua đắt một thứ chưa chứng minh được là tốt hơn. Hội đồng rất hay hỏi đúng câu này.
+</div>
+<p><b>Ví dụ trực quan:</b> tưởng tượng ba chiếc xe cùng đi một quãng đường, chỉ khác nhau ở cỡ động cơ. Chốt cấu hình cuối giống như chọn một chiếc để đi tiếp cả hành trình còn lại — không phải chiếc nhanh nhất trên giấy, mà là chiếc nhanh <i>đủ</i> với cái giá xăng mình chấp nhận trả cho mọi cây số sau này. Chọn xong thì khóa cửa xe lại: không đổi động cơ giữa đường.</p>
+
+<h2>2. Đo VMLU — PPL tốt chưa chắc mô hình đã "biết"</h2>
+<p>Day 36 đã dạy: <b>PPL chỉ đo khả năng dự đoán token tiếp theo</b>, không đo kiến thức hay suy luận. Một mô hình có thể đoán từ tiếp theo rất giỏi mà vẫn trả lời sai câu hỏi trắc nghiệm — vì đoán từ và trả lời câu hỏi là hai kỹ năng khác nhau. Vì vậy đề tài đo thêm <b>VMLU</b>: 10.880 câu hỏi trắc nghiệm tiếng Việt, 58 môn học — thước đo năng lực thật của mô hình trên tiếng Việt.</p>
+<svg width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="Giao thuc 3 lop do VMLU">
+<rect x="0" y="0" width="640" height="300" rx="12" fill="#101830" stroke="#22305a"/>
+<text x="320" y="28" text-anchor="middle" fill="#f5c542" font-size="15" font-weight="bold">Giao thức đo 3 lớp (Day 36) — VMLU là lớp giữa</text>
+<rect x="70" y="55" width="500" height="60" rx="10" fill="#16224a" stroke="#22305a"/>
+<text x="90" y="80" fill="#67e8f9" font-size="15" font-weight="bold">Lớp 1 — PPL thường xuyên</text>
+<text x="90" y="103" fill="#e8edf7" font-size="13">Đo liên tục trong lúc train, rẻ, nhưng chỉ đo dự đoán token</text>
+<rect x="70" y="130" width="500" height="60" rx="10" fill="#1a1607" stroke="#f5c542"/>
+<text x="90" y="155" fill="#f5c542" font-size="15" font-weight="bold">Lớp 2 — VMLU mẫu 200 câu ở các mốc</text>
+<text x="90" y="178" fill="#e8edf7" font-size="13">Đo ở mốc quan trọng — hôm nay đo trên checkpoint cấu hình cuối</text>
+<rect x="70" y="205" width="500" height="60" rx="10" fill="#0f2233" stroke="#4ade80"/>
+<text x="90" y="230" fill="#4ade80" font-size="15" font-weight="bold">Lớp 3 — Mẫu sinh tay, kiểm tra bằng tay ở cuối</text>
+<text x="90" y="253" fill="#e8edf7" font-size="13">Đọc từng câu trả lời thật — phát hiện lỗi mà số liệu không thấy</text>
+</svg>
+<p><b>Cách chạy VMLU tối nay — bốn quy tắc cứng:</b></p>
+<ul>
+<li><b>Chạy trên đúng checkpoint cấu hình cuối</b> — không chạy trên checkpoint giữa chừng rồi ghi là "kết quả của cấu hình cuối". Checkpoint nào, ghi tên file checkpoint đó vào sổ lab.</li>
+<li><b>Cùng một prompt format cho mọi lần đo.</b> Cùng một cách hỏi (0-shot, cùng mẫu câu hỏi, cùng cách trích đáp án A/B/C/D) cho mọi cấu hình — đổi format giữa chừng thì chênh lệch đo được có thể là chênh lệch format, không phải chênh lệch mô hình.</li>
+<li><b>Mẫu 200 câu, lấy mẫu ngẫu nhiên có seed cố định</b> từ 10.880 câu, bao phủ nhiều môn — ghi rõ seed lấy mẫu để người khác lặp lại được đúng 200 câu đó.</li>
+<li><b>Ghi cả hai số: accuracy VMLU và PPL held-out của cùng checkpoint.</b> Hai số này đặt cạnh nhau mới có ý nghĩa: nếu PPL tốt hơn mà VMLU không hơn, đó là một phát hiện — mô hình đoán từ giỏi hơn nhưng không "biết" hơn — và phải ghi vào báo cáo, không giấu đi.</li>
+</ul>
+<div class="card">
+📏 <b>Mẫu 200 câu thì khoảng tin cậy rộng — đọc kết quả cho đúng:</b> với mẫu 200 câu, sai số lấy mẫu ở mức tin cậy 95% khoảng ±7 điểm phần trăm quanh accuracy đo được (ví dụ minh họa về độ lớn, không phải số đo thật). Nghĩa là hai cấu hình chênh nhau 3–4 điểm VMLU trên mẫu 200 câu thì <b>chưa kết luận được ai hơn ai</b> — chênh lệch đó nằm trong sai số lấy mẫu. Chỉ khi chênh lệch vượt khoảng tin cậy, hoặc khi tăng mẫu lên, mới kết luận. Viết rõ khoảng tin cậy này vào báo cáo; một con số accuracy không kèm khoảng tin cậy là một con số chưa đủ trung thực.
+</div>
+<div class="card warn">
+⚠️ <b>Hai bẫy làm hỏng phép đo VMLU:</b> (1) <b>Rò rỉ dữ liệu</b> — câu hỏi VMLU (hoặc văn bản gần giống) lọt vào dữ liệu train thì accuracy đo được là "học thuộc", không phải "biết". Kiểm tra chồng lấp giữa tập train và mẫu VMLU trước khi đo; có chồng lấp thì loại câu đó khỏi mẫu và ghi rõ. (2) <b>Đo nhiều lần rồi chọn lần đẹp nhất</b> — chạy VMLU 3 lần, lấy lần cao nhất rồi báo cáo mỗi lần đó là gian lận chọn lọc. Đo một lần với seed đã ghi trước; muốn đo lại thì báo cáo cả các lần đo, không chỉ lần đẹp nhất.
+</div>
+
+<h2>3. Đo năng lượng — mỗi token tốn bao nhiêu điện</h2>
+<p>Đề tài này có chữ "tiết kiệm năng lượng" trong tên, nên năng lượng không phải là con số trang trí — nó là một trong hai thước đo chính, ngang hàng với chất lượng. Đo năng lượng nghĩa là trả lời hai câu hỏi: <b>huấn luyện tốn bao nhiêu</b> và <b>mỗi lần dùng tốn bao nhiêu</b>. Hai câu này đo khác nhau, và cả hai đều phải có số.</p>
+<div class="formula">
+E = P × t &nbsp;&nbsp;•&nbsp;&nbsp; J/token = E / số token &nbsp;&nbsp;•&nbsp;&nbsp; PPL/kWh = chất lượng trên mỗi đơn vị điện
+<small>E là năng lượng (kWh), P là công suất trung bình (kW), t là thời gian — đo bằng công cụ, không ước bằng cảm tính</small>
+</div>
+<p><b>Bốn số phải ghi cho cấu hình cuối (cả huấn luyện lẫn suy luận):</b></p>
+<ul>
+<li><b>tokens/s</b> — tốc độ xử lý, đo trực tiếp trong lúc chạy; là số đã đo từ Day 34.</li>
+<li><b>MFU</b> (Model FLOPs Utilization) — tỉ lệ công suất tính toán thực tế so với đỉnh lý thuyết của GPU; MFU thấp nghĩa là GPU đang chờ dữ liệu chứ không phải đang tính — tốn điện mà không ra token.</li>
+<li><b>kWh</b> — tổng điện năng tiêu thụ của lần chạy, đo bằng công cụ như CodeCarbon hoặc đọc công suất tức thời bằng <code>nvidia-smi</code> rồi nhân thời gian. Đây là số để tính PPL/kWh.</li>
+<li><b>joules/token</b> — kWh chia cho số token: con số so sánh được giữa các cấu hình và giữa train với suy luận. Suy luận là nơi tiết kiệm dài hạn nằm: A rẻ hơn C khoảng 4,3 lần ở 10 tỉ token suy luận (Day 35) — con số đó chính là joules/token nhân với 10 tỉ.</li>
+</ul>
+<svg width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="Hai noi do nang luong train va suy luan">
+<rect x="0" y="0" width="640" height="300" rx="12" fill="#101830" stroke="#22305a"/>
+<text x="320" y="28" text-anchor="middle" fill="#f5c542" font-size="15" font-weight="bold">Năng lượng đo ở hai nơi — train một lần, suy luận mãi mãi</text>
+<rect x="70" y="55" width="230" height="180" rx="10" fill="#16224a" stroke="#22305a"/>
+<text x="185" y="85" text-anchor="middle" fill="#67e8f9" font-size="15" font-weight="bold">Huấn luyện</text>
+<text x="185" y="120" text-anchor="middle" fill="#e8edf7" font-size="14">trả 1 lần</text>
+<text x="185" y="150" text-anchor="middle" fill="#93a0bd" font-size="13">kWh của lần chạy</text>
+<text x="185" y="175" text-anchor="middle" fill="#93a0bd" font-size="13">tokens/s • MFU</text>
+<text x="185" y="200" text-anchor="middle" fill="#93a0bd" font-size="13">E4: A 8′ • B 50′ • C 110′</text>
+<rect x="340" y="55" width="230" height="180" rx="10" fill="#1a1607" stroke="#f5c542"/>
+<text x="455" y="85" text-anchor="middle" fill="#f5c542" font-size="15" font-weight="bold">Suy luận</text>
+<text x="455" y="120" text-anchor="middle" fill="#e8edf7" font-size="14">trả mãi mãi</text>
+<text x="455" y="150" text-anchor="middle" fill="#93a0bd" font-size="13">joules / token</text>
+<text x="455" y="175" text-anchor="middle" fill="#93a0bd" font-size="13">A rẻ hơn C ~4,3 lần</text>
+<text x="455" y="200" text-anchor="middle" fill="#93a0bd" font-size="13">ở 10 tỉ token suy luận</text>
+<text x="320" y="272" text-anchor="middle" fill="#4ade80" font-size="13">Chọn sai cấu hình cuối: trả thêm tiền điện cho MỌI lần dùng về sau</text>
+</svg>
+<p><b>Quy đổi sang CO2 — ghi rõ hệ số, không bịa:</b> kWh nhân với hệ số phát thải của lưới điện nơi chạy máy mới ra CO2. Hệ số này khác nhau theo quốc gia và theo giờ — vì vậy trong báo cáo phải ghi rõ <i>đã dùng hệ số nào, lấy từ đâu</i>. Không ghi hệ số thì con số CO2 không kiểm chứng được; ghi hệ số bịa thì còn tệ hơn không ghi. Nếu chưa tra được hệ số đáng tin thì báo cáo kWh thôi — kWh đã là đủ để so sánh các cấu hình với nhau.</p>
+<div class="card">
+📋 <b>Bảng tổng kết cấu hình cuối (điền sau buổi lab tối nay):</b>
+<table>
+<tr><th>Chỉ số</th><th>Huấn luyện</th><th>Suy luận</th></tr>
+<tr><td><b>PPL held-out</b></td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td><b>VMLU (mẫu 200 câu)</b></td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td><b>tokens/s</b></td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td><b>MFU</b></td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td><b>kWh</b></td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td><b>joules/token</b></td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td><b>PPL/kWh</b></td><td class="num">—</td><td class="num">—</td></tr>
+</table>
+<p>Bảy dòng này là "chứng minh thư" của cấu hình cuối — thiếu một dòng, báo cáo thiếu một cột bằng chứng. Lưu bảng này vào phụ lục thí nghiệm của đề cương (Day 39), cạnh bảng E4.</p>
+</div>
+
+<h2>4. Thiết kế chạy cuối + nhiệm vụ lab tối nay</h2>
+<p><b>Thứ tự tối nay — chốt trước, đo sau, không đo trước khi chốt:</b> (1) áp ba tiêu chí vào bảng E4, viết một câu "chốt cấu hình ___ vì ___"; (2) đóng băng sáu trường vào bản cấu hình cuối; (3) chạy cấu hình cuối đủ token (nếu E4 chưa chạy đủ thì chạy bù phần còn thiếu trước); (4) đo VMLU mẫu 200 câu trên checkpoint cuối; (5) đo năng lượng train + suy luận, tính joules/token và PPL/kWh; (6) điền bảng §3 và bảng tổng kết ở §3 vào phụ lục đề cương.</p>
+<p><b>Một lưu ý về thời gian:</b> nếu E4 tối qua mới chạy xong A và B, C còn dang dở, thì tối nay ưu tiên chạy nốt C trước khi chốt — chốt mà thiếu một cột thì quyết định dựa trên bảng khuyết. Ngược lại, nếu E4 đã đủ cả ba, tối nay không chạy lại E4 nữa: chạy lại chỉ để "xem có đẹp hơn không" là gian lận chọn lọc. Thời gian tối nay dành cho VMLU và năng lượng, không phải cho việc chạy lại E4.</p>
+<div class="card">
+📋 <b>Nhiệm vụ buổi lab tối nay (Day 48, tối)</b>
+<ol>
+<li>Áp ba tiêu chí Day 47 vào bảng E4, viết một câu quyết định: "chốt cấu hình ___ làm cấu hình cuối vì ___" — kèm bằng chứng số; nếu số liệu E4 chưa đủ thì chạy bù phần thiếu trước rồi mới chốt.</li>
+<li>Đóng băng cấu hình cuối: ghi đủ sáu trường (N, D, epoch, tokenizer, kiến trúc, seed) + PPL held-out vào phụ lục thí nghiệm của đề cương.</li>
+<li>Chạy VMLU mẫu 200 câu (seed lấy mẫu cố định) trên checkpoint cấu hình cuối, cùng prompt format; ghi accuracy kèm khoảng tin cậy, kiểm tra chồng lấp dữ liệu train trước khi đo.</li>
+<li>Đo năng lượng: tokens/s, MFU, kWh cho huấn luyện; joules/token cho suy luận; tính PPL/kWh; ghi rõ hệ số CO2 nếu quy đổi, không bịa hệ số.</li>
+<li>Điền bảng tổng kết 7 dòng ở §3 vào phụ lục đề cương; nếu số liệu A đã đủ 200M token thì chốt luôn trần PPL P — vẫn để trống nếu chưa đủ, không bịa số.</li>
+</ol>
+</div>
+
+<div class="card energy">
+⚡ <b>Góc tiết kiệm năng lượng</b>
+<ul>
+<li><b>Đóng băng là tiết kiệm:</b> mỗi lần đổi cấu hình giữa chừng rồi đo lại là một lần đốt GPU cho cùng một câu hỏi. Chốt một lần, đo một lần, dùng số đó cho cả báo cáo — đó là cách rẻ nhất để có một bộ số nhất quán.</li>
+<li><b>VMLU mẫu 200 câu thay vì cả 10.880 câu</b> là một lựa chọn tiết kiệm có chủ ý: đo mẫu ở mốc quan trọng, đo đủ bộ chỉ ở cuối (Day 36). Tiết kiệm này chỉ đúng khi ghi rõ khoảng tin cậy — mẫu nhỏ mà kết luận to thì tiết kiệm biến thành sai lệch.</li>
+<li><b>joules/token của suy luận mới là con số quyết định dài hạn:</b> huấn luyện trả một lần, suy luận trả mãi mãi. Một cấu hình cuối rẻ hơn 4 lần mỗi token suy luận thì mỗi tỉ token dùng sau này đều rẻ hơn bốn lần — tiết kiệm này lớn hơn nhiều lần tổng điện đã đốt cho cả ma trận E0–E5.</li>
+</ul>
+</div>
+
+<h2>📌 Tóm tắt</h2>
+<ul>
+<li><b>Chốt cấu hình cuối:</b> áp ba tiêu chí (vượt ngưỡng nhiễu E5, chi phí mỗi điểm PPL, chi phí suy luận) vào bảng E4; viết một câu "chốt cấu hình ___ vì ___" kèm bằng chứng số — không chốt khi số liệu chưa đủ, không chốt bằng cảm tính.</li>
+<li><b>Đóng băng:</b> N, D, epoch, tokenizer, kiến trúc, seed khóa cứng từ hôm nay; mọi đo đạc sau đo đúng một bản duy nhất; muốn thử khác thì mở thí nghiệm mới, không sửa lặng lẽ bản đã chốt.</li>
+<li><b>VMLU:</b> 10.880 câu, 58 môn; đo mẫu 200 câu (seed cố định) trên checkpoint cấu hình cuối, cùng prompt format; khoảng tin cậy 95% khoảng ±7 điểm phần trăm — chênh lệch nhỏ hơn thế chưa kết luận được; kiểm tra rò rỉ dữ liệu trước khi đo.</li>
+<li><b>Năng lượng:</b> ghi đủ tokens/s, MFU, kWh, joules/token cho cả train và suy luận; PPL/kWh là thước đo đúng tinh thần đề tài; quy đổi CO2 phải ghi rõ hệ số, không bịa.</li>
+<li><b>Tối nay:</b> chốt cấu hình cuối → đóng băng → chạy VMLU 200 câu → đo năng lượng → điền bảng tổng kết 7 dòng vào phụ lục đề cương; trần PPL P chỉ chốt khi A train đủ 200M token.</li>
+</ul>
+<p>
+<a class="btn" href="Day48_quiz.html">📝 Làm quiz Ngày 48 →</a>
+<a class="btn" href="Day48_video.mp4">🎬 Xem video giải thích →</a>
+</p>
+<p class="sub">📌 Video giải thích sẽ được bổ sung sau.</p>
+</div>
+</body>
+</html>

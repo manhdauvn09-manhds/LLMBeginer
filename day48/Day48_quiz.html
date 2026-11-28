@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 48 Quiz — Chốt cấu hình cuối: chạy cấu hình thắng + đo VMLU và năng lượng</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.7;font-size:16.5px;}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:26px;line-height:1.3;margin:6px 0 8px;}
+.sub{color:var(--muted);}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;}
+.q h3{margin:0 0 10px;font-size:17px;color:var(--gold);}
+label{display:block;padding:8px 10px;border-radius:8px;cursor:pointer;margin:4px 0;}
+label:hover{background:#1a2447;}
+input{margin-right:8px;}
+.expl{display:none;margin-top:10px;padding:10px 14px;border-left:4px solid var(--green);background:#0f2233;border-radius:0 10px 10px 0;font-size:15.5px;}
+.expl.wrong{border-left-color:var(--red);background:#2a1218;}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;border:none;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+.btn2{display:inline-block;background:#1a2447;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+#result{font-size:18px;font-weight:700;margin:16px 0 6px;}
+#copyBox{width:100%;background:#0a1428;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;}
+.note{color:var(--muted);font-size:14.5px;margin-top:14px;}
+a{color:var(--cyan);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📝 Day 48 Quiz — Chốt cấu hình cuối: chạy cấu hình thắng + đo VMLU và năng lượng</h1>
+<p class="sub">5 câu trắc nghiệm • Chọn đáp án rồi bấm "Nộp bài" để chấm điểm ngay trong file. File HTML này không tự gửi kết quả về được — làm xong bấm "Copy kết quả" rồi paste vào chat để trợ lý ghi điểm.</p>
+
+<div class="q" id="q1">
+<h3>Câu 1. Khi nào thì được chốt cấu hình cuối?</h3>
+<label><input type="radio" name="q1" value="A"> A. Ngay đầu buổi sáng Day 48 — chốt sớm để còn thời gian đo VMLU và năng lượng trong ngày, số liệu E4 thiếu thì điền sau cũng được</label>
+<label><input type="radio" name="q1" value="B"> B. Khi bảng E4 đã đủ số liệu của cả ba cấu hình A/B/C, rồi áp ba tiêu chí đã khóa (vượt ngưỡng nhiễu E5, chi phí cho mỗi điểm PPL, chi phí suy luận) — nếu số liệu chưa đủ thì chạy bù phần thiếu trước, chưa chốt bằng cảm tính</label>
+<label><input type="radio" name="q1" value="C"> C. Khi nào cũng được — cấu hình cuối chỉ là tên gọi, sau này đổi N, D hay tokenizer cũng không ảnh hưởng đến các phép đo VMLU và năng lượng đã làm</label>
+<label><input type="radio" name="q1" value="D"> D. Chỉ chốt sau khi đo xong VMLU cả bộ 10.880 câu — vì VMLU mới là thước đo quyết định, PPL và E4 chỉ để tham khảo</label>
+<div class="expl" id="e1"><b>Đúng: B.</b> Chốt cấu hình cuối là áp ba tiêu chí đã khóa từ Day 47 vào bảng E4 đủ số liệu. Số liệu chưa đủ thì chạy bù trước rồi mới chốt — để trống còn hơn điền số bịa, và chốt bằng cảm tính thì quyết định không có giá trị chứng cứ.</div>
+</div>
+
+<div class="q" id="q2">
+<h3>Câu 2. "Bản đóng băng" (freeze) cấu hình cuối nghĩa là gì?</h3>
+<label><input type="radio" name="q2" value="A"> A. Sau khi chốt, sáu thứ N, D, epoch, tokenizer, hình dạng kiến trúc và seed không đổi nữa — mọi đo đạc sau này (VMLU, năng lượng, báo cáo, bảo vệ) đo đúng một bản duy nhất; muốn thử lựa chọn khác thì mở thí nghiệm mới, không lặng lẽ sửa bản đã chốt</label>
+<label><input type="radio" name="q2" value="B"> B. Đóng băng nghĩa là dừng huấn luyện vĩnh viễn — từ Day 48 trở đi không chạy thêm mô hình nào nữa, chỉ viết báo cáo từ số liệu đã có</label>
+<label><input type="radio" name="q2" value="C"> C. Đóng băng chỉ áp dụng cho tokenizer và kiến trúc — còn N, D, epoch và seed vẫn được chỉnh nhẹ nếu thấy kết quả VMLU chưa đẹp</label>
+<label><input type="radio" name="q2" value="D"> D. Đóng băng là lưu checkpoint vào ổ cứng rồi xóa code train để không ai chạy lại được — nhằm bảo vệ bản quyền mô hình</label>
+<div class="expl" id="e2"><b>Đúng: A.</b> Đóng băng là khóa cứng sáu trường (N, D, epoch, tokenizer, kiến trúc, seed). Nếu giữa chừng đổi tokenizer hay thêm một epoch thì VMLU đo trước và đo sau không còn so được với nhau, báo cáo mất tính nhất quán. Muốn thử khác thì đó là thí nghiệm mới, ghi tên mới, chạy riêng.</div>
+</div>
+
+<div class="q" id="q3">
+<h3>Câu 3. VMLU đo cái gì mà PPL không đo được?</h3>
+<label><input type="radio" name="q3" value="A"> A. VMLU đo tốc độ train (tokens/s) và mức tiêu thụ điện của mô hình — PPL chỉ đo chất lượng nên cần VMLU để biết mô hình có chạy nhanh không</label>
+<label><input type="radio" name="q3" value="B"> B. VMLU đo kiến thức và khả năng suy luận thật trên 10.880 câu hỏi trắc nghiệm tiếng Việt, 58 môn học — PPL chỉ đo khả năng dự đoán token tiếp theo, một mô hình đoán từ giỏi vẫn có thể trả lời sai câu hỏi trắc nghiệm</label>
+<label><input type="radio" name="q3" value="C"> C. VMLU đo độ trùng lặp của dữ liệu train — PPL không phát hiện được dữ liệu bẩn nên cần VMLU để kiểm tra dữ liệu sạch</label>
+<label><input type="radio" name="q3" value="D"> D. VMLU và PPL đo cùng một thứ, chỉ khác đơn vị — VMLU là PPL đổi sang thang điểm 100 để dễ đọc hơn trong báo cáo</label>
+<div class="expl" id="e3"><b>Đúng: B.</b> PPL chỉ đo dự đoán token tiếp theo, không đo kiến thức hay suy luận (Day 36). VMLU dùng 10.880 câu trắc nghiệm tiếng Việt, 58 môn, để đo năng lực thật. Vì vậy phải ghi cả hai số cạnh nhau: PPL tốt hơn mà VMLU không hơn thì đó là một phát hiện, không phải lỗi đo.</div>
+</div>
+
+<div class="q" id="q4">
+<h3>Câu 4. Đo VMLU mẫu 200 câu: cấu hình B đạt 52%, cấu hình A đạt 49%. Kết luận đúng là gì?</h3>
+<label><input type="radio" name="q4" value="A"> A. B thắng A rõ ràng — vì 52% lớn hơn 49%, B tốt hơn A 3 điểm nên chốt B</label>
+<label><input type="radio" name="q4" value="B"> B. Chưa kết luận được — với mẫu 200 câu, khoảng tin cậy 95% khoảng ±7 điểm phần trăm, chênh lệch 3 điểm nằm trong sai số lấy mẫu; chỉ kết luận khi chênh lệch vượt khoảng tin cậy hoặc tăng kích thước mẫu</label>
+<label><input type="radio" name="q4" value="C"> C. A thắng B — vì mẫu nhỏ thì con số thấp hơn mới đáng tin, con số cao hơn là do may mắn khi lấy mẫu</label>
+<label><input type="radio" name="q4" value="D"> D. Cả hai đều sai — mẫu 200 câu quá nhỏ nên mọi kết quả VMLU đều vô nghĩa, phải đo đủ 10.880 câu mới được kết luận bất cứ điều gì</label>
+<div class="expl" id="e4"><b>Đúng: B.</b> Mẫu 200 câu có sai số lấy mẫu khoảng ±7 điểm phần trăm ở mức tin cậy 95% (độ lớn minh họa trong bài). Chênh lệch 3 điểm nằm trong khoảng đó nên chưa kết luận được ai hơn ai. Viết accuracy mà không kèm khoảng tin cậy là chưa đủ trung thực — và đo mẫu nhỏ để tiết kiệm chỉ đúng khi ghi rõ khoảng tin cậy.</div>
+</div>
+
+<div class="q" id="q5">
+<h3>Câu 5. Đo năng lượng cho cấu hình cuối cần ghi những số nào?</h3>
+<label><input type="radio" name="q5" value="A"> A. Chỉ cần kWh huấn luyện — vì suy luận chưa chạy thật nên không đo được, cứ ước bằng kWh train chia cho số token suy luận dự kiến</label>
+<label><input type="radio" name="q5" value="B"> B. Đủ bốn số tokens/s, MFU, kWh và joules/token — cho cả huấn luyện lẫn suy luận — rồi tính PPL/kWh; quy đổi sang CO2 thì phải ghi rõ hệ số phát thải đã dùng, không bịa hệ số, chưa tra được thì chỉ báo cáo kWh</label>
+<label><input type="radio" name="q5" value="C"> C. Chỉ cần MFU — vì MFU cao thì tự động tiết kiệm điện, các số còn lại suy ra được từ MFU nên không cần đo riêng</label>
+<label><input type="radio" name="q5" value="D"> D. Chỉ cần công suất tức thời của GPU đọc bằng nvidia-smi lúc train — vì công suất đỉnh là con số duy nhất hội đồng quan tâm khi nói về năng lượng</label>
+<div class="expl" id="e5"><b>Đúng: B.</b> Bốn số tokens/s, MFU, kWh, joules/token cho cả train và suy luận mới đủ để tính PPL/kWh — thước đo đúng tinh thần đề tài tiết kiệm năng lượng. joules/token của suy luận mới là con số quyết định dài hạn (huấn luyện trả một lần, suy luận trả mãi mãi). CO2 phải kèm hệ số rõ ràng, không thì chỉ báo cáo kWh.</div>
+</div>
+
+<button class="btn" onclick="grade()">Nộp bài</button>
+<button class="btn2" onclick="copyResult()">Copy kết quả</button>
+<div id="result"></div>
+<input id="copyBox" readonly value="Chưa có kết quả — hãy bấm Nộp bài trước.">
+<p class="note">💡 File HTML này không tự gửi kết quả về được. Sau khi bấm "Copy kết quả", paste chuỗi "Day48 Quiz: 1A 2B … — s/5" vào chat để trợ lý ghi điểm. Điểm dưới 70% (dưới 4/5) — xem lại phần tương ứng trong bài học rồi làm lại nhé.</p>
+<p><a href="Day48_lesson.html">← Quay lại bài học Ngày 48</a></p>
+
+<script>
+const answers = {q1:"B", q2:"A", q3:"B", q4:"B", q5:"B"};
+let resultStr = "";
+function grade(){
+  let score = 0; const letters = [];
+  for(let i=1;i<=5;i++){
+    const sel = document.querySelector('input[name="q'+i+'"]:checked');
+    const expl = document.getElementById('e'+i);
+    const letter = sel ? sel.value : "?";
+    letters.push(letter);
+    if(sel && sel.value === answers["q"+i]){ score++; expl.classList.remove("wrong"); }
+    else if(sel){ expl.classList.add("wrong"); }
+    expl.style.display = "block";
+  }
+  resultStr = "Day48 Quiz: " + letters.map((l,i)=>(i+1)+l).join(" ") + " — " + score + "/5";
+  document.getElementById("result").textContent = "🎯 Bạn được " + score + "/5 câu đúng." + (score<4 ? " Dưới 70% — xem lại phần tương ứng trong bài học rồi làm lại nhé." : " Đạt! Sẵn sàng sang Day 49.");
+  document.getElementById("copyBox").value = resultStr;
+}
+function copyResult(){
+  const box = document.getElementById("copyBox");
+  if(!resultStr){ alert("Bạn chưa nộp bài — hãy chọn đáp án và bấm Nộp bài trước."); return; }
+  box.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(resultStr); }
+  else { document.execCommand("copy"); }
+  alert("Đã copy: " + resultStr);
+}
+</script>
+</div>
+</body>
+</html>
