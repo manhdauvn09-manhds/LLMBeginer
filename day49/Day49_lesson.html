@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 49 — Chạy cấu hình cuối đủ token, đo VMLU đầy đủ: mô hình biết gì, tốn bao nhiêu, kết luận nào viết được?</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.75;font-size:16.5px;}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:27px;line-height:1.3;margin:8px 0 6px;}
+h2{font-size:21px;color:var(--gold);margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px;}
+h3{font-size:18px;color:var(--cyan);margin:22px 0 6px;}
+p{margin:10px 0;}
+.sub{color:var(--muted);}
+.hero{width:100%;border-radius:14px;border:1px solid var(--line);margin:14px 0 6px;}
+.cap{color:var(--muted);font-size:14px;text-align:center;margin:0 0 14px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;}
+.card.energy{border-left:5px solid var(--gold);background:#1a1607;}
+.warn{border-left:5px solid var(--red);background:#2a1218;}
+.good{border-left:5px solid var(--green);background:#0f2233;}
+.formula{background:#0a1428;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;text-align:center;font-size:19px;overflow-x:auto;}
+.formula small{display:block;font-size:14px;color:var(--muted);margin-top:6px;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;}
+th{background:#16224a;color:var(--gold);}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;}
+ul,ol{margin:8px 0 8px 22px;padding:0;}
+li{margin:6px 0;}
+code{background:#1a2447;padding:2px 7px;border-radius:6px;font-size:15px;}
+a{color:var(--cyan);}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;text-decoration:none;margin:10px 8px 0 0;}
+.tag{display:inline-block;background:#1a2447;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13.5px;color:var(--muted);margin:2px 4px 2px 0;}
+svg{display:block;margin:14px auto;max-width:100%;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="sub">Phase 2 — Đề tài Tiny Vietnamese LM • Ngày 49 / 60 • Nhóm ngày 45–53: thí nghiệm</p>
+<h1>Ngày 49 — Chạy cấu hình cuối đủ token, đo VMLU đầy đủ: mô hình biết gì, tốn bao nhiêu, kết luận nào viết được?</h1>
+<p class="sub">Advisor buổi sáng — đọc ~15 phút, nhiệm vụ chạy cấu hình cuối thật vào buổi lab tối nay. Hôm qua (Day 48) đã chốt cấu hình cuối và đo thử VMLU mẫu 200 câu. Hôm nay là ngày đo thật: chạy cấu hình cuối đủ token, đo VMLU trọn bộ 10.880 câu, đo năng lượng trọn vòng train lẫn suy luận — rồi học cách <b>đọc kết quả</b> sao cho mỗi kết luận viết vào báo cáo đều đứng vững trước hội đồng.</p>
+<img class="hero" src="img/hero49.webp" alt="Mô hình nhỏ được đo đầy đủ bằng bài trắc nghiệm VMLU và đồng hồ năng lượng">
+<p class="cap">Mẫu 200 câu chỉ là bản nháp — đo đủ bộ mới biết mô hình thật sự biết gì, và tốn bao nhiêu để biết được như vậy.</p>
+
+<div class="card">
+🎯 <b>Mục tiêu buổi học</b>
+<ul>
+<li><b>Hiểu vì sao phải đo đủ bộ:</b> mẫu 200 câu có sai số ±7 điểm phần trăm — đo đủ 10.880 câu thì sai số còn ±1 điểm; biết công thức tính khoảng tin cậy theo kích thước mẫu.</li>
+<li><b>Đọc VMLU theo từng môn:</b> điểm tổng có thể che đi môn yếu — mô hình nhỏ thường mạnh ngôn ngữ/thường thức, yếu toán/suy luận; so với sàn ngẫu nhiên 25% và baseline n-gram (E0).</li>
+<li><b>Đo năng lượng trọn vòng:</b> kWh train đủ token, joules/token cho suy luận, và hai tỉ số PPL/kWh, VMLU/kWh — chất lượng trên mỗi đơn vị điện đã đốt.</li>
+<li><b>Viết kết luận falsifiable:</b> mỗi kết luận kèm số đo + khoảng tin cậy + điều kiện áp dụng — không kết luận vượt quá mẫu đã đo.</li>
+</ul>
+<p>⏱️ Ước lượng: §1 đo đủ bộ ~4 phút • §2 đọc VMLU theo môn ~4 phút • §3 năng lượng trọn vòng ~4 phút • §4 viết kết luận + nhiệm vụ ~3 phút.</p>
+</div>
+
+<h2>Bối cảnh — từ mẫu 200 câu lên bộ đầy đủ</h2>
+<p>Day 48 đã dạy cách đo mẫu 200 câu: nhanh, rẻ, đủ để kiểm tra pipeline đo có chạy không. Nhưng 200 câu chỉ là <b>bản nháp của phép đo</b> — nó trả lời được "pipeline có chạy không", chưa trả lời được "mô hình biết gì". Hôm nay cấu hình cuối chạy đủ token (A: 200 triệu token, B: 500 triệu, C: 744 triệu — tùy bản đã chốt), rồi đo VMLU <b>đủ bộ</b>: 10.880 câu hỏi trắc nghiệm tiếng Việt, 58 môn học, mỗi câu 4 lựa chọn.</p>
+<p>Vì sao đo đủ bộ lại rẻ đến mức không có lý do gì để không đo? Mỗi câu VMLU tốn khoảng 100 token (câu hỏi + 4 lựa chọn + đáp án). Đo đủ bộ tốn khoảng <b>1,1 triệu token</b> — chưa bằng 1% số token huấn luyện của cấu hình A (200 triệu token). Train tốn hàng giờ GPU, đo đủ bộ chỉ tốn vài phút suy luận. Tiết kiệm ở khâu đo là tiết kiệm sai chỗ: đo mẫu nhỏ để rồi kết luận sai thì đắt hơn đo đủ bộ rất nhiều.</p>
+<div class="card">
+📌 <b>Nhắc lại — số liệu thật vẫn đang chờ nộp:</b> mọi con số kết quả cụ thể trong bài hôm nay (accuracy theo môn, kWh, joules/token) vẫn là <b>ví dụ minh họa</b>. Ngưỡng dao động seed của E5, PPL held-out của A/B/C ở E4, trần PPL P, accuracy VMLU thật — tất cả đều là số đo thật, chỉ có sau khi lab tối chạy xong và nộp số liệu. Bài hôm nay dạy <i>cách đo đủ bộ</i> và <i>cách đọc kết quả</i>; kết luận cuối chỉ viết khi số thật đã về. Nếu cấu hình cuối tối qua chưa chạy đủ token thì hôm nay chạy nốt trước khi đo — đo trên checkpoint dở dang rồi ghi là "cấu hình cuối" là gian lận vô ý.
+</div>
+
+<h2>1. Từ mẫu 200 lên bộ đầy đủ — khoảng tin cậy thu hẹp theo căn bậc hai</h2>
+<p><b>Định nghĩa ngắn:</b> accuracy VMLU là tỉ lệ câu trả lời đúng trên số câu đã đo. Nó là một <b>ước lượng</b> — giá trị thật của mô hình (nếu đo vô hạn câu) nằm đâu đó quanh con số đo được, và "đâu đó" đó rộng bao nhiêu thì do kích thước mẫu quyết định.</p>
+<p>Công thức sai số chuẩn của một tỉ lệ: <b>SE = √(p × (1 − p) / n)</b>, với p là accuracy đo được, n là số câu. Khoảng tin cậy 95% ≈ <b>±1,96 × SE</b>. Lấy p = 50% (trường hợp sai số lớn nhất):</p>
+<table>
+<tr><th>Số câu đo (n)</th><th class="num">Sai số chuẩn (SE)</th><th class="num">Khoảng tin cậy 95%</th><th>Đọc được gì?</th></tr>
+<tr><td class="num">200 câu (mẫu Day 48)</td><td class="num">±3,5 điểm</td><td class="num">±6,9 ≈ ±7 điểm</td><td>Chỉ kiểm tra pipeline; chênh nhau 3–4 điểm chưa kết luận được</td></tr>
+<tr><td class="num">1.000 câu</td><td class="num">±1,6 điểm</td><td class="num">±3,1 điểm</td><td>So sánh được các cấu hình chênh nhau rõ (&gt;3 điểm)</td></tr>
+<tr><td class="num">2.000 câu</td><td class="num">±1,1 điểm</td><td class="num">±2,2 điểm</td><td>Đủ cho hầu hết kết luận của đề tài</td></tr>
+<tr><td class="num">10.880 câu (đủ bộ)</td><td class="num">±0,5 điểm</td><td class="num">±0,9 ≈ ±1 điểm</td><td>Con số báo cáo chính thức — chênh 2 điểm đã có ý nghĩa</td></tr>
+</table>
+<p>Quy luật quan trọng: muốn sai số giảm một nửa thì phải đo <b>gấp bốn lần</b> số câu — vì SE tỉ lệ với 1/√n. Từ 200 lên 1.000 câu (gấp 5 lần) chỉ thu hẹp sai số từ ±7 xuống ±3,1. Nhưng đo đủ bộ 10.880 câu thì sai số còn ±1 điểm — và vì đo đủ bộ rẻ như đã tính ở trên, không có lý do gì để dừng ở mẫu nhỏ cho con số báo cáo chính thức.</p>
+<svg width="720" height="240" viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Khoang tin cay thu hep khi tang so cau do">
+<rect x="0" y="0" width="720" height="240" rx="12" fill="#101830"/>
+<text x="360" y="26" text-anchor="middle" fill="#f5c542" font-size="16" font-weight="bold">Khoảng tin cậy 95% thu hẹp khi đo nhiều câu hơn (p = 50%)</text>
+<g font-size="13" fill="#e8edf7">
+<text x="30" y="70">200 câu</text><rect x="150" y="56" width="420" height="18" rx="9" fill="#f87171" opacity="0.85"/><text x="580" y="70">±7,0</text>
+<text x="30" y="110">1.000 câu</text><rect x="150" y="96" width="186" height="18" rx="9" fill="#f5c542" opacity="0.9"/><text x="346" y="110">±3,1</text>
+<text x="30" y="150">2.000 câu</text><rect x="150" y="136" width="132" height="18" rx="9" fill="#67e8f9" opacity="0.9"/><text x="292" y="150">±2,2</text>
+<text x="30" y="190">10.880 câu</text><rect x="150" y="176" width="54" height="18" rx="9" fill="#4ade80" opacity="0.9"/><text x="214" y="190">±0,9</text>
+</g>
+<text x="360" y="224" text-anchor="middle" fill="#93a0bd" font-size="13">Thanh càng ngắn = con số càng đáng tin. Đo đủ bộ: thanh ngắn nhất, chỉ ±1 điểm.</text>
+</svg>
+<p><b>Lỗi thường gặp:</b> đo mẫu 200 câu được 52%, đo đủ bộ được 49%, rồi báo cáo con số 52% vì "đẹp hơn". Đó là <b>chọn lọc số đẹp</b> — cùng họ với chạy lại thí nghiệm cho đẹp hơn (Day 45). Quy tắc đã khóa: con số báo cáo chính thức là con số đo đủ bộ, với cùng seed lấy mẫu và cùng prompt format đã ghi trong sổ lab. Mẫu 200 câu chỉ giữ lại làm bản kiểm tra pipeline, không đưa vào báo cáo.</p>
+<div class="formula">SE = √( p × (1 − p) / n ) &nbsp;•&nbsp; Khoảng tin cậy 95% ≈ ±1,96 × SE
+<small>n = số câu VMLU đã đo • p = accuracy đo được • Muốn sai số giảm một nửa → đo gấp 4 lần số câu</small></div>
+
+<h2>2. Đọc VMLU theo từng môn — điểm tổng che đi môn yếu</h2>
+<p><b>Định nghĩa ngắn:</b> VMLU có 58 môn học — từ toán, vật lý, hóa học, sinh học đến lịch sử, địa lý, văn học, pháp luật, kinh tế. Accuracy tổng là trung bình của tất cả các câu, nhưng mô hình nhỏ <b>không biết đều các môn</b>. Đọc mỗi điểm tổng mà không đọc theo môn thì giống như chấm một học sinh chỉ bằng điểm trung bình mà không xem môn nào yếu.</p>
+<p>Ví dụ minh họa — một cấu hình cuối giả định đạt <b>49% tổng</b> (sàn ngẫu nhiên là 25%, baseline n-gram E0 khoảng 27%):</p>
+<table>
+<tr><th>Nhóm môn (gộp từ 58 môn)</th><th class="num">Accuracy minh họa</th><th>Đọc ra điều gì?</th></tr>
+<tr><td><b>Ngôn ngữ &amp; thường thức</b> (văn học, lịch sử, địa lý)</td><td class="num">58–62%</td><td>Mạnh nhất — Wikipedia-vi là dữ liệu train, kiến thức sự kiện trùng nhiều với VMLU</td></tr>
+<tr><td><b>Xã hội</b> (pháp luật, kinh tế, giáo dục)</td><td class="num">48–52%</td><td>Quanh mức trung bình — biết mặt chữ, chưa chắc đã hiểu khái niệm</td></tr>
+<tr><td><b>Khoa học tự nhiên</b> (sinh học, hóa học)</td><td class="num">42–46%</td><td>Yếu hơn — cần nhớ công thức và định nghĩa chính xác, đoán mò khó trúng</td></tr>
+<tr><td><b>Toán &amp; suy luận</b> (toán, logic, vật lý)</td><td class="num">31–35%</td><td>Yếu nhất — chỉ hơn sàn ngẫu nhiên 25% một chút; mô hình nhỏ gần như không suy luận được nhiều bước</td></tr>
+</table>
+<p><b>Ba quy tắc đọc bảng theo môn:</b></p>
+<ul>
+<li><b>So với sàn, không so với 100%:</b> mỗi môn đều có sàn ngẫu nhiên 25%. Toán đạt 33% không phải là "biết một phần ba toán" mà là "hơn đoán mò 8 điểm" — khiêm tốn hơn nhiều. Baseline n-gram E0 (khoảng 27%) mới là vạch xuất phát thật: cấu hình cuối phải vượt E0 <b>ở từng nhóm môn</b>, không chỉ ở điểm tổng.</li>
+<li><b>Coi chừng nghịch lý Simpson:</b> điểm tổng có thể tăng chỉ vì tỉ lệ câu dễ trong bộ đo thay đổi, trong khi từng môn đều không tăng. Vì vậy khi so A với B hay C, so <b>cùng một bộ câu, cùng seed</b> — và so theo từng nhóm môn, không chỉ so điểm tổng.</li>
+<li><b>Môn yếu là phát hiện, không phải lỗi:</b> toán yếu không có nghĩa là đề tài thất bại — nó là <b>kết quả</b> của đề tài: mô hình 10–37 triệu tham số, train trên Wikipedia, thì suy luận nhiều bước là giới hạn kiến trúc, không phải lỗi đo. Viết thẳng vào báo cáo: "cấu hình cuối vượt sàn ngẫu nhiên ở mọi nhóm môn, nhưng nhóm toán/suy luận chỉ hơn sàn 6–10 điểm — đây là giới hạn của quy mô mô hình, không phải của dữ liệu". Hội đồng tin một báo cáo dám viết điểm yếu hơn một báo cáo chỉ khoe điểm mạnh.</li>
+</ul>
+<div class="card warn">⚠️ <b>Bẫy hay gặp — cherry-pick môn mạnh:</b> chỉ khoe "văn học đạt 62%" trong slide bảo vệ mà giấu "toán chỉ 33%". Hội đồng chỉ cần hỏi một câu "thế môn toán thì sao" là toàn bộ độ tin cậy của báo cáo sụp xuống. Quy tắc: bảng VMLU trong báo cáo phải có <b>đủ các nhóm môn</b>, kể cả nhóm yếu nhất — và câu kết luận phải nhắc đến cả hai đầu của bảng.</div>
+<p><b>Kiểm tra chồng lấp trước khi đo — nhắc lại từ Day 48:</b> câu VMLU nào lọt vào dữ liệu train Wikipedia-vi thì phải loại khỏi mẫu đo, không thì accuracy đo được là học thuộc, không phải biết. Kiểm tra bằng khớp chuỗi chính xác (exact substring) trên câu hỏi VMLU với dữ liệu train — giống cách E1 đã khử trùng lặp. Ghi rõ trong sổ lab: đã kiểm tra chồng lấp, loại bao nhiêu câu (nếu có), còn lại bao nhiêu câu đo thật.</p>
+
+<h2>3. Năng lượng trọn vòng — train trả một lần, suy luận trả mãi mãi</h2>
+<p>Day 48 đã dạy bốn số phải ghi: <b>tokens/s, MFU, kWh, joules/token</b>. Hôm nay đo trọn vòng — tức là đo cả hai phía của cùng một cấu hình cuối, trên cùng một lần chạy, để hai phía so được với nhau:</p>
+<table>
+<tr><th></th><th>Huấn luyện (train đủ token)</th><th>Suy luận (đo VMLU đủ bộ)</th></tr>
+<tr><td><b>Đo gì</b></td><td>tokens/s, MFU, kWh tổng của lần train</td><td>tokens/s, joules/token khi chạy 10.880 câu</td></tr>
+<tr><td><b>Công cụ</b></td><td>CodeCarbon ghi kWh tích lũy; nvidia-smi đọc công suất tức thời × thời gian</td><td>Cùng công cụ, cùng GPU — không đổi máy giữa chừng rồi so số</td></tr>
+<tr><td><b>Ví dụ minh họa</b></td><td class="num">A: 200M token, ~3,2 kWh, MFU ~38%</td><td class="num">~0,9 joules/token; 10.880 câu ≈ 0,03 kWh</td></tr>
+<tr><td><b>Ý nghĩa</b></td><td>Chi phí một lần — trả xong là xong</td><td>Chi phí mỗi lần dùng — nhân với số token suy luận tương lai</td></tr>
+</table>
+<p>Từ bốn số đo, tính hai tỉ số làm <b>thước đo chính của đề tài</b>:</p>
+<div class="formula">PPL / kWh &nbsp;•&nbsp; VMLU-accuracy / kWh
+<small>Chất lượng trên mỗi đơn vị điện đã đốt — cấu hình nào cho nhiều chất lượng hơn trên cùng một kWh thì tiết kiệm năng lượng hơn</small></div>
+<p>Ví dụ minh họa: giả sử A đạt PPL 7,8 với 3,2 kWh train, C đạt PPL 7,1 với 14 kWh train. Nhìn PPL thì C thắng; nhìn <b>PPL/kWh</b> thì A cho mỗi điểm PPL rẻ hơn C nhiều lần — và ở 10 tỉ token suy luận tương lai, A rẻ hơn C khoảng 4,3 lần (Day 35). Đó chính là câu chuyện tiết kiệm năng lượng của đề tài: <b>không phải mô hình tốt nhất, mà là mô hình tốt đủ với cái giá rẻ nhất</b>.</p>
+<svg width="720" height="230" viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nang luong train mot lan, suy luan tra mai mai">
+<rect x="0" y="0" width="720" height="230" rx="12" fill="#101830"/>
+<text x="360" y="26" text-anchor="middle" fill="#f5c542" font-size="16" font-weight="bold">Train trả một lần — suy luận trả mãi mãi</text>
+<g font-size="14" fill="#e8edf7">
+<rect x="60" y="55" width="250" height="70" rx="10" fill="#16224a" stroke="#67e8f9"/>
+<text x="185" y="82" text-anchor="middle" font-weight="bold" fill="#67e8f9">HUẤN LUYỆN</text>
+<text x="185" y="106" text-anchor="middle">200–744M token • vài kWh</text>
+<text x="410" y="82" text-anchor="middle" font-weight="bold" fill="#f5c542">SUY LUẬN</text>
+<text x="410" y="106" text-anchor="middle">0,9 J/token × 10 tỉ token</text>
+<rect x="410" y="55" width="250" height="70" rx="10" fill="#1a1607" stroke="#f5c542"/>
+<text x="185" y="155" text-anchor="middle" fill="#93a0bd" font-size="13">Trả một lần, xong là xong</text>
+<text x="535" y="155" text-anchor="middle" fill="#93a0bd" font-size="13">Trả mãi mãi — mới là số tiền lớn</text>
+<text x="360" y="195" text-anchor="middle" fill="#4ade80" font-size="14" font-weight="bold">Vì vậy: chọn cấu hình cuối rẻ ở suy luận, không chỉ rẻ ở train</text>
+</g>
+</svg>
+<div class="card energy">⚡ <b>Góc tiết kiệm năng lượng:</b> đo VMLU đủ bộ chỉ tốn ~0,03 kWh — rẻ hơn train hàng trăm lần — nhưng nó là phép đo quyết định xem train có đáng tiền không. Một lần đo rẻ cứu được cả một lần train đắt: nếu VMLU đủ bộ cho thấy cấu hình cuối không hơn baseline bao nhiêu, thì dừng lại, đừng leo tiếp lên C. Và khi báo cáo CO2, ghi rõ hệ số phát thải đã dùng, lấy từ đâu — không ghi hệ số thì con số CO2 không kiểm chứng được; chưa tra được hệ số đáng tin thì báo cáo kWh thôi, kWh đã đủ để so sánh các cấu hình với nhau.</div>
+
+<h2>4. Viết kết luận falsifiable — mỗi kết luận kèm số, khoảng tin cậy và điều kiện</h2>
+<p><b>Định nghĩa ngắn:</b> một kết luận <b>falsifiable</b> (Day 29, Day 37) là kết luận có thể bị bác bỏ bằng số đo — nó nói rõ "cái gì, bao nhiêu, đo bằng gì, trong điều kiện nào". "Mô hình nhỏ tiết kiệm năng lượng" không falsifiable. "Cấu hình A cho VMLU 49% ±1 điểm với 3,2 kWh train, rẻ hơn C 4,3 lần ở 10 tỉ token suy luận" thì có — ai cũng kiểm chứng được.</p>
+<p><b>Mẫu ba kết luận nháp cho báo cáo</b> (điền số thật sau lab tối nay, cấu trúc giữ nguyên):</p>
+<ul>
+<li><b>RQ1 — quy mô tối ưu:</b> "Trong ba cấu hình A/B/C, cấu hình ___ là điểm tối ưu: VMLU đủ bộ ___% ±1 điểm, hơn baseline n-gram E0 (___%) và hơn sàn ngẫu nhiên 25%; PPL held-out ___; chi phí train ___ kWh. Cấu hình lớn hơn chỉ hơn ___ điểm VMLU — nhỏ hơn khoảng tin cậy — nên không đáng chi phí thêm."</li>
+<li><b>RQ2 — dữ liệu sạch:</b> "Dữ liệu Wikipedia-vi đã khử trùng lặp (E1) cho VMLU đủ bộ cao hơn dữ liệu thô ___ điểm, vượt khoảng tin cậy ±1 điểm — cải tiến thật, không phải nhiễu. Hiệu quả rõ nhất ở nhóm ngôn ngữ/thường thức, yếu nhất ở nhóm toán/suy luận."</li>
+<li><b>RQ3 — hiệu quả năng lượng:</b> "Cấu hình cuối cho ___ điểm VMLU trên mỗi kWh train, và ___ joules/token khi suy luận — rẻ hơn cấu hình C khoảng ___ lần ở 10 tỉ token suy luận. Huấn luyện trả một lần, suy luận trả mãi mãi: chọn cấu hình cuối rẻ ở suy luận là tiết kiệm lớn nhất của đề tài."</li>
+</ul>
+<p><b>Kiểm tra trước khi viết vào báo cáo — 4 câu hỏi:</b> (1) Số này đo đủ bộ hay mẫu nhỏ — nếu mẫu nhỏ thì khoảng tin cậy là bao nhiêu? (2) Có so với baseline E0 và sàn ngẫu nhiên 25% không, hay chỉ so với 100%? (3) Có cùng prompt format, cùng seed, cùng checkpoint cho mọi lần đo so sánh không? (4) Kết luận này có thể bị bác bỏ bằng một phép đo khác không — nếu không thì nó chỉ là khẩu hiệu, viết lại.</p>
+<div class="card good">✅ <b>Tóm tắt:</b> Đo đủ bộ 10.880 câu — sai số chỉ ±1 điểm, chi phí chỉ ~1,1 triệu token. Đọc VMLU theo từng môn, so với sàn 25% và baseline E0 — toán/suy luận yếu là phát hiện, không phải lỗi. Đo năng lượng trọn vòng train + suy luận — PPL/kWh và VMLU/kWh mới là thước đo của đề tài tiết kiệm năng lượng. Viết kết luận falsifiable: số + khoảng tin cậy + điều kiện — không kết luận vượt quá mẫu đã đo.</div>
+
+<h2>Nhiệm vụ lab tối nay (Day 49)</h2>
+<ol>
+<li><b>Chạy cấu hình cuối đủ token</b> (nếu tối qua chưa đủ): chạy nốt phần còn thiếu trên đúng checkpoint đã chốt — ghi tokens/s, MFU, kWh train vào sổ lab. Chưa đủ token thì chưa đo VMLU đủ bộ.</li>
+<li><b>Đo VMLU đủ bộ 10.880 câu</b> trên checkpoint cấu hình cuối: cùng prompt format, seed lấy mẫu cố định, kiểm tra chồng lấp train trước khi đo (loại câu trùng, ghi rõ số câu loại). Ghi accuracy tổng <b>và</b> accuracy theo từng nhóm môn, kèm khoảng tin cậy ±1 điểm.</li>
+<li><b>Đo năng lượng trọn vòng:</b> kWh train đủ token; joules/token khi đo VMLU đủ bộ; tính PPL/kWh và VMLU/kWh cho cấu hình cuối.</li>
+<li><b>Điền bảng tổng kết vào phụ lục đề cương:</b> PPL held-out, VMLU tổng + theo môn, kWh train, joules/token, PPL/kWh, VMLU/kWh — đủ 7 dòng, số nào chưa có thì để trống, không bịa.</li>
+<li><b>Viết 3 kết luận nháp</b> theo mẫu RQ1/RQ2/RQ3 ở §4 vào báo cáo — điền số thật, ghi rõ khoảng tin cậy. Nếu số liệu cấu hình A đã đủ 200 triệu token thì <b>chốt luôn trần PPL P</b> từ lần chạy A đầy đủ; chưa đủ thì vẫn để trống.</li>
+</ol>
+<p>Ngày mai, ngày 50: so sánh cấu hình cuối với baseline n-gram và với các cấu hình A/B/C đã chạy — bảng tổng kết cuối cùng của ma trận E0–E5, và câu hỏi "đề tài này đóng góp gì mới?" bắt đầu có đáp án bằng số.</p>
+
+<p><a class="btn" href="Day49_quiz.html">📝 Làm quiz Ngày 49</a> <a class="btn" href="Day49_video.mp4">🎬 Xem video Ngày 49</a></p>
+<p class="sub">Phase 2 — Tiny Vietnamese LM • Day 49/60 • Đề tài: mô hình ngôn ngữ tiếng Việt nhỏ, tiết kiệm năng lượng.</p>
+</div>
+</body>
+</html>

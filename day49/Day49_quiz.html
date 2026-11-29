@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 49 Quiz — Chạy cấu hình cuối đủ token, đo VMLU đầy đủ</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.7;font-size:16.5px;}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:26px;line-height:1.3;margin:6px 0 8px;}
+.sub{color:var(--muted);}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;}
+.q h3{margin:0 0 10px;font-size:17px;color:var(--gold);}
+label{display:block;padding:8px 10px;border-radius:8px;cursor:pointer;margin:4px 0;}
+label:hover{background:#1a2447;}
+input{margin-right:8px;}
+.expl{display:none;margin-top:10px;padding:10px 14px;border-left:4px solid var(--green);background:#0f2233;border-radius:0 10px 10px 0;font-size:15.5px;}
+.expl.wrong{border-left-color:var(--red);background:#2a1218;}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;border:none;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+.btn2{display:inline-block;background:#1a2447;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+#result{font-size:18px;font-weight:700;margin:16px 0 6px;}
+#copyBox{width:100%;background:#0a1428;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;}
+.note{color:var(--muted);font-size:14.5px;margin-top:14px;}
+a{color:var(--cyan);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📝 Day 49 Quiz — Chạy cấu hình cuối đủ token, đo VMLU đầy đủ</h1>
+<p class="sub">5 câu trắc nghiệm • Chọn đáp án rồi bấm "Nộp bài" để chấm điểm ngay trong file. File HTML này không tự gửi kết quả về được — làm xong bấm "Copy kết quả" rồi paste vào chat để trợ lý ghi điểm.</p>
+
+<div class="q" id="q1">
+<h3>Câu 1. Vì sao phải đo VMLU đủ bộ 10.880 câu thay vì dừng ở mẫu 200 câu?</h3>
+<label><input type="radio" name="q1" value="A"> A. Mẫu 200 câu có khoảng tin cậy 95% khoảng ±7 điểm phần trăm — chênh nhau 3–4 điểm chưa kết luận được; đo đủ bộ 10.880 câu thì khoảng tin cậy chỉ còn ±1 điểm, và chi phí đo chỉ ~1,1 triệu token, chưa bằng 1% token huấn luyện của cấu hình A</label>
+<label><input type="radio" name="q1" value="B"> B. Mẫu 200 câu là sai hoàn toàn — mọi kết quả đo mẫu nhỏ đều vô nghĩa, chỉ có đo đủ bộ mới được tính là phép đo, vì vậy không bao giờ được đo mẫu nhỏ trong bất cứ trường hợp nào</label>
+<label><input type="radio" name="q1" value="C"> C. Đo đủ bộ chỉ để cho báo cáo dài hơn — khoảng tin cậy của mẫu 200 câu và của bộ đầy đủ là như nhau, vì accuracy không phụ thuộc vào số câu đã đo</label>
+<label><input type="radio" name="q1" value="D"> D. Vì hội đồng bắt buộc phải thấy đủ 10.880 câu trong báo cáo — còn về mặt thống kê thì mẫu 200 câu đã đủ chính xác để kết luận mọi so sánh giữa A, B và C</label>
+<div class="expl" id="e1"><b>Đúng: A.</b> Sai số chuẩn SE = √(p(1−p)/n) — mẫu 200 câu cho khoảng tin cậy ±7 điểm, đo đủ bộ còn ±1 điểm. Đo đủ bộ rẻ (~1,1 triệu token so với 200 triệu token train) nên không có lý do gì để lấy con số báo cáo chính thức từ mẫu nhỏ. Mẫu nhỏ vẫn có ích để kiểm tra pipeline đo có chạy không.</div>
+</div>
+
+<div class="q" id="q2">
+<h3>Câu 2. Muốn khoảng tin cậy thu hẹp một nửa thì phải làm gì?</h3>
+<label><input type="radio" name="q2" value="A"> A. Đo gấp đôi số câu — vì sai số tỉ lệ thuận với 1/n nên gấp đôi số câu thì sai số giảm một nửa</label>
+<label><input type="radio" name="q2" value="B"> B. Đo gấp bốn lần số câu — vì sai số chuẩn tỉ lệ với 1/√n; ví dụ từ 200 lên 1.000 câu (gấp 5 lần) sai số chỉ thu từ ±7 xuống ±3,1 điểm, chưa được một nửa</label>
+<label><input type="radio" name="q2" value="C"> C. Chỉ cần đổi seed lấy mẫu — seed tốt hơn thì sai số nhỏ hơn, không cần tăng số câu đo</label>
+<label><input type="radio" name="q2" value="D"> D. Không thể thu hẹp khoảng tin cậy bằng cách tăng số câu — khoảng tin cậy chỉ phụ thuộc vào độ khó của bộ câu hỏi, muốn thu hẹp thì phải đổi sang bộ câu hỏi dễ hơn</label>
+<div class="expl" id="e2"><b>Đúng: B.</b> SE tỉ lệ với 1/√n nên muốn sai số giảm một nửa phải đo gấp bốn lần số câu. Bảng trong bài: 200 câu ±7; 1.000 câu ±3,1; 2.000 câu ±2,2; 10.880 câu ±0,9. Đây là lý do đo đủ bộ là lựa chọn kinh tế nhất — tăng số câu gấp nhiều lần mà chi phí đo vẫn rất rẻ so với train.</div>
+</div>
+
+<div class="q" id="q3">
+<h3>Câu 3. Cấu hình cuối đạt VMLU tổng 49%, nhóm toán/suy luận chỉ 33%. Cách đọc đúng là gì?</h3>
+<label><input type="radio" name="q3" value="A"> A. Toán 33% nghĩa là mô hình biết một phần ba toán — và vì điểm tổng 49% đã cao hơn sàn ngẫu nhiên 25% gần gấp đôi nên đề tài coi như thành công, không cần nhắc đến nhóm yếu trong báo cáo</label>
+<label><input type="radio" name="q3" value="B"> B. Toán 33% chỉ hơn sàn ngẫu nhiên 25% có 8 điểm — phải so với sàn 25% và baseline n-gram E0 ở từng nhóm môn, không chỉ so điểm tổng; nhóm yếu là phát hiện của đề tài (giới hạn suy luận nhiều bước của mô hình nhỏ) và phải viết thẳng vào báo cáo, kể cả nhóm yếu nhất</label>
+<label><input type="radio" name="q3" value="C"> C. Điểm tổng 49% là sai — vì các nhóm môn chênh nhau quá nhiều nên điểm tổng không có ý nghĩa gì, phải bỏ điểm tổng và chỉ báo cáo môn cao nhất là văn học 62%</label>
+<label><input type="radio" name="q3" value="D"> D. Toán yếu chứng tỏ phép đo VMLU bị lỗi — mô hình train trên Wikipedia thì phải giỏi toán mới đúng, nên cần đo lại bằng bộ câu hỏi khác cho đến khi toán đạt trên 50%</label>
+<div class="expl" id="e3"><b>Đúng: B.</b> Mỗi môn đều có sàn ngẫu nhiên 25% — toán 33% là "hơn đoán mò 8 điểm", khiêm tốn hơn nhiều so với cảm giác "biết một phần ba". Điểm tổng có thể che môn yếu (nghịch lý Simpson), nên phải so theo từng nhóm môn với sàn và với baseline E0. Nhóm yếu là kết quả, không phải lỗi — và chỉ khoe môn mạnh mà giấu môn yếu là cherry-pick, hội đồng hỏi một câu là sụp độ tin cậy.</div>
+</div>
+
+<div class="q" id="q4">
+<h3>Câu 4. Đo năng lượng trọn vòng cho cấu hình cuối: cặp tỉ số nào mới là thước đo chính của đề tài tiết kiệm năng lượng?</h3>
+<label><input type="radio" name="q4" value="A"> A. Chỉ cần kWh huấn luyện — vì suy luận chưa chạy thật nên không đo được, cứ ước bằng kWh train chia số token suy luận dự kiến là đủ</label>
+<label><input type="radio" name="q4" value="B"> B. PPL/kWh và VMLU-accuracy/kWh — chất lượng trên mỗi đơn vị điện đã đốt; phải đo cả train (kWh tổng, tokens/s, MFU) lẫn suy luận (joules/token), vì train trả một lần còn suy luận trả mãi mãi, và A rẻ hơn C khoảng 4,3 lần ở 10 tỉ token suy luận</label>
+<label><input type="radio" name="q4" value="C"> C. Chỉ cần MFU — MFU cao thì tự động tiết kiệm điện, các số còn lại suy ra được từ MFU nên không cần đo riêng, và cũng không cần phân biệt train với suy luận</label>
+<label><input type="radio" name="q4" value="D"> D. Chỉ cần công suất tức thời của GPU lúc train đọc bằng nvidia-smi — vì công suất đỉnh là con số duy nhất hội đồng quan tâm, kWh và joules/token chỉ là cách viết khác của cùng một số</label>
+<div class="expl" id="e4"><b>Đúng: B.</b> Bốn số tokens/s, MFU, kWh, joules/token phải đo cho cả train lẫn suy luận, rồi tính PPL/kWh và VMLU/kWh. Ví dụ trong bài: C có PPL thấp hơn A nhưng tốn 14 kWh so với 3,2 kWh — nhìn PPL thì C thắng, nhìn PPL/kWh thì A rẻ hơn nhiều. Đo VMLU đủ bộ chỉ tốn ~0,03 kWh, rẻ hơn train hàng trăm lần nhưng lại là phép đo quyết định xem train có đáng tiền không.</div>
+</div>
+
+<div class="q" id="q5">
+<h3>Câu 5. Kết luận nào dưới đây là falsifiable và viết được vào báo cáo?</h3>
+<label><input type="radio" name="q5" value="A"> A. "Mô hình nhỏ tiết kiệm năng lượng và hiểu tiếng Việt tốt" — ngắn gọn, bao quát toàn bộ đề tài, không cần số đo kèm theo vì ai đọc cũng hiểu</label>
+<label><input type="radio" name="q5" value="B"> B. "Cấu hình A cho VMLU đủ bộ 49% ±1 điểm, hơn baseline n-gram E0 và hơn sàn ngẫu nhiên 25%; PPL held-out 7,8; chi phí train 3,2 kWh; rẻ hơn cấu hình C khoảng 4,3 lần ở 10 tỉ token suy luận" — có số đo, khoảng tin cậy, baseline so sánh và điều kiện áp dụng, ai cũng kiểm chứng được</label>
+<label><input type="radio" name="q5" value="C"> C. "Cấu hình cuối đạt VMLU 52% trên mẫu 200 câu" — con số đẹp nhất trong các lần đo, lấy mẫu nhỏ vì đo nhanh, không cần ghi khoảng tin cậy vì 52% đã cao hơn 49% đo đủ bộ</label>
+<label><input type="radio" name="q5" value="D"> D. "Mô hình của chúng tôi tốt hơn mọi mô hình cùng cỡ trên mọi môn học" — kết luận mạnh nhất, thể hiện sự tự tin của đề tài, không cần liệt kê từng môn vì đã nói "mọi môn"</label>
+<div class="expl" id="e5"><b>Đúng: B.</b> Kết luận falsifiable phải có số đo + khoảng tin cậy + baseline so sánh + điều kiện — để người khác kiểm chứng hoặc bác bỏ được. A chỉ là khẩu hiệu không kiểm chứng được; C là chọn lọc số đẹp (mẫu 200 câu cho 52% trong khi đo đủ bộ chỉ 49%); D kết luận vượt quá mẫu đã đo và không thể kiểm chứng được.</div>
+</div>
+
+<button class="btn" onclick="grade()">Nộp bài</button>
+<button class="btn2" onclick="copyResult()">Copy kết quả</button>
+<div id="result"></div>
+<input id="copyBox" readonly value="Chưa có kết quả — hãy bấm Nộp bài trước.">
+<p class="note">💡 File HTML này không tự gửi kết quả về được. Sau khi bấm "Copy kết quả", paste chuỗi "Day49 Quiz: 1A 2B … — s/5" vào chat để trợ lý ghi điểm. Điểm dưới 70% (dưới 4/5) — xem lại phần tương ứng trong bài học rồi làm lại nhé.</p>
+<p><a href="Day49_lesson.html">← Quay lại bài học Ngày 49</a></p>
+
+<script>
+const answers = {q1:"A", q2:"B", q3:"B", q4:"B", q5:"B"};
+let resultStr = "";
+function grade(){
+  let score = 0; const letters = [];
+  for(let i=1;i<=5;i++){
+    const sel = document.querySelector('input[name="q'+i+'"]:checked');
+    const expl = document.getElementById('e'+i);
+    const letter = sel ? sel.value : "?";
+    letters.push(letter);
+    if(sel && sel.value === answers["q"+i]){ score++; expl.classList.remove("wrong"); }
+    else if(sel){ expl.classList.add("wrong"); }
+    expl.style.display = "block";
+  }
+  resultStr = "Day49 Quiz: " + letters.map((l,i)=>(i+1)+l).join(" ") + " — " + score + "/5";
+  document.getElementById("result").textContent = "🎯 Bạn được " + score + "/5 câu đúng." + (score<4 ? " Dưới 70% — xem lại phần tương ứng trong bài học rồi làm lại nhé." : " Đạt! Sẵn sàng sang Day 50.");
+  document.getElementById("copyBox").value = resultStr;
+}
+function copyResult(){
+  const box = document.getElementById("copyBox");
+  if(!resultStr){ alert("Bạn chưa nộp bài — hãy chọn đáp án và bấm Nộp bài trước."); return; }
+  box.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(resultStr); }
+  else { document.execCommand("copy"); }
+  alert("Đã copy: " + resultStr);
+}
+</script>
+</div>
+</body>
+</html>
