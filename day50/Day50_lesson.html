@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 50 — Bảng tổng kết cuối cùng: cấu hình cuối thắng ở đâu, thua ở đâu, và đề tài đóng góp gì mới?</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.75;font-size:16.5px;}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:27px;line-height:1.3;margin:8px 0 6px;}
+h2{font-size:21px;color:var(--gold);margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px;}
+h3{font-size:18px;color:var(--cyan);margin:22px 0 6px;}
+p{margin:10px 0;}
+.sub{color:var(--muted);}
+.hero{width:100%;border-radius:14px;border:1px solid var(--line);margin:14px 0 6px;}
+.cap{color:var(--muted);font-size:14px;text-align:center;margin:0 0 14px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;}
+.card.energy{border-left:5px solid var(--gold);background:#1a1607;}
+.warn{border-left:5px solid var(--red);background:#2a1218;}
+.good{border-left:5px solid var(--green);background:#0f2233;}
+.formula{background:#0a1428;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;text-align:center;font-size:19px;overflow-x:auto;}
+.formula small{display:block;font-size:14px;color:var(--muted);margin-top:6px;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;}
+th{background:#16224a;color:var(--gold);}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;}
+ul,ol{margin:8px 0 8px 22px;padding:0;}
+li{margin:6px 0;}
+code{background:#1a2447;padding:2px 7px;border-radius:6px;font-size:15px;}
+a{color:var(--cyan);}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;text-decoration:none;margin:10px 8px 0 0;}
+.tag{display:inline-block;background:#1a2447;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13.5px;color:var(--muted);margin:2px 4px 2px 0;}
+svg{display:block;margin:14px auto;max-width:100%;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="sub">Phase 2 — Đề tài Tiny Vietnamese LM • Ngày 50 / 60 • Nhóm ngày 45–53: thí nghiệm</p>
+<h1>Ngày 50 — Bảng tổng kết cuối cùng: cấu hình cuối thắng ở đâu, thua ở đâu, và đề tài đóng góp gì mới?</h1>
+<p class="sub">Advisor buổi sáng — đọc ~15 phút, nhiệm vụ điền bảng tổng kết thật vào buổi lab tối nay. Hôm qua (Day 49) đã đo VMLU đủ bộ và năng lượng trọn vòng cho cấu hình cuối. Hôm nay gộp sáu ô E0–E5 thành <b>một bảng duy nhất</b>, đọc xem cấu hình cuối thắng ở đâu và thua ở đâu, vẽ <b>frontier Pareto cuối cùng</b> — rồi viết được câu trả lời cho câu hỏi khó nhất của cả đề tài: "công trình này đóng góp gì mới?"</p>
+<img class="hero" src="img/hero50.webp" alt="Bảng xếp hạng các mô hình nhỏ với đồng hồ đo năng lượng bên cạnh">
+<p class="cap">Sáu thí nghiệm, một bảng duy nhất — và bảng đó phải tự trả lời được câu hỏi: vì sao chọn cấu hình này mà không phải cấu hình kia.</p>
+
+<div class="card">
+🎯 <b>Mục tiêu buổi học</b>
+<ul>
+<li><b>Gộp E0–E5 thành một bảng:</b> 7 cột kết quả cho mọi cấu hình — PPL, VMLU tổng + nhóm yếu nhất, kWh train, joules/token, PPL/kWh, VMLU/kWh — và quy tắc để các hàng so được với nhau.</li>
+<li><b>Đọc thắng/thua theo từng trục:</b> chênh lệch nhỏ hơn khoảng tin cậy thì là <b>hòa</b>, không phải thắng — áp ngưỡng nhiễu E5 và khoảng tin cậy ±1 điểm VMLU vào từng cặp so sánh.</li>
+<li><b>Vẽ frontier Pareto cuối:</b> chất lượng (VMLU) đấu với chi phí (kWh) — tìm điểm gập, điểm nào đắt mà không đáng, điểm nào bị loại.</li>
+<li><b>Viết đóng góp mới của đề tài:</b> 3 đóng góp kèm số đo + khoảng tin cậy + giới hạn — và chuẩn bị sẵn câu trả lời cho 3 câu hỏi khó của hội đồng.</li>
+</ul>
+<p>⏱️ Ước lượng: §1 gộp bảng ~4 phút • §2 đọc thắng/thua ~4 phút • §3 frontier Pareto ~4 phút • §4 đóng góp mới + nhiệm vụ ~3 phút.</p>
+</div>
+
+<h2>Bối cảnh — từ sáu ô rời rạc thành một bảng duy nhất</h2>
+<p>Ma trận E0–E5 đã chạy xong theo thứ tự đã khóa ở Day 41: E0 là sàn n-gram, E1 chốt dữ liệu sạch, E2 chốt tokenizer, E5 đo dao động seed, E3 chốt hình dạng kiến trúc, E4 leo dọc biên Chinchilla với ba cấu hình A/B/C. Mỗi ô trả lời đúng một câu hỏi — nhưng báo cáo không trình bày sáu ô rời rạc, mà trình bày <b>một bảng tổng kết duy nhất</b>: mỗi hàng là một cấu hình, mỗi cột là một thước đo, và người đọc nhìn vào bảng là thấy ngay ai thắng, ai thua, và cái giá phải trả.</p>
+<p>Chú ý: E1, E2, E3 không phải là hàng trong bảng so sánh hôm nay — chúng là <b>quyết định đã khóa</b> trước khi leo Chinchilla: dữ liệu sạch (E1), tokenizer BPE đã chọn (E2), kiến trúc tied embeddings, sâu hay rộng (E3). Mỗi quyết định đã ghi một dòng vào phụ lục đề cương: thứ duy nhất thay đổi là gì, chênh lệch bao nhiêu, có vượt ngưỡng nhiễu E5 không. Bảng hôm nay chỉ so các cấu hình chạy <b>trên cùng các quyết định đã khóa đó</b> — A, B, C và sàn E0.</p>
+<div class="card">
+📌 <b>Nhắc lại — số liệu thật vẫn đang chờ nộp:</b> mọi con số kết quả cụ thể trong bài hôm nay (PPL, VMLU, kWh, joules/token) vẫn là <b>ví dụ minh họa</b>, lấy theo các con số đã dùng nhất quán từ Day 47–49. Ngưỡng dao động seed của E5, PPL held-out của A/B/C ở E4, trần PPL P, accuracy VMLU thật — tất cả đều là số đo thật, chỉ có sau khi lab tối chạy xong và nộp số liệu. Bài hôm nay dạy <i>cách gộp bảng, cách đọc thắng/thua và cách vẽ frontier</i>; bảng cuối chỉ điền số thật khi số đã về. Ô nào chưa đo thì để trống — bảng có ô trống còn hơn bảng có số bịa.
+</div>
+
+<h2>1. Một bảng duy nhất — 7 cột cho mọi cấu hình</h2>
+<p><b>Định nghĩa ngắn:</b> bảng tổng kết là bảng mà mỗi hàng là một cấu hình, mỗi cột là một thước đo đã định nghĩa giống nhau cho mọi hàng. Bảy cột đã khóa từ Day 49: <b>PPL held-out, VMLU tổng, VMLU nhóm yếu nhất, kWh train, joules/token khi suy luận, PPL/kWh, VMLU/kWh</b>. Thiếu một cột thì bảng không trả lời được một câu hỏi — thiếu kWh thì không biết cái giá, thiếu nhóm yếu nhất thì không biết điểm yếu.</p>
+<p>Bảng minh họa dưới đây dùng các con số đã nhất quán từ Day 47–49 (A: 10M tham số / 200M token; B: 25M / 500M; C: 37M / 744M):</p>
+<table>
+<tr><th>Cấu hình</th><th class="num">PPL held-out</th><th class="num">VMLU tổng</th><th class="num">VMLU nhóm yếu nhất (toán)</th><th class="num">kWh train</th><th class="num">J/token suy luận</th><th class="num">VMLU/kWh</th></tr>
+<tr><td><b>E0 — sàn n-gram</b></td><td class="num">~35</td><td class="num">~27%</td><td class="num">~26%</td><td class="num">~0 (CPU, vài phút)</td><td class="num">~0</td><td class="num">—</td></tr>
+<tr><td><b>A — 10M / 200M token</b></td><td class="num">7,8</td><td class="num">49% ±1</td><td class="num">33%</td><td class="num">3,2</td><td class="num">0,9</td><td class="num">15,3</td></tr>
+<tr><td><b>B — 25M / 500M token</b></td><td class="num">7,4</td><td class="num">50% ±1</td><td class="num">34%</td><td class="num">6,5</td><td class="num">1,4</td><td class="num">7,7</td></tr>
+<tr><td><b>C — 37M / 744M token</b></td><td class="num">7,1</td><td class="num">51% ±1</td><td class="num">35%</td><td class="num">14</td><td class="num">2,1</td><td class="num">3,6</td></tr>
+<tr><td><b>Cấu hình cuối (đóng băng Day 48)</b></td><td class="num">= A (nếu số thật khớp)</td><td class="num">= A</td><td class="num">= A</td><td class="num">= A</td><td class="num">= A</td><td class="num">= A</td></tr>
+</table>
+<p><b>Quy tắc vàng để các hàng so được với nhau:</b> mọi con số trong bảng phải đo bằng <b>cùng một thước</b> — cùng prompt format VMLU, cùng seed lấy mẫu, cùng checkpoint đo, cùng GPU và cùng công cụ đo năng lượng. Một hàng đo bằng prompt khác, hay đo trên checkpoint chưa train đủ token, thì hàng đó <b>không so được</b> với các hàng còn lại — phải ghi chú rõ trong bảng hoặc bỏ hàng đó ra, không được để nó đứng cạnh các hàng khác như thể ngang hàng. Đây là lỗi hay gặp nhất khi gộp bảng: số thì có đủ bảy cột, nhưng mỗi cột đo một kiểu, và bảng trông đầy đủ mà thực ra không so được gì.</p>
+<p><b>Bẫy đọc ngược tỉ số — PPL/kWh:</b> cột PPL/kWh trong bảng trên đã lược đi vì nó dễ đọc sai. PPL càng thấp càng tốt, nên "PPL trên mỗi kWh" đọc ngược với "VMLU trên mỗi kWh": A có PPL/kWh ≈ 2,4 còn C chỉ ≈ 0,5 — con số nhỏ hơn lại là tốt hơn, ngược trực giác. Vì vậy thước đo chính để so hiệu quả năng lượng là <b>VMLU/kWh (càng cao càng tốt)</b>: A cho 15,3 điểm VMLU trên mỗi kWh, gấp đôi B (7,7) và gấp hơn bốn lần C (3,6). Nếu báo cáo dùng PPL/kWh thì phải ghi rõ chiều đọc, không thì người đọc hiểu ngược.</p>
+<svg width="720" height="230" viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bang tong ket 7 cot cho moi cau hinh">
+<rect x="0" y="0" width="720" height="230" rx="12" fill="#101830"/>
+<text x="360" y="26" text-anchor="middle" fill="#f5c542" font-size="16" font-weight="bold">Một bảng, bảy cột — thiếu một cột là mất một câu hỏi</text>
+<g font-size="14" fill="#e8edf7">
+<text x="60" y="70">PPL held-out → cấu hình nào dự đoán tốt nhất?</text>
+<text x="60" y="100">VMLU tổng + nhóm yếu nhất → biết gì, yếu ở đâu?</text>
+<text x="60" y="130">kWh train + J/token → cái giá phải trả là bao nhiêu?</text>
+<text x="60" y="160">VMLU/kWh → ai cho nhiều chất lượng nhất trên mỗi kWh?</text>
+<text x="360" y="200" text-anchor="middle" fill="#4ade80" font-weight="bold">Cùng thước đo cho mọi hàng — khác thước thì không so được</text>
+</g>
+</svg>
+<p><b>Lỗi thường gặp:</b> điền bảng bằng số đo ở các thời điểm khác nhau — PPL đo tháng trước bằng prompt cũ, VMLU đo hôm nay bằng prompt mới — rồi so A với C như thể hai số cùng một thước. Quy tắc đã khóa từ Day 36: mọi lần đo so sánh đều dùng cùng prompt format, cùng seed, cùng checkpoint. Trước khi điền một ô vào bảng, hỏi: "ô này đo bằng đúng thước của bảng chưa?" — chưa thì đo lại, không điền tạm.</p>
+<div class="formula">VMLU / kWh = accuracy VMLU đủ bộ ÷ kWh train
+<small>Thước đo chính của đề tài: chất lượng trên mỗi đơn vị điện đã đốt — càng cao càng tốt • A: 15,3 • B: 7,7 • C: 3,6 (minh họa)</small></div>
+
+<h2>2. Thắng/thua theo từng trục — chênh lệch nhỏ hơn khoảng tin cậy thì là hòa</h2>
+<p>Có bảng rồi, giờ đọc bảng. Quy tắc quan trọng nhất của cả buổi hôm nay: <b>một chênh lệch chỉ được gọi là "thắng" khi nó vượt quá sai số đo</b>. Chênh lệch nhỏ hơn khoảng tin cậy thì hai cấu hình <b>hòa nhau</b> trên trục đó — dù con số của bên này nhìn cao hơn bên kia. Gọi hòa là thắng là phóng đại kết quả; hội đồng chỉ cần hỏi "chênh lệch này có vượt sai số đo không" là lộ ngay.</p>
+<p><b>Trục PPL:</b> C đạt 7,1, A đạt 7,8 — C hơn A 0,7 điểm PPL. Ngưỡng nhiễu của E5 (dao động seed, minh họa ±0,6 PPL) cho thấy 0,7 chỉ vừa vượt ngưỡng — C thắng PPL, nhưng là <b>thắng sát ngưỡng</b>, không phải thắng áp đảo. Viết vào báo cáo phải viết đúng như vậy: "C hơn A 0,7 PPL, vừa vượt ngưỡng dao động seed ±0,6" — không viết "C vượt trội" khi con số chỉ vừa qua vạch.</p>
+<p><b>Trục VMLU:</b> B hơn A 1 điểm, C hơn A 2 điểm — nhưng khoảng tin cậy VMLU đủ bộ là ±1 điểm. B hơn A 1 điểm là <b>hòa</b> (chênh lệch bằng đúng khoảng tin cậy, không vượt). C hơn A 2 điểm là thắng, nhưng thắng mong manh — chỉ vừa vượt ±1 điểm. Nói cách khác: trên trục "mô hình biết gì", ba cấu hình A/B/C gần như <b>ngang nhau</b>, dù C tốn gấp hơn bốn lần điện của A. Đây là phát hiện quan trọng nhất của bảng: leo từ A lên C, PPL cải thiện rõ, nhưng VMLU gần như đứng yên.</p>
+<p><b>Trục năng lượng:</b> đây mới là nơi chênh lệch thật sự lớn. Train: C tốn 14 kWh, gấp 4,4 lần A (3,2 kWh). Suy luận: C tốn 2,1 joules/token, gấp 2,3 lần A (0,9). VMLU/kWh: A 15,3 điểm/kWh, C chỉ 3,6 — A hiệu quả gấp 4,3 lần. Không có khoảng tin cậy nào làm các chênh lệch này biến mất: chúng lớn hơn sai số đo hàng chục lần. Kết luận của bảng, viết gọn một câu: <b>C thắng PPL sát ngưỡng, hòa gần như toàn bộ về VMLU, và thua xa về hiệu quả năng lượng</b> — vì vậy cấu hình cuối là A, không phải C.</p>
+<table>
+<tr><th>Trục so sánh</th><th>A so với C (minh họa)</th><th>Sai số đo</th><th>Kết luận đúng</th></tr>
+<tr><td><b>PPL held-out</b></td><td class="num">C hơn A 0,7 (7,1 so với 7,8)</td><td class="num">Ngưỡng nhiễu E5 ±0,6</td><td>C thắng <b>sát ngưỡng</b> — không áp đảo</td></tr>
+<tr><td><b>VMLU tổng</b></td><td class="num">C hơn A 2 điểm (51% so với 49%)</td><td class="num">Khoảng tin cậy ±1 điểm</td><td>C thắng <b>mong manh</b>; B hơn A 1 điểm là <b>hòa</b></td></tr>
+<tr><td><b>VMLU nhóm toán</b></td><td class="num">C hơn A 2 điểm (35% so với 33%)</td><td class="num">Khoảng tin cậy ±1 điểm</td><td>Nhóm yếu nhất cải thiện chậm nhất — giới hạn kiến trúc, không phải dữ liệu</td></tr>
+<tr><td><b>Hiệu quả năng lượng</b></td><td class="num">A: 15,3 điểm/kWh; C: 3,6 điểm/kWh</td><td class="num">Chênh lệch gấp 4,3 lần</td><td>A thắng <b>áp đảo</b> — vượt xa mọi sai số đo</td></tr>
+</table>
+<div class="card warn">⚠️ <b>Bẫy hay gặp — báo cáo "C tốt nhất" mà giấu chi phí:</b> chỉ khoe "C đạt PPL 7,1 thấp nhất, VMLU 51% cao nhất" trong slide bảo vệ mà không nhắc C tốn gấp 4,4 lần điện. Hội đồng chỉ cần hỏi một câu "đắt gấp mấy lần để đổi lấy 2 điểm VMLU?" là toàn bộ câu chuyện sụp xuống. Quy tắc: mọi câu "X tốt nhất" trong báo cáo phải kèm ngay cái giá của X — tốt nhất về cái gì, đắt hơn bao nhiêu, và có đáng không.</div>
+
+<h2>3. Frontier Pareto cuối cùng — điểm gập nằm ở A</h2>
+<p><b>Định nghĩa ngắn:</b> frontier Pareto là đường nối các cấu hình mà <b>không cấu hình nào vừa tốt hơn vừa rẻ hơn</b> cấu hình đó. Một cấu hình bị loại khỏi frontier (dominated) khi có cấu hình khác vừa cho chất lượng cao hơn vừa tốn ít điện hơn. Vẽ frontier là cách trả lời bằng hình: "với ngân sách điện này thì chất lượng tốt nhất là bao nhiêu — và trả thêm điện thì được thêm bao nhiêu chất lượng?"</p>
+<p>Vẽ VMLU (trục dọc) theo kWh train (trục ngang) với bốn điểm E0, A, B, C (số minh họa):</p>
+<svg width="720" height="300" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Frontier Pareto VMLU theo kWh train">
+<rect x="0" y="0" width="720" height="300" rx="12" fill="#101830"/>
+<text x="360" y="26" text-anchor="middle" fill="#f5c542" font-size="16" font-weight="bold">Frontier Pareto — VMLU (dọc) theo kWh train (ngang)</text>
+<g font-size="13" fill="#e8edf7">
+<line x1="80" y1="250" x2="680" y2="250" stroke="#22305a" stroke-width="2"/>
+<line x1="80" y1="250" x2="80" y2="50" stroke="#22305a" stroke-width="2"/>
+<text x="360" y="282" text-anchor="middle" fill="#93a0bd">kWh train → (E0: ~0 • A: 3,2 • B: 6,5 • C: 14)</text>
+<text x="30" y="150" text-anchor="middle" fill="#93a0bd" transform="rotate(-90 30 150)">VMLU tổng (%)</text>
+<polyline points="100,218 240,95 370,85 640,72" fill="none" stroke="#4ade80" stroke-width="3"/>
+<circle cx="100" cy="218" r="8" fill="#93a0bd"/><text x="100" y="242" text-anchor="middle" fill="#93a0bd">E0 • 27%</text>
+<circle cx="240" cy="95" r="9" fill="#f5c542"/><text x="240" y="75" text-anchor="middle" fill="#f5c542" font-weight="bold">A • 49% ★ ĐIỂM GẬP</text>
+<circle cx="370" cy="85" r="8" fill="#67e8f9"/><text x="370" y="65" text-anchor="middle" fill="#67e8f9">B • 50%</text>
+<circle cx="640" cy="72" r="8" fill="#f87171"/><text x="640" y="52" text-anchor="middle" fill="#f87171">C • 51%</text>
+<text x="360" y="200" text-anchor="middle" fill="#93a0bd">E0 → A: 0,15 kWh cho mỗi điểm VMLU thêm • A → B: 3,3 kWh/điểm • B → C: 7,5 kWh/điểm</text>
+</g>
+</svg>
+<p><b>Đọc frontier — ba điều thấy ngay:</b></p>
+<ul>
+<li><b>A là điểm gập (knee):</b> từ E0 lên A, mỗi điểm VMLU thêm chỉ tốn 0,15 kWh (22 điểm VMLU với 3,2 kWh). Từ A lên B, mỗi điểm thêm tốn 3,3 kWh — đắt gấp 22 lần. Từ B lên C, mỗi điểm thêm tốn 7,5 kWh — đắt gấp 50 lần so với đoạn E0→A. Sau A, đường frontier gần như nằm ngang: trả thêm rất nhiều điện mà chất lượng gần như không nhích. Điểm gập là đáp án cho RQ1: điểm tối ưu nằm ở A, không phải ở C.</li>
+<li><b>Không có điểm nào bị loại hoàn toàn</b> (với số minh họa): B và C đều cho VMLU cao hơn A một chút, nên chúng vẫn nằm trên frontier — nhưng chúng nằm ở đoạn frontier "đắt": mỗi điểm VMLU thêm tốn gấp nhiều lần. Một cấu hình nằm trên frontier vẫn có thể là lựa chọn tồi, nếu cái giá của nó vượt ngân sách của bài toán. Frontier nói "đắt bao nhiêu", ngân sách nói "đáng hay không" — và ngân sách của đề tài này là tiết kiệm năng lượng.</li>
+<li><b>E0 là điểm neo:</b> n-gram gần như không tốn điện mà đã đạt 27% VMLU — hơn sàn ngẫu nhiên 25% có 2 điểm. E0 nhắc nhở một sự thật khó chịu: mô hình neural 10 triệu tham số phải tốn 3,2 kWh mới hơn sàn n-gram 22 điểm. Nếu một ngày nào đó có cấu hình neural chỉ hơn E0 vài điểm mà tốn hàng chục kWh, thì cấu hình đó đã thua cả sàn — frontier sẽ loại nó ngay. Mọi cấu hình trong báo cáo đều phải so với E0, không chỉ so với nhau.</li>
+</ul>
+<p><b>Frontier thứ hai — VMLU theo joules/token suy luận:</b> train trả một lần, suy luận trả mãi mãi (Day 49), nên frontier suy luận mới là frontier quyết định. A: 0,9 J/token; B: 1,4; C: 2,1 — với cùng một VMLU gần như ngang nhau (49–51%), A rẻ hơn C 2,3 lần <b>mỗi lần trả lời một câu hỏi</b>. Nhân với 10 tỉ token suy luận tương lai, chênh lệch đó là hàng nghìn kWh. Vẽ cả hai frontier vào báo cáo: frontier train trả lời "huấn luyện bao nhiêu thì đủ", frontier suy luận trả lời "vận hành bao nhiêu thì rẻ" — và cả hai đều gập ở A.</p>
+<div class="card energy">⚡ <b>Góc tiết kiệm năng lượng:</b> điểm gập A là toàn bộ câu chuyện tiết kiệm năng lượng của đề tài gói trong một hình: leo từ A lên C tốn thêm 10,8 kWh train (gấp 4,4 lần) để đổi lấy 2 điểm VMLU — mà 2 điểm đó còn nằm trong khoảng tin cậy ±1 điểm, tức là có thể chỉ là nhiễu. Nói cách khác: đề tài không chứng minh "mô hình nhỏ tốt bằng mô hình lớn", mà chứng minh "mô hình lớn hơn không đáng tiền điện" — và đó là một kết luận mạnh hơn, vì nó có số đo đứng sau. Khi viết báo cáo, đừng xin lỗi vì cấu hình cuối "chỉ" là A; hãy viết vì sao A là lựa chọn đúng đắn về mặt năng lượng.</div>
+
+<h2>4. Đóng góp mới của đề tài — viết sao cho hội đồng tin</h2>
+<p>Đến đây, câu hỏi "đề tài này đóng góp gì mới?" đã có đáp án bằng số — nhưng đáp án bằng số chưa phải là đoạn văn trong báo cáo. Một đóng góp viết được vào báo cáo phải có đủ bốn thứ: <b>điều khẳng định, số đo, khoảng tin cậy và giới hạn</b>. Thiếu giới hạn thì đóng góp thành khoe khoang; thiếu số đo thì đóng góp thành khẩu hiệu.</p>
+<p><b>Ba đóng góp nháp</b> (điền số thật sau lab tối nay, cấu trúc giữ nguyên):</p>
+<ul>
+<li><b>Đóng góp 1 — điểm tối ưu Chinchilla cho tiếng Việt ở quy mô nhỏ (RQ1):</b> "Với dữ liệu Wikipedia-vi và ngân sách một GPU RTX 4090, điểm tối ưu nằm ở cấu hình A (10M tham số, 200M token, D/N = 20): VMLU đủ bộ ___% ±1 điểm, PPL held-out ___. Cấu hình C (37M, 744M token) chỉ hơn ___ điểm VMLU — trong khoảng tin cậy — trong khi tốn gấp ___ lần điện train và ___ lần joules/token khi suy luận. Giới hạn: kết luận chỉ đúng trong dải 10–37M tham số đã đo; ngoài dải này chưa có số liệu."</li>
+<li><b>Đóng góp 2 — dữ liệu sạch cho VMLU cao hơn với cùng chi phí (RQ2):</b> "Dữ liệu Wikipedia-vi đã khử trùng lặp (E1) cho VMLU đủ bộ cao hơn dữ liệu thô ___ điểm, vượt khoảng tin cậy ±1 điểm — cải tiến thật, không phải nhiễu — trong khi chi phí train không đổi (cùng N, cùng D). Hiệu quả rõ nhất ở nhóm ngôn ngữ/thường thức, yếu nhất ở nhóm toán/suy luận. Giới hạn: chỉ đo trên một nguồn dữ liệu (Wikipedia-vi) và một ngôn ngữ (tiếng Việt)."</li>
+<li><b>Đóng góp 3 — thước đo VMLU/kWh và điểm gập năng lượng (RQ3):</b> "Cấu hình cuối cho ___ điểm VMLU trên mỗi kWh train và ___ joules/token khi suy luận — rẻ hơn cấu hình C khoảng ___ lần ở 10 tỉ token suy luận. Frontier Pareto VMLU–kWh gập ở cấu hình A: sau A, mỗi điểm VMLU thêm tốn gấp 22–50 lần điện so với đoạn trước A. Giới hạn: đo trên một GPU duy nhất; hệ số phát thải CO2 chưa có số đáng tin nên báo cáo chỉ dùng kWh."</li>
+</ul>
+<p><b>Ba câu hỏi hội đồng sẽ hỏi — chuẩn bị sẵn tối nay:</b></p>
+<ol>
+<li><b>"Sao không chạy cấu hình lớn hơn C?"</b> — Trả lời: vì frontier đã nằm ngang sau A: từ B lên C đã tốn 7,5 kWh cho mỗi điểm VMLU, và chênh lệch VMLU còn nằm trong khoảng tin cậy. Chạy lớn hơn nữa không trả lời thêm RQ nào — đề cương cho phép cắt thí nghiệm bằng một dòng lý do (Day 38), và chạy mù thì không lấy lại được GPU-giờ.</li>
+<li><b>"VMLU 49% thì có thấp quá không?"</b> — Trả lời: so với sàn ngẫu nhiên 25% thì gấp đôi; so với baseline n-gram E0 (~27%) thì hơn 22 điểm; và điểm yếu nhất (toán 33%) đã viết thẳng vào báo cáo kèm giải thích giới hạn kiến trúc. Đề tài không hứa mô hình nhỏ biết mọi thứ — nó hứa mô hình nhỏ biết đủ thứ với cái giá rẻ nhất, và số đo đứng sau lời hứa đó.</li>
+<li><b>"Số này đo một lần thì làm sao tin được?"</b> — Trả lời: E5 đã lặp seed để có ngưỡng dao động; VMLU đo đủ bộ 10.880 câu với khoảng tin cậy ±1 điểm; mọi lần đo so sánh dùng cùng prompt format, cùng seed, cùng checkpoint. Và ngày mai (Day 51) sẽ đo kiểm chứng độc lập một lần nữa bằng seed và prompt khác — nếu số lệch khỏi khoảng tin cậy thì báo cáo sẽ ghi cả hai số, không giấu số xấu.</li>
+</ol>
+<div class="card good">✅ <b>Tóm tắt:</b> Gộp E0–E5 thành một bảng 7 cột — mọi hàng đo bằng cùng một thước, ô nào chưa đo thì để trống. Chênh lệch nhỏ hơn khoảng tin cậy thì là hòa: C thắng PPL sát ngưỡng, hòa gần như toàn bộ về VMLU, thua xa về hiệu quả năng lượng. Frontier Pareto gập ở A — sau A mỗi điểm VMLU đắt gấp 22–50 lần. Ba đóng góp mới của đề tài: điểm tối ưu Chinchilla cho tiếng Việt ở quy mô nhỏ, dữ liệu sạch cho VMLU cao hơn với cùng chi phí, và thước đo VMLU/kWh với điểm gập năng lượng — mỗi đóng góp kèm số đo, khoảng tin cậy và giới hạn.</div>
+
+<h2>Nhiệm vụ lab tối nay (Day 50)</h2>
+<ol>
+<li><b>Điền bảng tổng kết 7 cột</b> vào phụ lục đề cương: các hàng E0, A, B, C và cấu hình cuối — PPL held-out, VMLU tổng + nhóm yếu nhất, kWh train, joules/token, PPL/kWh, VMLU/kWh. Số nào là số thật đã đo thì điền, ô nào chưa có thì để trống, không bịa. Kiểm tra lại: mọi hàng có cùng prompt format, seed và checkpoint đo không?</li>
+<li><b>Vẽ frontier Pareto cuối</b> bằng code (không vẽ tay): VMLU theo kWh train và VMLU theo joules/token suy luận; đánh dấu điểm gập A, tính kWh cho mỗi điểm VMLU thêm ở từng đoạn (E0→A, A→B, B→C) và ghi vào chú thích hình.</li>
+<li><b>Viết câu "thắng/hòa/thua" cho từng cặp so sánh</b> (A–B, A–C, B–C) trên từng trục PPL, VMLU, năng lượng — đối chiếu chênh lệch với ngưỡng nhiễu E5 và khoảng tin cậy ±1 điểm VMLU. Cặp nào chênh lệch nhỏ hơn sai số đo thì ghi "hòa", không ghi "thắng".</li>
+<li><b>Viết nháp 3 đóng góp mới</b> theo mẫu §4 vào báo cáo — điền số thật, khoảng tin cậy và giới hạn. Chuẩn bị sẵn câu trả lời cho 3 câu hỏi hội đồng ở §4, mỗi câu không quá 3 câu văn.</li>
+</ol>
+<p>Ngày mai, ngày 51: đo kiểm chứng độc lập — đo lại bảng tổng kết bằng seed và prompt format khác để chắc các con số không phải may mắn một lần đo, rồi khóa số liệu trước khi viết báo cáo.</p>
+
+<p><a class="btn" href="Day50_quiz.html">📝 Làm quiz Ngày 50</a> <a class="btn" href="Day50_video.mp4">🎬 Xem video Ngày 50</a></p>
+<p class="sub">Phase 2 — Tiny Vietnamese LM • Day 50/60 • Đề tài: mô hình ngôn ngữ tiếng Việt nhỏ, tiết kiệm năng lượng.</p>
+</div>
+</body>
+</html>

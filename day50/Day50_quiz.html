@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 50 Quiz — Bảng tổng kết cuối cùng: cấu hình cuối thắng ở đâu, thua ở đâu?</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.7;font-size:16.5px;}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:26px;line-height:1.3;margin:6px 0 8px;}
+.sub{color:var(--muted);}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;}
+.q h3{margin:0 0 10px;font-size:17px;color:var(--gold);}
+label{display:block;padding:8px 10px;border-radius:8px;cursor:pointer;margin:4px 0;}
+label:hover{background:#1a2447;}
+input{margin-right:8px;}
+.expl{display:none;margin-top:10px;padding:10px 14px;border-left:4px solid var(--green);background:#0f2233;border-radius:0 10px 10px 0;font-size:15.5px;}
+.expl.wrong{border-left-color:var(--red);background:#2a1218;}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;border:none;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+.btn2{display:inline-block;background:#1a2447;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+#result{font-size:18px;font-weight:700;margin:16px 0 6px;}
+#copyBox{width:100%;background:#0a1428;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;}
+.note{color:var(--muted);font-size:14.5px;margin-top:14px;}
+a{color:var(--cyan);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📝 Day 50 Quiz — Bảng tổng kết cuối cùng: cấu hình cuối thắng ở đâu, thua ở đâu?</h1>
+<p class="sub">5 câu trắc nghiệm • Chọn đáp án rồi bấm "Nộp bài" để chấm điểm ngay trong file. File HTML này không tự gửi kết quả về được — làm xong bấm "Copy kết quả" rồi paste vào chat để trợ lý ghi điểm.</p>
+
+<div class="q" id="q1">
+<h3>Câu 1. Điều kiện nào bắt buộc để các hàng trong bảng tổng kết 7 cột so được với nhau?</h3>
+<label><input type="radio" name="q1" value="A"> A. Mọi con số phải đo bằng cùng một thước: cùng prompt format VMLU, cùng seed lấy mẫu, cùng checkpoint đo, cùng GPU và cùng công cụ đo năng lượng — một hàng đo bằng thước khác thì không so được với các hàng còn lại, phải ghi chú rõ hoặc bỏ ra</label>
+<label><input type="radio" name="q1" value="B"> B. Chỉ cần đủ bảy cột là so được — thước đo của từng ô không quan trọng vì bảng tổng kết chỉ cần nhìn bề ngoài đầy đủ, hội đồng không kiểm tra cách đo của từng ô</label>
+<label><input type="radio" name="q1" value="C"> C. Chỉ cần PPL đo cùng thước là đủ — các cột còn lại (VMLU, kWh, joules/token) đo kiểu gì cũng được vì chúng là các đại lượng độc lập, không ảnh hưởng đến việc so sánh giữa các cấu hình</label>
+<label><input type="radio" name="q1" value="D"> D. Chỉ cần các hàng có cùng số tham số là so được — cấu hình khác nhau về N và D thì vốn đã không so được với nhau, nên bảng tổng kết thực ra chỉ nên có một hàng duy nhất là cấu hình cuối</label>
+<div class="expl" id="e1"><b>Đúng: A.</b> Bảng chỉ có giá trị khi mọi hàng đo bằng cùng một thước — cùng prompt format, seed, checkpoint, GPU và công cụ đo năng lượng. PPL đo bằng prompt cũ, VMLU đo bằng prompt mới thì hai số đó không so được, dù bảng trông đầy đủ bảy cột. Trước khi điền một ô, hỏi: "ô này đo bằng đúng thước của bảng chưa?" — chưa thì đo lại, không điền tạm.</div>
+</div>
+
+<div class="q" id="q2">
+<h3>Câu 2. C hơn A 0,7 điểm PPL (ngưỡng nhiễu E5 là ±0,6), B hơn A 1 điểm VMLU và C hơn A 2 điểm VMLU (khoảng tin cậy ±1 điểm). Kết luận đúng là gì?</h3>
+<label><input type="radio" name="q2" value="A"> A. C thắng áp đảo cả hai trục — vì con số của C cao hơn A ở mọi cột nên cấu hình cuối phải là C, và A chỉ là phương án dự phòng khi hết ngân sách điện</label>
+<label><input type="radio" name="q2" value="B"> B. C thắng PPL sát ngưỡng (0,7 chỉ vừa vượt ±0,6); B hơn A 1 điểm VMLU là hòa vì chênh lệch bằng đúng khoảng tin cậy; C hơn A 2 điểm VMLU là thắng mong manh — nói cách khác, về "mô hình biết gì" thì A, B, C gần như ngang nhau dù C tốn gấp hơn bốn lần điện</label>
+<label><input type="radio" name="q2" value="C"> C. B hơn A 1 điểm VMLU là thắng rõ ràng — vì 1 điểm vẫn là hơn, khoảng tin cậy ±1 điểm chỉ áp dụng cho mẫu nhỏ 200 câu, không áp dụng cho đo đủ bộ 10.880 câu</label>
+<label><input type="radio" name="q2" value="D"> D. Không kết luận được gì từ các chênh lệch này — vì mọi chênh lệch đều nhỏ nên toàn bộ ma trận E0–E5 là vô nghĩa, phải chạy lại tất cả các thí nghiệm với mô hình lớn hơn mới có kết luận</label>
+<div class="expl" id="e2"><b>Đúng: B.</b> Chênh lệch chỉ được gọi là "thắng" khi vượt quá sai số đo: 0,7 PPL vừa vượt ngưỡng nhiễu ±0,6 nên C thắng PPL sát ngưỡng; 1 điểm VMLU bằng đúng khoảng tin cậy ±1 nên B–A là hòa; 2 điểm VMLU vừa vượt ±1 nên C thắng mong manh. Phát hiện quan trọng nhất của bảng: leo từ A lên C, PPL cải thiện rõ, nhưng VMLU gần như đứng yên — trong khi C tốn gấp 4,4 lần điện train của A.</div>
+</div>
+
+<div class="q" id="q3">
+<h3>Câu 3. Frontier Pareto VMLU–kWh gập ở A: E0→A tốn 0,15 kWh cho mỗi điểm VMLU thêm, A→B tốn 3,3 kWh/điểm, B→C tốn 7,5 kWh/điểm. Điều này nói lên gì?</h3>
+<label><input type="radio" name="q3" value="A"> A. A là điểm gập (knee): sau A, mỗi điểm VMLU thêm đắt gấp 22–50 lần so với đoạn trước A — đường frontier gần như nằm ngang, trả thêm rất nhiều điện mà chất lượng gần như không nhích; đó là đáp án cho RQ1, điểm tối ưu nằm ở A</label>
+<label><input type="radio" name="q3" value="B"> B. B và C bị loại khỏi frontier vì chúng đắt hơn A — một cấu hình đắt hơn thì tự động bị loại, bất kể nó có cho VMLU cao hơn hay không, vì frontier chỉ giữ lại cấu hình rẻ nhất</label>
+<label><input type="radio" name="q3" value="C"> C. E0 là cấu hình tốt nhất vì nó gần như không tốn điện mà vẫn đạt 27% VMLU — frontier chứng minh mô hình neural là không cần thiết, nên báo cáo nên kết luận dùng n-gram thay cho mô hình neural</label>
+<label><input type="radio" name="q3" value="D"> D. Điểm gập không có ý nghĩa gì — vì cả ba cấu hình A, B, C đều nằm trên frontier nên chúng tốt như nhau, và việc chọn A hay C chỉ tùy sở thích cá nhân, không có căn cứ bằng số đo</label>
+<div class="expl" id="e3"><b>Đúng: A.</b> Điểm gập là nơi chi phí biên tăng vọt: sau A, mỗi điểm VMLU thêm tốn gấp 22 lần (A→B) rồi gấp 50 lần (B→C) so với đoạn E0→A. B và C không bị loại hoàn toàn vì chúng vẫn cho VMLU cao hơn một chút — nhưng chúng nằm ở đoạn frontier "đắt". Frontier nói "đắt bao nhiêu", ngân sách của đề tài (tiết kiệm năng lượng) nói "đáng hay không" — và cả hai frontier (train và suy luận) đều gập ở A.</div>
+</div>
+
+<div class="q" id="q4">
+<h3>Câu 4. Vì sao cột PPL/kWh bị lược khỏi bảng tổng kết, và thước đo hiệu quả năng lượng chính là gì?</h3>
+<label><input type="radio" name="q4" value="A"> A. Vì PPL/kWh không đo được — PPL là xác suất nên không chia được cho kWh, còn VMLU/kWh đo được vì VMLU là tỉ lệ phần trăm nên chia được cho kWh; đó là lý do duy nhất</label>
+<label><input type="radio" name="q4" value="B"> B. Vì PPL càng thấp càng tốt nên "PPL trên mỗi kWh" đọc ngược với "VMLU trên mỗi kWh": A có PPL/kWh ≈ 2,4 còn C chỉ ≈ 0,5 — con số nhỏ hơn lại là tốt hơn, ngược trực giác, dễ khiến người đọc hiểu ngược; thước đo chính là VMLU/kWh (càng cao càng tốt): A 15,3 điểm/kWh, gấp đôi B và gấp hơn bốn lần C</label>
+<label><input type="radio" name="q4" value="C"> C. Vì PPL/kWh của A và C bằng nhau nên cột này không phân biệt được các cấu hình — lược đi cho bảng gọn, không liên quan gì đến chiều đọc của tỉ số</label>
+<label><input type="radio" name="q4" value="D"> D. Vì hội đồng không quan tâm đến PPL — chỉ cần VMLU và kWh là đủ, PPL là thước đo cũ từ Day 34 đã bị loại khỏi đề tài từ lâu</label>
+<div class="expl" id="e4"><b>Đúng: B.</b> Đây là bẫy đọc ngược tỉ số: với PPL thì số càng nhỏ càng tốt, nên PPL/kWh nhỏ hơn lại là tốt hơn — ngược trực giác và ngược chiều với VMLU/kWh. Thước đo chính để so hiệu quả năng lượng là VMLU/kWh (càng cao càng tốt): A 15,3 điểm/kWh, B 7,7, C 3,6. Nếu báo cáo dùng PPL/kWh thì phải ghi rõ chiều đọc, không thì người đọc hiểu ngược.</div>
+</div>
+
+<div class="q" id="q5">
+<h3>Câu 5. Hội đồng hỏi: "Sao không chạy cấu hình lớn hơn C?" — câu trả lời nào đứng vững nhất?</h3>
+<label><input type="radio" name="q5" value="A"> A. "Vì hết tiền điện" — trả lời ngắn gọn, trung thực về ngân sách, không cần số liệu vì ai cũng hiểu chạy mô hình lớn thì tốn điện</label>
+<label><input type="radio" name="q5" value="B"> B. "Vì frontier đã nằm ngang sau A: từ B lên C đã tốn 7,5 kWh cho mỗi điểm VMLU thêm, và chênh lệch VMLU còn nằm trong khoảng tin cậy ±1 điểm — chạy lớn hơn nữa không trả lời thêm RQ nào, đề cương cho phép cắt thí nghiệm bằng một dòng lý do, và chạy mù thì không lấy lại được GPU-giờ"</label>
+<label><input type="radio" name="q5" value="C"> C. "Vì cấu hình C đã là lớn nhất có thể chạy trên RTX 4090" — giới hạn phần cứng là lý do thuyết phục nhất, không cần nhắc đến frontier hay khoảng tin cậy vì hội đồng chỉ quan tâm đến phần cứng</label>
+<label><input type="radio" name="q5" value="D"> D. "Vì chúng tôi sẽ chạy cấu hình lớn hơn ở nghiên cứu tiếp theo" — hứa hẹn tương lai là cách trả lời an toàn nhất, vừa không phải giải thích số liệu hiện tại vừa thể hiện tham vọng của đề tài</label>
+<div class="expl" id="e5"><b>Đúng: B.</b> Câu trả lời đứng vững phải có số đo đứng sau: frontier nằm ngang sau A (7,5 kWh cho mỗi điểm VMLU từ B lên C), chênh lệch VMLU trong khoảng tin cậy, và nguyên tắc thiết kế thí nghiệm — chạy thêm không trả lời thêm RQ nào thì cắt bằng một dòng lý do (Day 38). A chỉ nêu ngân sách mà không có số; C viện phần cứng trong khi vấn đề là hiệu quả biên; D trốn tránh câu hỏi bằng lời hứa tương lai.</div>
+</div>
+
+<button class="btn" onclick="grade()">Nộp bài</button>
+<button class="btn2" onclick="copyResult()">Copy kết quả</button>
+<div id="result"></div>
+<input id="copyBox" readonly value="Chưa có kết quả — hãy bấm Nộp bài trước.">
+<p class="note">💡 File HTML này không tự gửi kết quả về được. Sau khi bấm "Copy kết quả", paste chuỗi "Day50 Quiz: 1A 2B … — s/5" vào chat để trợ lý ghi điểm. Điểm dưới 70% (dưới 4/5) — xem lại phần tương ứng trong bài học rồi làm lại nhé.</p>
+<p><a href="Day50_lesson.html">← Quay lại bài học Ngày 50</a></p>
+
+<script>
+const answers = {q1:"A", q2:"B", q3:"A", q4:"B", q5:"B"};
+let resultStr = "";
+function grade(){
+  let score = 0; const letters = [];
+  for(let i=1;i<=5;i++){
+    const sel = document.querySelector('input[name="q'+i+'"]:checked');
+    const expl = document.getElementById('e'+i);
+    const letter = sel ? sel.value : "?";
+    letters.push(letter);
+    if(sel && sel.value === answers["q"+i]){ score++; expl.classList.remove("wrong"); }
+    else if(sel){ expl.classList.add("wrong"); }
+    expl.style.display = "block";
+  }
+  resultStr = "Day50 Quiz: " + letters.map((l,i)=>(i+1)+l).join(" ") + " — " + score + "/5";
+  document.getElementById("result").textContent = "🎯 Bạn được " + score + "/5 câu đúng." + (score<4 ? " Dưới 70% — xem lại phần tương ứng trong bài học rồi làm lại nhé." : " Đạt! Sẵn sàng sang Day 51.");
+  document.getElementById("copyBox").value = resultStr;
+}
+function copyResult(){
+  const box = document.getElementById("copyBox");
+  if(!resultStr){ alert("Bạn chưa nộp bài — hãy chọn đáp án và bấm Nộp bài trước."); return; }
+  box.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(resultStr); }
+  else { document.execCommand("copy"); }
+  alert("Đã copy: " + resultStr);
+}
+</script>
+</div>
+</body>
+</html>
