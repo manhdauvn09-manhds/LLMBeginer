@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 51 Quiz — Kiểm chứng chéo số đo trước khi đóng băng</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.7;font-size:16.5px;}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:26px;line-height:1.3;margin:6px 0 8px;}
+.sub{color:var(--muted);}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;}
+.q h3{margin:0 0 10px;font-size:17px;color:var(--gold);}
+label{display:block;padding:8px 10px;border-radius:8px;cursor:pointer;margin:4px 0;}
+label:hover{background:#1a2447;}
+input{margin-right:8px;}
+.expl{display:none;margin-top:10px;padding:10px 14px;border-left:4px solid var(--green);background:#0f2233;border-radius:0 10px 10px 0;font-size:15.5px;}
+.expl.wrong{border-left-color:var(--red);background:#2a1218;}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;border:none;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+.btn2{display:inline-block;background:#1a2447;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+#result{font-size:18px;font-weight:700;margin:16px 0 6px;}
+#copyBox{width:100%;background:#0a1428;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;}
+.note{color:var(--muted);font-size:14.5px;margin-top:14px;}
+a{color:var(--cyan);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📝 Day 51 Quiz — Kiểm chứng chéo số đo trước khi đóng băng</h1>
+<p class="sub">5 câu trắc nghiệm • Chọn đáp án rồi bấm "Nộp bài" để chấm điểm ngay trong file. File HTML này không tự gửi kết quả về được — làm xong bấm "Copy kết quả" rồi paste vào chat để trợ lý ghi điểm.</p>
+
+<div class="q" id="q1">
+<h3>Câu 1. Hai nguồn đo PPL nào sau đây được coi là độc lập với nhau?</h3>
+<label><input type="radio" name="q1" value="A"> A. PPL đọc từ log huấn luyện và PPL tính lại từ checkpoint đã lưu trên cùng tập held-out — log có thể ghi sai, checkpoint không nói dối, hai nguồn đi qua hai con đường khác nhau</label>
+<label><input type="radio" name="q1" value="B"> B. PPL đọc từ hai dòng log khác nhau trong cùng một file log huấn luyện — hai dòng khác nhau là hai nguồn độc lập</label>
+<label><input type="radio" name="q1" value="C"> C. PPL tính hai lần bằng cùng một script trên cùng một checkpoint — chạy hai lần cho ra hai con số là đủ để kiểm chứng chéo</label>
+<label><input type="radio" name="q1" value="D"> D. PPL của cấu hình A và PPL của cấu hình B — hai cấu hình khác nhau là hai nguồn độc lập, so hai số đó với nhau là kiểm chứng chéo</label>
+<div class="expl" id="e1"><b>Đúng: A.</b> Độc lập nghĩa là hai nguồn không cùng đi qua một đoạn code, một file log hay một phép tính trung gian. Log huấn luyện và checkpoint là hai con đường khác nhau — nếu log ghi sai thì checkpoint vẫn bắt được. B và C chỉ là đọc lại cùng một nguồn; D so hai cấu hình khác nhau, không phải kiểm chứng cùng một con số.</div>
+</div>
+
+<div class="q" id="q2">
+<h3>Câu 2. PPL tính lại từ checkpoint ra 8,4 trong khi log huấn luyện ghi 7,8. Nguyên nhân nào khả dĩ nhất?</h3>
+<label><input type="radio" name="q2" value="A"> A. Checkpoint bị hỏng trong lúc lưu — checkpoint hỏng luôn làm PPL tăng đúng 0,6, đây là dấu hiệu đặc trưng không thể nhầm với nguyên nhân khác</label>
+<label><input type="radio" name="q2" value="B"> B. Hai nguồn trung bình khác nhau: log ghi PPL trung bình theo câu, script tính lại trung bình theo token — cùng một mô hình nhưng hai cách trung bình cho hai con số khác nhau; phải đối chiếu N (tổng số token) và tổng log-likelihood trước khi kết luận</label>
+<label><input type="radio" name="q2" value="C"> C. Mô hình đã tự thay đổi sau khi train xong — mô hình lưu rồi vẫn tiếp tục học thêm nên PPL tính lại khác với lúc train, đây là hiện tượng bình thường</label>
+<label><input type="radio" name="q2" value="D"> D. Chênh 0,6 là trong ngưỡng nhiễu seed của E5 nên không cần điều tra — cứ lấy trung bình hai số rồi điền vào bảng là xong</label>
+<div class="expl" id="e2"><b>Đúng: B.</b> Bẫy kinh điển: trung bình theo câu và theo token là hai con số khác nhau dù cùng một mô hình — ví dụ trong bài: 4,7 so với 6,0. Cách bắt là đối chiếu N và tổng log-likelihood, không chỉ so PPL. C sai: mô hình đã lưu không tự học thêm. D sai: ngưỡng PPL là 0,05, chênh 0,6 vượt xa ngưỡng — và không bao giờ "lấy trung bình hai số" để lấp lệch.</div>
+</div>
+
+<div class="q" id="q3">
+<h3>Câu 3. Vì sao số VMLU báo cáo phải lấy từ bộ đủ 10.880 câu, không lấy từ mẫu 200 câu?</h3>
+<label><input type="radio" name="q3" value="A"> A. Vì mẫu 200 câu có khoảng tin cậy 95% rộng khoảng ±7 điểm — A và C chênh nhau 3 điểm thì mẫu 200 câu không phân biệt được; bộ đủ thu hẹp khoảng xuống còn ±1 điểm, đó mới là ngưỡng so sánh được</label>
+<label><input type="radio" name="q3" value="B"> B. Vì mẫu 200 câu luôn cho accuracy thấp hơn bộ đủ khoảng 7 điểm — mẫu nhỏ bị thiên lệch một chiều, nên số mẫu nhỏ không dùng được cho bất cứ mục đích nào</label>
+<label><input type="radio" name="q3" value="C"> C. Vì hội đồng chỉ chấp nhận số đo trên bộ đủ — mẫu 200 câu là sai quy định của VMLU, dùng mẫu nhỏ là vi phạm phương pháp luận của benchmark</label>
+<label><input type="radio" name="q3" value="D"> D. Vì bộ đủ chạy nhanh hơn mẫu 200 câu — đo đủ bộ tiết kiệm GPU-giờ hơn nên luôn ưu tiên, không liên quan đến khoảng tin cậy</label>
+<div class="expl" id="e3"><b>Đúng: A.</b> Vấn đề là độ rộng khoảng tin cậy, không phải thiên lệch một chiều: mẫu 200 câu, accuracy 49% thì khoảng 95% là 42%–56%. Chênh lệch 3 điểm giữa A và C chìm trong nhiễu đó. Bộ đủ 10.880 câu thu hẹp xuống ±1 điểm — đúng ngưỡng VMLU đã đặt ở §1. Mẫu 200 câu vẫn dùng được để theo dõi nhanh trong lúc train, chỉ không dùng làm số báo cáo.</div>
+</div>
+
+<div class="q" id="q4">
+<h3>Câu 4. Khi kiểm chứng kWh train, bẫy nào sau đây làm con số "phình" lên nhiều nhất và khó phát hiện nhất?</h3>
+<label><input type="radio" name="q4" value="A"> A. Quên cộng phụ phí hệ thống (CPU, RAM, quạt) — làm kWh thấp hơn thực tế ~20%, tức là số bị nhỏ đi chứ không phình lên</label>
+<label><input type="radio" name="q4" value="B"> B. Đếm trùng train + eval: tính cả điện của đợt đánh giá VMLU sau train vào kWh train — cấu hình nào eval lâu hơn thì kWh "phình" hơn, mà bảng Day 50 chỉ ghi kWh train nên phải tách riêng hai phần</label>
+<label><input type="radio" name="q4" value="C"> C. Dùng công suất danh định của RTX 4090 (450W) thay cho công suất thực tế — công suất danh định luôn cao hơn thực tế nên số kWh nào cũng bị phình lên như nhau, không làm lệch so sánh</label>
+<label><input type="radio" name="q4" value="D"> D. Tính cả thời gian idle trước khi train bắt đầu — idle chỉ tốn vài chục watt nên ảnh hưởng không đáng kể, không cần tách</label>
+<div class="expl" id="e4"><b>Đúng: B.</b> Đếm trùng train + eval làm kWh của một cấu hình phình lên không đều — cấu hình nào eval lâu (VMLU đủ bộ) thì phình nhiều hơn, làm lệch cả so sánh VMLU/kWh. A làm số nhỏ đi chứ không phình. C sai ở chỗ dùng công suất danh định thay cho đo thật là sai phương pháp, nhưng nó phình đều mọi cấu hình nên ít làm lệch thứ hạng. D sai: idle kéo dài (chờ dữ liệu, chờ checkpoint) có thể cộng nhiều giờ điện — phải cắt đúng từ lúc train bắt đầu đến lúc lưu checkpoint cuối.</div>
+</div>
+
+<div class="q" id="q5">
+<h3>Câu 5. Bảng kiểm chứng phát hiện VMLU của cấu hình B lệch 2,5 điểm giữa hai nguồn, vượt ngưỡng ±1 điểm. Hành động đúng là gì?</h3>
+<label><input type="radio" name="q5" value="A"> A. Lấy trung bình hai số rồi điền vào bảng Day 50 — hai nguồn đều có lý, trung bình là cách dung hòa công bằng nhất</label>
+<label><input type="radio" name="q5" value="B"> B. Chọn số cao hơn để điền vào bảng — báo cáo nên trình bày kết quả tốt nhất của mô hình, số thấp hơn chắc do script đo cũ có lỗi</label>
+<label><input type="radio" name="q5" value="C"> C. Điều tra nguyên nhân — kiểm tra prompt format, mẫu câu hỏi và thứ tự đáp án ở hai lần đo; ghi vào nhật ký, không tự sửa số; nếu chưa tìm ra nguyên nhân trong buổi tối nay thì đưa sang Day 52 xử lý, ô đó tạm đánh dấu "chưa kiểm chứng"</label>
+<label><input type="radio" name="q5" value="D"> D. Nới ngưỡng VMLU từ ±1 lên ±3 điểm rồi kết luận hai nguồn khớp — ngưỡng là do mình đặt ra nên mình được quyền điều chỉnh khi số liệu không khớp</label>
+<div class="expl" id="e5"><b>Đúng: C.</b> Đây là quy tắc vàng thứ ba: lệch quá ngưỡng thì điều tra, không sửa số — sửa số cho khớp là gian lận. A và B đều là sửa số trá hình. D vi phạm quy tắc thứ nhất: ngưỡng viết trước, không được nới sau khi thấy số lệch. Ô chưa khớp thì đánh dấu "chưa kiểm chứng" và đưa sang Day 52, bảng có ô trống còn hơn bảng có số bịa.</div>
+</div>
+
+<button class="btn" onclick="grade()">Nộp bài</button>
+<button class="btn2" onclick="copyResult()">Copy kết quả</button>
+<div id="result"></div>
+<input id="copyBox" readonly value="Chưa có kết quả — hãy bấm Nộp bài trước.">
+<p class="note">💡 File HTML này không tự gửi kết quả về được. Sau khi bấm "Copy kết quả", paste chuỗi "Day51 Quiz: 1A 2B … — s/5" vào chat để trợ lý ghi điểm. Điểm dưới 70% (dưới 4/5) — xem lại phần tương ứng trong bài học rồi làm lại nhé.</p>
+<p><a href="Day51_lesson.html">← Quay lại bài học Ngày 51</a></p>
+
+<script>
+const answers = {q1:"A", q2:"B", q3:"A", q4:"B", q5:"C"};
+let resultStr = "";
+function grade(){
+  let score = 0; const letters = [];
+  for(let i=1;i<=5;i++){
+    const sel = document.querySelector('input[name="q'+i+'"]:checked');
+    const expl = document.getElementById('e'+i);
+    const letter = sel ? sel.value : "?";
+    letters.push(letter);
+    if(sel && sel.value === answers["q"+i]){ score++; expl.classList.remove("wrong"); }
+    else if(sel){ expl.classList.add("wrong"); }
+    expl.style.display = "block";
+  }
+  resultStr = "Day51 Quiz: " + letters.map((l,i)=>(i+1)+l).join(" ") + " — " + score + "/5";
+  document.getElementById("result").textContent = "🎯 Bạn được " + score + "/5 câu đúng." + (score<4 ? " Dưới 70% — xem lại phần tương ứng trong bài học rồi làm lại nhé." : " Đạt! Sẵn sàng sang Day 52.");
+  document.getElementById("copyBox").value = resultStr;
+}
+function copyResult(){
+  const box = document.getElementById("copyBox");
+  if(!resultStr){ alert("Bạn chưa nộp bài — hãy chọn đáp án và bấm Nộp bài trước."); return; }
+  box.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(resultStr); }
+  else { document.execCommand("copy"); }
+  alert("Đã copy: " + resultStr);
+}
+</script>
+</div>
+</body>
+</html>
