@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 52 — Phân tích lỗi: mô hình sai ở đâu — VMLU theo chủ đề, PPL theo loại văn bản</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.75;font-size:16.5px;}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:27px;line-height:1.3;margin:8px 0 6px;}
+h2{font-size:21px;color:var(--gold);margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px;}
+h3{font-size:18px;color:var(--cyan);margin:22px 0 6px;}
+p{margin:10px 0;}
+.sub{color:var(--muted);}
+.hero{width:100%;border-radius:14px;border:1px solid var(--line);margin:14px 0 6px;}
+.cap{color:var(--muted);font-size:14px;text-align:center;margin:0 0 14px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;}
+.card.energy{border-left:5px solid var(--gold);background:#1a1607;}
+.warn{border-left:5px solid var(--red);background:#2a1218;}
+.good{border-left:5px solid var(--green);background:#0f2233;}
+.formula{background:#0a1428;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;text-align:center;font-size:19px;overflow-x:auto;}
+.formula small{display:block;font-size:14px;color:var(--muted);margin-top:6px;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;}
+th{background:#16224a;color:var(--gold);}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;}
+ul,ol{margin:8px 0 8px 22px;padding:0;}
+li{margin:6px 0;}
+code{background:#1a2447;padding:2px 7px;border-radius:6px;font-size:15px;}
+a{color:var(--cyan);}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;text-decoration:none;margin:10px 8px 0 0;}
+.tag{display:inline-block;background:#1a2447;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13.5px;color:var(--muted);margin:2px 4px 2px 0;}
+svg{display:block;margin:14px auto;max-width:100%;}
+.check{list-style:none;margin:8px 0 8px 0;padding:0;}
+.check li{margin:8px 0;padding-left:28px;position:relative;}
+.check li::before{content:"☐";position:absolute;left:0;top:0;color:var(--gold);font-size:18px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="sub">Phase 2 — Đề tài Tiny Vietnamese LM &bull; Ngày 52 / 60 &bull; Nhóm ngày 45–53: thí nghiệm</p>
+
+<h1>Ngày 52 — Phân tích lỗi: mô hình sai ở đâu — VMLU theo chủ đề, PPL theo loại văn bản</h1>
+<p class="sub">Advisor buổi sáng — đọc ~15 phút, nhiệm vụ chạy script phân tích lỗi trên log thật vào buổi lab tối nay.</p>
+
+<img class="hero" src="img/hero52.webp" alt="Kính lúp soi vào hai cột điểm trái ngược nhau — toán thấp, lịch sử cao — minh họa phân tích lỗi">
+<p class="cap">Điểm trung bình che giấu điểm yếu — phân tích lỗi là cách nhìn xuyên qua nó.</p>
+
+<p>Hôm qua (Day 51) đã kiểm chứng chéo từng con số trong bảng tổng kết: số nào hai nguồn khớp nhau thì tin, số nào lệch quá ngưỡng thì phải điều tra. Nhưng kiểm chứng mới trả lời được <em>số có đúng không</em> — chưa trả lời được <em>mô hình sai ở đâu</em>. Hôm nay đào sâu một lớp nữa: <strong>phân tích lỗi</strong> — mổ xẻ từng lỗi sai theo chủ đề, theo loại văn bản, theo loại lỗi. Đây là bước biến "số đo" thành "hiểu biết", và là nguyên liệu trực tiếp cho hai chương khó nhất của báo cáo: Thảo luận và Hạn chế.</p>
+
+<p>Một ví dụ cho thấy vì sao bước này bắt buộc: cấu hình A đạt VMLU tổng 49% — nghe thì ổn. Nhưng mổ ra theo môn: toán 32%, lịch sử 58%. Cùng một mô hình, hai mặt hoàn toàn khác nhau. Nếu chỉ báo cáo con số 49%, hội đồng sẽ hỏi đúng một câu: "Mô hình của em yếu ở đâu?" — và câu trả lời bằng điểm trung bình là không có câu trả lời.</p>
+
+<h2>🎯 Mục tiêu buổi học</h2>
+<ul>
+<li>Hiểu vì sao điểm trung bình (VMLU tổng, PPL trung bình) che giấu điểm yếu — và cách mổ số tổng hợp ra thành số theo nhóm.</li>
+<li>Đọc được VMLU theo chủ đề (58 môn VMLU) và PPL theo loại văn bản — biết môn nào yếu, loại văn bản nào khó, và giả thuyết nguyên nhân của từng nhóm.</li>
+<li>Phân loại được lỗi sai thành 4 loại (kiến thức / suy luận / format / tokenizer) — biết lỗi nào sửa được bằng dữ liệu, lỗi nào là giới hạn của đề tài.</li>
+<li>Xử lý được ô số đo chưa khớp từ Day 51: quy trình điều tra 4 bước và nội dung phụ lục phương pháp đo để bàn giao sang viết báo cáo.</li>
+</ul>
+<p class="sub">⏱️ Ước lượng: §1 điểm trung bình ~3 phút &bull; §2 VMLU theo chủ đề ~4 phút &bull; §3 PPL theo loại văn bản ~3 phút &bull; §4 bốn loại lỗi ~3 phút &bull; §5 xử lý ô chưa khớp + phụ lục đo ~3 phút.</p>
+
+<div class="card warn">
+<strong>📌 Nhắc lại — số liệu thật vẫn đang chờ nộp:</strong> mọi con số kết quả cụ thể trong bài hôm nay (VMLU theo môn, PPL theo loại văn bản) vẫn là <strong>ví dụ minh họa</strong>, lấy theo các con số đã dùng nhất quán từ Day 47–51 (VMLU tổng A 49%, PPL held-out A 7,8, kWh 3,36). Số thật chỉ có sau khi lab tối chạy script phân tích trên log và kết quả VMLU thật rồi nộp. Bài hôm nay dạy <em>cách mổ lỗi</em>; bảng lỗi chỉ điền số thật khi số đã về. Ô nào chưa đo thì để trống — bảng có ô trống còn hơn bảng có số bịa.
+</div>
+
+<h2>1. Vì sao điểm trung bình là con số nguy hiểm nhất trong bảng</h2>
+
+<p><strong>Định nghĩa ngắn:</strong> điểm trung bình là một con số gộp nhiều nhóm khác nhau lại — và khi các nhóm lệch nhau lớn, trung bình không đại diện cho nhóm nào cả. Trong thống kê, hiện tượng này có tên là nghịch lý Simpson: xu hướng chung có thể ngược với xu hướng trong từng nhóm.</p>
+
+<p>Ví dụ trực quan — VMLU tổng của A là 49%, nhưng:</p>
+<ul>
+<li>Nhóm ngôn ngữ: 61% — mô hình làm tốt, gần gấp đôi sàn n-gram.</li>
+<li>Nhóm toán: 32% — chỉ hơn đoán mò (25% với 4 đáp án) có 7 điểm.</li>
+</ul>
+<p>Nếu báo cáo chỉ ghi "49%", người đọc tưởng mô hình "khá đều". Sự thật là mô hình <strong>mạnh về ngôn ngữ, yếu về suy luận tính toán</strong> — và đó mới là phát hiện đáng viết vào báo cáo. Hội đồng không hỏi "mô hình được bao nhiêu điểm" — họ hỏi "mô hình sai ở đâu, và vì sao".</p>
+
+<p>Quy tắc vàng: <strong>mọi con số tổng hợp trong báo cáo phải kèm ít nhất một lần mổ theo nhóm</strong> — VMLU mổ theo chủ đề, PPL mổ theo loại văn bản, kWh mổ theo giai đoạn train/eval. Số nào không mổ được thì ghi rõ "chưa phân tích" — đừng để hội đồng mổ thay mình.</p>
+
+<h3>Lỗi thường gặp</h3>
+<p>So sánh hai cấu hình bằng điểm tổng rồi kết luận "C hơn A 2 điểm nên C tốt hơn" — trong khi 2 điểm đó nằm trong khoảng tin cậy ±1 điểm (Day 50), và có thể C chỉ hơn A ở nhóm môn dễ còn thua A ở nhóm môn khó. Thắng tổng mà thua ở nhóm quan trọng thì chưa phải là thắng.</p>
+
+<h2>2. VMLU theo chủ đề — 58 môn, 4 nhóm, 1 nhóm yếu nhất</h2>
+
+<p><strong>Định nghĩa ngắn:</strong> VMLU có 10.880 câu trắc nghiệm thuộc 58 môn — quá nhiều để đọc từng môn. Cách làm chuẩn là gộp 58 môn thành 4 nhóm lớn theo bản chất kiến thức, rồi so sánh VMLU theo nhóm. Nhóm nào thấp hơn hẳn trung bình thì đó là điểm yếu cần giải thích.</p>
+
+<svg width="640" height="300" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ VMLU theo nhóm môn">
+<rect x="10" y="10" width="620" height="280" rx="14" fill="#101830" stroke="#22305a"/>
+<text x="320" y="40" fill="#f5c542" font-size="17" font-weight="bold" text-anchor="middle">VMLU cấu hình A theo nhóm môn (ví dụ minh họa)</text>
+<text x="30" y="80" fill="#e8edf7" font-size="15">Ngôn ngữ</text>
+<rect x="150" y="62" width="305" height="22" rx="6" fill="#4ade80"/><text x="465" y="79" fill="#e8edf7" font-size="15">61%</text>
+<text x="30" y="120" fill="#e8edf7" font-size="15">Nhân văn</text>
+<rect x="150" y="102" width="275" height="22" rx="6" fill="#67e8f9"/><text x="435" y="119" fill="#e8edf7" font-size="15">55%</text>
+<text x="30" y="160" fill="#e8edf7" font-size="15">Xã hội</text>
+<rect x="150" y="142" width="220" height="22" rx="6" fill="#f5c542"/><text x="380" y="159" fill="#e8edf7" font-size="15">44%</text>
+<text x="30" y="200" fill="#e8edf7" font-size="15">STEM tính toán</text>
+<rect x="150" y="182" width="160" height="22" rx="6" fill="#f87171"/><text x="320" y="199" fill="#e8edf7" font-size="15">32%</text>
+<text x="30" y="240" fill="#f5c542" font-size="15" font-weight="bold">Trung bình tổng: 49%</text>
+<text x="30" y="268" fill="#93a0bd" font-size="14">Đoán mò (4 đáp án): 25% — toán chỉ hơn đoán mò 7 điểm.</text>
+</svg>
+
+<table>
+<tr><th>Nhóm</th><th>Môn ví dụ</th><th class="num">VMLU A</th><th>Giả thuyết nguyên nhân</th></tr>
+<tr><td><strong>Ngôn ngữ</strong></td><td>Từ vựng, ngữ pháp, đọc hiểu</td><td class="num">61%</td><td>Wikipedia tiếng Việt dồi dào văn bản ngôn ngữ tự nhiên — mô hình gặp nhiều nhất.</td></tr>
+<tr><td><strong>Nhân văn</strong></td><td>Lịch sử 58%, địa lý 55%, văn học 52%</td><td class="num">55%</td><td>Kiến thức sự kiện xuất hiện trực tiếp trong văn bản — mô hình nhớ được.</td></tr>
+<tr><td><strong>Xã hội</strong></td><td>Kinh tế 47%, luật 36%</td><td class="num">44%</td><td>Thuật ngữ chuyên ngành + câu hỏi cần suy luận nhiều bước.</td></tr>
+<tr><td><strong>STEM tính toán</strong></td><td>Toán 32%, vật lý 38%, hóa 41%</td><td class="num">32%</td><td>Đòi hỏi tính toán từng bước — mô hình nhỏ 10M tham số không có "giấy nháp" suy luận.</td></tr>
+</table>
+
+<h3>Ba câu hỏi phải trả lời cho nhóm yếu nhất</h3>
+<ol>
+<li><strong>Có phải do thiếu dữ liệu?</strong> Đếm tỉ lệ token theo chủ đề trong dữ liệu train: nếu bài toán chỉ chiếm 2% token Wikipedia thì mô hình ít gặp — lỗi do dữ liệu, sửa được bằng cách bổ sung (việc tương lai).</li>
+<li><strong>Hay do mô hình không suy luận được?</strong> Nếu dữ liệu toán đã đủ mà điểm vẫn thấp, lỗi nằm ở kiến trúc: mô hình nhỏ không làm được suy luận nhiều bước — đó là giới hạn của đề tài, ghi vào Hạn chế.</li>
+<li><strong>Hay do cách đo?</strong> Kiểm tra format: câu toán có công thức, đáp án là số — nếu mô hình trả lời đúng số nhưng sai ký tự đáp án (chọn "12" thay vì "B") thì đó là lỗi format, không phải lỗi kiến thức (xem §4).</li>
+</ol>
+
+<div class="card good">
+<strong>Ví dụ phân biệt "không biết" và "biết nhưng sai format":</strong> lấy 20 câu toán mà A trả lời sai, cho mô hình trả lời tự do (không bắt chọn A/B/C/D) rồi chấm tay. Nếu 8/20 câu mô hình viết đúng đáp án số nhưng chọn sai ký tự — thì 8 câu đó không phải lỗi kiến thức, mà là lỗi format đo. Sửa format đo (Day 36 đã khóa format) có thể "lấy lại" vài điểm mà không cần train lại — 0 kWh.
+</div>
+
+<h2>3. PPL theo loại văn bản — văn bản nào làm mô hình "bối rối" nhất</h2>
+
+<p><strong>Định nghĩa ngắn:</strong> PPL trung bình 7,8 của A là trung bình trên toàn bộ tập held-out — mà tập held-out gồm nhiều loại văn bản khác nhau. Mổ PPL theo loại văn bản cho biết mô hình dự đoán tốt loại nào, kém loại nào — và loại kém nhất thường chỉ ra vấn đề của tokenizer hoặc dữ liệu.</p>
+
+<div class="formula">Độ vụn tokenizer = số token trung bình / 1 từ<small>Từ thường: 1,3 token/từ • Thuật ngữ luật: 2,8 token/từ • Tên riêng: 2,1 token/từ</small></div>
+
+<table>
+<tr><th>Loại văn bản</th><th class="num">PPL A</th><th>Độ vụn</th><th>Đọc ra điều gì</th></tr>
+<tr><td>Bách khoa (Wikipedia)</td><td class="num">6,9</td><td>1,3</td><td>Loại văn bản train nhiều nhất — PPL thấp nhất, đúng như kỳ vọng.</td></tr>
+<tr><td>Tin tức</td><td class="num">7,4</td><td>1,4</td><td>Gần với bách khoa — ngôn ngữ phổ thông, mô hình quen.</td></tr>
+<tr><td>Hội thoại</td><td class="num">8,1</td><td>1,5</td><td>Câu ngắn, ngắt quãng — mô hình ít gặp dạng này trong Wikipedia.</td></tr>
+<tr><td>Văn học / thơ</td><td class="num">9,3</td><td>1,7</td><td>Ngôn ngữ ẩn dụ, ít lặp lại — khó dự đoán từng từ tiếp theo.</td></tr>
+<tr><td>Code</td><td class="num">11,6</td><td>2,4</td><td>Ký tự đặc biệt bị cắt vụn — tokenizer BPE 8k không có đủ token cho code.</td></tr>
+<tr><td>Pháp luật</td><td class="num">14,2</td><td>2,8</td><td>Từ Hán-Việt + thuật ngữ dài bị cắt thành 3 token — mô hình phải đoán từng mảnh.</td></tr>
+</table>
+
+<p>Điểm mấu chốt: PPL cao trên văn bản pháp luật và code <strong>không có nghĩa mô hình "dốt luật"</strong> — mà có nghĩa tokenizer đang cắt vụn từ hiếm, khiến mô hình phải dự đoán nhiều token cho một từ. Đây là lỗi của tokenizer (BPE 8k), không phải lỗi của kiến thức — và nó nối thẳng với kết quả Day 44 (E2: BPE 8k so với 16k): vocab lớn hơn cắt ít vụn hơn, PPL trên văn bản hiếm giảm. Phân tích lỗi hôm nay cho ra <em>lý do bằng số</em> cho lựa chọn vocab đã chốt từ Day 44.</p>
+
+<h3>Lỗi thường gặp</h3>
+<p>Thấy PPL pháp luật 14,2 rồi kết luận "cần thêm dữ liệu luật" — trong khi nguyên nhân thật là tokenizer. Thêm dữ liệu mà không sửa tokenizer thì từ vẫn bị cắt vụn, PPL vẫn cao. Phân tích lỗi đúng thứ tự: tokenizer trước, dữ liệu sau, kiến trúc cuối cùng.</p>
+
+<h2>4. Bốn loại lỗi — cùng một câu sai, bốn nguyên nhân khác nhau</h2>
+
+<p><strong>Định nghĩa ngắn:</strong> một câu VMLU trả lời sai có thể sai vì bốn lý do khác nhau — và mỗi lý do sửa bằng một cách khác nhau. Phân loại lỗi là lấy mẫu câu sai (20 câu là đủ cho một buổi), đọc từng câu, gán nhãn, rồi đếm xem loại nào chiếm đa số.</p>
+
+<table>
+<tr><th>Loại lỗi</th><th>Dấu hiệu nhận biết</th><th>Sửa bằng gì</th><th class="num">Tỉ lệ mẫu (vd)</th></tr>
+<tr><td><strong>1. Thiếu kiến thức</strong></td><td>Mô hình chọn đáp án sai một cách "tự tin", không có dấu hiệu hiểu câu hỏi</td><td>Bổ sung dữ liệu chủ đề đó — việc tương lai</td><td class="num">40%</td></tr>
+<tr><td><strong>2. Sai suy luận</strong></td><td>Hiểu đề nhưng tính sai ở bước giữa (toán, vật lý)</td><td>Không sửa được bằng dữ liệu — giới hạn kiến trúc, ghi vào Hạn chế</td><td class="num">30%</td></tr>
+<tr><td><strong>3. Sai format</strong></td><td>Trả lời tự do thì đúng, chọn ký tự A/B/C/D thì sai</td><td>Sửa format đo / prompt — 0 kWh, sửa ngay được</td><td class="num">20%</td></tr>
+<tr><td><strong>4. Lỗi tokenizer</strong></td><td>Từ khóa trong câu hỏi bị cắt vụn, mô hình "không đọc được" đề</td><td>Vocab lớn hơn (E2 đã đo) — việc tương lai</td><td class="num">10%</td></tr>
+</table>
+
+<p>Cách phân loại trong lab tối nay: lấy 20 câu VMLU mà A trả lời sai (trộn đều 4 nhóm môn), cho mô hình trả lời tự do rồi chấm tay từng câu theo 4 nhãn trên. Hai người phân loại độc lập rồi đối chiếu — nếu hai người gán khác nhau quá 3/20 câu thì định nghĩa nhãn chưa rõ, phải viết lại định nghĩa trước khi đếm. Đây chính là kiểm chứng chéo (Day 51) áp dụng cho phân loại lỗi: một nhãn chỉ tin được khi hai người gán giống nhau.</p>
+
+<div class="card">
+<strong>Ví dụ trực quan — một câu sai, bốn cách đọc:</strong> câu toán "Một hình chữ nhật có chu vi 20, chiều dài hơn chiều rộng 2. Diện tích là bao nhiêu?" — mô hình chọn đáp án 20 thay vì 24. <br>
+• Thiếu kiến thức: mô hình không biết công thức chu vi. <br>
+• Sai suy luận: biết công thức nhưng giải hệ sai ở bước giữa. <br>
+• Sai format: tính ra 24 nhưng chọn nhầm ký tự đáp án. <br>
+• Lỗi tokenizer: "chu vi" bị cắt thành 3 token nên mô hình hiểu sai đề. <br>
+Muốn biết là loại nào: cho mô hình viết lời giải từng bước ra — bước nào sai thì lỗi nằm ở đó.
+</div>
+
+<h2>5. Xử lý ô chưa khớp + viết phụ lục phương pháp đo</h2>
+
+<p>Day 51 có thể để lại vài ô "chưa khớp" — hai nguồn đo lệch quá ngưỡng. Hôm nay là ngày xử lý chúng, trước khi Day 53 đóng băng toàn bộ bảng. Quy trình 4 bước, áp dụng cho từng ô một:</p>
+
+<svg width="640" height="200" viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quy trình xử lý ô chưa khớp">
+<rect x="10" y="10" width="620" height="180" rx="14" fill="#101830" stroke="#22305a"/>
+<text x="320" y="40" fill="#f5c542" font-size="16" font-weight="bold" text-anchor="middle">Ô chưa khớp — xử lý trong 4 bước</text>
+<rect x="30" y="60" width="130" height="70" rx="10" fill="#0a1428" stroke="#67e8f9"/><text x="95" y="88" fill="#67e8f9" font-size="14" font-weight="bold" text-anchor="middle">1. Xác định</text><text x="95" y="110" fill="#e8edf7" font-size="13" text-anchor="middle">Nguồn nào sai?</text>
+<rect x="180" y="60" width="130" height="70" rx="10" fill="#0a1428" stroke="#67e8f9"/><text x="245" y="88" fill="#67e8f9" font-size="14" font-weight="bold" text-anchor="middle">2. Phân loại</text><text x="245" y="110" fill="#e8edf7" font-size="13" text-anchor="middle">Lỗi đo / lỗi thật?</text>
+<rect x="330" y="60" width="130" height="70" rx="10" fill="#0a1428" stroke="#f5c542"/><text x="395" y="88" fill="#f5c542" font-size="14" font-weight="bold" text-anchor="middle">3. Đo lại / ghi chú</text><text x="395" y="110" fill="#e8edf7" font-size="13" text-anchor="middle">Sửa nguồn sai</text>
+<rect x="480" y="60" width="130" height="70" rx="10" fill="#0a1428" stroke="#4ade80"/><text x="545" y="88" fill="#4ade80" font-size="14" font-weight="bold" text-anchor="middle">4. Cập nhật</text><text x="545" y="110" fill="#e8edf7" font-size="13" text-anchor="middle">Bảng + phụ lục</text>
+<text x="320" y="165" fill="#93a0bd" font-size="13" text-anchor="middle">Không sửa số cho khớp — chỉ sửa nguồn sai rồi đo lại.</text>
+</svg>
+
+<ol>
+<li><strong>Xác định nguồn nào sai.</strong> Tính lại bằng nguồn thứ ba (script độc lập). Nguồn nào lệch khỏi hai nguồn còn lại thì nguồn đó sai — ví dụ log ghi PPL 7,8 nhưng tính lại từ checkpoint ra 8,4 và script độc lập cũng ra 8,4 → log sai.</li>
+<li><strong>Phân loại: lỗi đo hay lỗi thật.</strong> Lỗi đo (sai split, sai tokenizer, sai đơn vị) thì sửa nguồn đo. Lỗi thật (mô hình yếu ở nhóm môn nào đó) thì không phải "sửa" — mà là phát hiện, ghi vào bảng lỗi §2–§4.</li>
+<li><strong>Đo lại hoặc ghi chú.</strong> Lỗi đo thì đo lại cả hai nguồn cho đúng. Không đo lại được (mất log gốc) thì ghi chú rõ trong bảng: "ô này chỉ có một nguồn, chưa kiểm chứng" — và không dùng ô đó để kết luận.</li>
+<li><strong>Cập nhật bảng + phụ lục.</strong> Mọi thay đổi số liệu đều ghi lại: số cũ, số mới, lý do thay đổi. Đây là "nhật ký số liệu" — hội đồng hỏi thì mở ra cho xem.</li>
+</ol>
+
+<h3>Phụ lục phương pháp đo — viết ngay hôm nay, đừng để Day 54</h3>
+<p>Phụ lục này là thứ khiến báo cáo được tin: người đọc phải tái tạo được mọi con số. Nội dung tối thiểu:</p>
+<ul>
+<li>Tập held-out: tên file + hash SHA-256 + số câu/token (N).</li>
+<li>Tokenizer: BPE 8k hay 16k, có chuẩn hóa NFC không, vocab size.</li>
+<li>Format đo VMLU: nguyên văn prompt, thứ tự đáp án có xáo trộn không, mẫu đo (200 hay 10.880 câu).</li>
+<li>Đo năng lượng: công cụ (log nvidia-smi), đã cộng 20% phí hệ thống chưa, tách train khỏi eval chưa.</li>
+<li>Seed + checkpoint: seed đã khóa, checkpoint nào dùng cho số nào.</li>
+<li>Bảng lỗi §2–§4: nhóm yếu nhất + 5 ví dụ lỗi điển hình (lab tối nay chọn).</li>
+</ul>
+
+<div class="card energy">
+<strong>⚡ Góc tiết kiệm năng lượng:</strong> phân tích lỗi cũng là tiết kiệm điện. Biết mô hình yếu toán vì thiếu dữ liệu toán → chỉ bổ sung dữ liệu toán rồi train tiếp (fine-tune nhẹ), thay vì train lại toàn bộ từ đầu. Biết 20% lỗi là sai format → sửa prompt đo, lấy lại vài điểm VMLU với 0 kWh. Và biết PPL pháp luật cao vì tokenizer cắt vụn → đừng đốt thêm GPU train lại với hy vọng PPL giảm — train lại không sửa được tokenizer. Mỗi lỗi phân loại đúng là một lần train lại không cần thiết được tránh.
+</div>
+
+<h2>📝 Tóm tắt</h2>
+<ul>
+<li><strong>Điểm trung bình che giấu điểm yếu:</strong> VMLU tổng 49% gộp toán 32% với ngôn ngữ 61% — báo cáo phải mổ theo nhóm, không chỉ báo số tổng.</li>
+<li><strong>VMLU theo chủ đề:</strong> nhóm yếu nhất là STEM tính toán (toán 32%) — kiểm tra 3 giả thuyết: thiếu dữ liệu, không suy luận được, hay sai format đo.</li>
+<li><strong>PPL theo loại văn bản:</strong> pháp luật 14,2 và code 11,6 cao vì tokenizer cắt vụn từ hiếm (2,8 token/từ) — lỗi tokenizer, không phải lỗi kiến thức.</li>
+<li><strong>Bốn loại lỗi:</strong> thiếu kiến thức / sai suy luận / sai format / lỗi tokenizer — phân loại 20 câu sai mẫu, hai người gán độc lập rồi đối chiếu.</li>
+<li><strong>Ô chưa khớp:</strong> xác định nguồn sai → phân loại lỗi đo/lỗi thật → đo lại hoặc ghi chú → cập nhật bảng + phụ lục phương pháp đo.</li>
+<li><strong>Ngày mai (Day 53):</strong> đóng băng toàn bộ số liệu — bảng tổng kết + bảng lỗi + phụ lục đo khóa lại, bàn giao sang giai đoạn viết báo cáo (Day 54–60).</li>
+</ul>
+
+<h2>Nhiệm vụ lab tối nay (account buổi tối)</h2>
+<p class="sub">Lab tối nay do account buổi tối phụ trách — chạy trên log và kết quả VMLU thật của cấu hình cuối, không chạy trên số minh họa trong bài.</p>
+<ul class="check">
+<li>Chạy script phân tích: VMLU theo 4 nhóm môn + PPL theo 6 loại văn bản, xuất 2 bảng số thật.</li>
+<li>Lấy 20 câu VMLU sai mẫu (trộn đều 4 nhóm), cho mô hình trả lời tự do, phân loại theo 4 loại lỗi; hai lần gán độc lập rồi đối chiếu.</li>
+<li>Chọn 5 ví dụ lỗi điển hình (mỗi loại ít nhất 1 ví dụ) để đưa vào báo cáo — ghi rõ câu hỏi, đáp án mô hình, đáp án đúng, loại lỗi.</li>
+<li>Xử lý các ô chưa khớp từ Day 51 theo quy trình 4 bước; ô nào không đo lại được thì đánh dấu "chưa kiểm chứng".</li>
+<li>Viết nháp phụ lục phương pháp đo (6 mục ở §5) — Day 53 sẽ đóng băng cùng bảng số.</li>
+</ul>
+
+<p><a class="btn" href="Day52_quiz.html">📝 Làm quiz — checklist tự đánh giá</a> <a class="btn" href="Day52_video.mp4">🎬 Xem video giải thích</a></p>
+<p class="sub">Làm quiz xong bấm "Copy kết quả" rồi paste vào chat để trợ lý ghi điểm. File HTML không tự gửi về được.</p>
+
+</div>
+</body>
+</html>

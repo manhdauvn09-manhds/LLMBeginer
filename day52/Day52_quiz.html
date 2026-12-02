@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 52 Quiz — Phân tích lỗi: mô hình sai ở đâu</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.7;font-size:16.5px;}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:26px;line-height:1.3;margin:6px 0 8px;}
+.sub{color:var(--muted);}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;}
+.q h3{margin:0 0 10px;font-size:17px;color:var(--gold);}
+label{display:block;padding:8px 10px;border-radius:8px;cursor:pointer;margin:4px 0;}
+label:hover{background:#1a2447;}
+input{margin-right:8px;}
+.expl{display:none;margin-top:10px;padding:10px 14px;border-left:4px solid var(--green);background:#0f2233;border-radius:0 10px 10px 0;font-size:15.5px;}
+.expl.wrong{border-left-color:var(--red);background:#2a1218;}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;border:none;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+.btn2{display:inline-block;background:#1a2447;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+#result{font-size:18px;font-weight:700;margin:16px 0 6px;}
+#copyBox{width:100%;background:#0a1428;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;}
+.note{color:var(--muted);font-size:14.5px;margin-top:14px;}
+a{color:var(--cyan);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📝 Day 52 Quiz — Phân tích lỗi: mô hình sai ở đâu</h1>
+<p class="sub">5 câu trắc nghiệm • Chọn đáp án rồi bấm "Nộp bài" để chấm điểm ngay trong file. File HTML này không tự gửi kết quả về được — làm xong bấm "Copy kết quả" rồi paste vào chat để trợ lý ghi điểm.</p>
+
+<div class="q" id="q1">
+<h3>Câu 1. Cấu hình A đạt VMLU tổng 49%, nhưng mổ theo nhóm thì toán 32% còn ngôn ngữ 61%. Vì sao con số 49% được gọi là "nguy hiểm" nếu báo cáo một mình?</h3>
+<label><input type="radio" name="q1" value="A"> A. Vì 49% là số trung bình cộng nên luôn thấp hơn điểm cao nhất — báo cáo số trung bình làm mô hình trông yếu hơn thực tế, cần báo số cao nhất (61%) thay cho số tổng</label>
+<label><input type="radio" name="q1" value="B"> B. Vì các nhóm lệch nhau quá lớn (32% so với 61%) nên trung bình không đại diện cho nhóm nào — người đọc tưởng mô hình "khá đều", trong khi sự thật là mạnh về ngôn ngữ và yếu về suy luận tính toán; hội đồng sẽ hỏi "sai ở đâu" mà điểm tổng không trả lời được</label>
+<label><input type="radio" name="q1" value="C"> C. Vì 49% nằm dưới 50% nên mô hình chưa đạt chuẩn để báo cáo — phải train thêm đến khi VMLU tổng vượt 50% thì mới được viết vào báo cáo, phân tích theo nhóm chỉ làm sau</label>
+<label><input type="radio" name="q1" value="D"> D. Vì VMLU tổng tính trên 10.880 câu nên sai số lớn — phải đo lại trên mẫu nhỏ hơn (200 câu) để số tổng chính xác hơn rồi mới báo cáo</label>
+<div class="expl" id="e1"><b>Đúng: B.</b> Khi các nhóm lệch nhau lớn, trung bình che giấu điểm yếu: toán chỉ hơn đoán mò (25%) có 7 điểm, ngôn ngữ 61% — hai mặt hoàn toàn khác nhau của cùng một mô hình. A sai: không được báo số cao nhất thay số tổng — phải báo cả số tổng lẫn số theo nhóm. C sai: không có chuẩn "phải vượt 50%" mới được báo cáo. D sai ngược: mẫu nhỏ cho khoảng tin cậy rộng hơn, không chính xác hơn.</div>
+</div>
+
+<div class="q" id="q2">
+<h3>Câu 2. Nhóm STEM tính toán (toán 32%) là nhóm yếu nhất của A. Giả thuyết đầu tiên cần kiểm tra là gì, và kiểm tra bằng cách nào?</h3>
+<label><input type="radio" name="q2" value="A"> A. Thiếu dữ liệu: đếm tỉ lệ token theo chủ đề trong dữ liệu train — nếu bài toán chỉ chiếm ~2% token Wikipedia thì mô hình ít gặp dạng này, lỗi do dữ liệu; nếu dữ liệu đã đủ mà điểm vẫn thấp thì mới xét đến giới hạn suy luận của kiến trúc</label>
+<label><input type="radio" name="q2" value="B"> B. Tokenizer hỏng: toán dùng nhiều ký tự số nên BPE 8k không xử lý được — phải đổi ngay sang BPE 32k rồi train lại toàn bộ trước khi đo tiếp</label>
+<label><input type="radio" name="q2" value="C"> C. Prompt VMLU sai: câu toán cần format khác hẳn các môn khác — phải viết lại toàn bộ prompt đo cho riêng môn toán rồi đo lại từ đầu</label>
+<label><input type="radio" name="q2" value="D"> D. Mô hình quá nhỏ: 10M tham số không bao giờ làm được toán — kết luận ngay đây là giới hạn kiến trúc, không cần kiểm tra dữ liệu vì dữ liệu Wikipedia vốn đã đủ toán</label>
+<div class="expl" id="e2"><b>Đúng: A.</b> Thứ tự kiểm tra trong bài: dữ liệu trước, kiến trúc sau — đếm tỉ lệ token theo chủ đề trong train là cách kiểm rẻ nhất. B sai: đổi vocab rồi train lại toàn bộ là bước đắt nhất, không phải bước kiểm tra đầu tiên. C sai: format đo đã khóa từ Day 36, không viết lại riêng cho một môn. D sai: kết luận "giới hạn kiến trúc" khi chưa kiểm tra dữ liệu là đoán mò.</div>
+</div>
+
+<div class="q" id="q3">
+<h3>Câu 3. PPL của A trên văn bản pháp luật là 14,2 — cao gần gấp đôi PPL trung bình 7,8, trong khi độ vụn tokenizer trên văn bản luật là 2,8 token/từ. Kết luận đúng là gì?</h3>
+<label><input type="radio" name="q3" value="A"> A. Mô hình "dốt luật" — cần bổ sung thật nhiều dữ liệu pháp luật vào train thì PPL luật sẽ giảm xuống gần mức trung bình</label>
+<label><input type="radio" name="q3" value="B"> B. Tập held-out có vấn đề — văn bản pháp luật không nên đưa vào tập held-out, phải loại nhóm này ra rồi tính lại PPL trung bình</label>
+<label><input type="radio" name="q3" value="C"> C. PPL 14,2 là bình thường vì văn bản luật dài hơn văn bản thường — PPL tính theo câu nên câu dài luôn cho PPL cao, không liên quan đến tokenizer</label>
+<label><input type="radio" name="q3" value="D"> D. Nguyên nhân chính là tokenizer cắt vụn từ hiếm: từ Hán-Việt và thuật ngữ luật bị cắt thành ~3 token nên mô hình phải đoán từng mảnh — đây là lỗi tokenizer (nối với kết quả E2 về vocab), không phải lỗi kiến thức luật; thêm dữ liệu mà không sửa tokenizer thì từ vẫn bị cắt vụn</label>
+<div class="expl" id="e3"><b>Đúng: D.</b> Độ vụn 2,8 token/từ là bằng chứng: từ bị cắt thành nhiều mảnh thì PPL tính theo token tự nhiên cao. A sai: thêm dữ liệu không sửa được cách cắt từ. B sai: loại nhóm khó ra khỏi held-out là "làm đẹp số" — gian lận phương pháp. C sai: PPL trong bài tính trung bình theo token, không theo câu, và câu dài không tự làm PPL cao.</div>
+</div>
+
+<div class="q" id="q4">
+<h3>Câu 4. Làm sao phân biệt lỗi "biết nhưng sai format" với lỗi "không biết" trong 20 câu VMLU sai mẫu?</h3>
+<label><input type="radio" name="q4" value="A"> A. Đo lại 20 câu đó bằng mẫu 200 câu khác — nếu điểm tăng thì là lỗi format, nếu điểm giữ nguyên thì là lỗi kiến thức</label>
+<label><input type="radio" name="q4" value="B"> B. Tăng vocab BPE từ 8k lên 16k rồi đo lại — nếu điểm tăng thì lỗi nằm ở format, nếu không tăng thì lỗi nằm ở kiến thức</label>
+<label><input type="radio" name="q4" value="C"> C. Cho mô hình trả lời tự do (không bắt chọn A/B/C/D) rồi chấm tay: câu nào mô hình viết đúng đáp án nhưng chọn sai ký tự thì đó là lỗi format, không phải lỗi kiến thức — trong ví dụ của bài, 8/20 câu toán sai thuộc loại này, sửa format đo lấy lại được vài điểm với 0 kWh</label>
+<label><input type="radio" name="q4" value="D"> D. Không phân biệt được — một câu trả lời sai thì chỉ có một loại lỗi duy nhất, việc gán nhãn chỉ là cách diễn đạt khác nhau của cùng một hiện tượng</label>
+<div class="expl" id="e4"><b>Đúng: C.</b> Trả lời tự do tách được "biết nội dung" khỏi "chọn đúng ký tự": đúng nội dung + sai ký tự = lỗi format. A sai: đổi mẫu câu hỏi không tách được hai loại lỗi. B sai: tăng vocab kiểm tra lỗi tokenizer, không kiểm tra lỗi format. D sai: bài đã chỉ ra cùng một câu sai có thể do 4 nguyên nhân khác nhau, mỗi nguyên nhân sửa bằng một cách khác nhau.</div>
+</div>
+
+<div class="q" id="q5">
+<h3>Câu 5. Day 51 để lại một ô VMLU "chưa khớp" (hai nguồn lệch 2,5 điểm, vượt ngưỡng ±1). Theo quy trình 4 bước của Day 52, việc đầu tiên phải làm là gì?</h3>
+<label><input type="radio" name="q5" value="A"> A. Sửa số trong bảng Day 50 cho khớp với nguồn nào trông hợp lý hơn, rồi ghi chú "đã hiệu chỉnh" — bảng phải khớp trước khi Day 53 đóng băng</label>
+<label><input type="radio" name="q5" value="B"> B. Xác định nguồn nào sai bằng nguồn thứ ba độc lập (script đo riêng), rồi phân loại lỗi đo hay lỗi thật, đo lại hoặc ghi chú "chưa kiểm chứng" — tuyệt đối không sửa số cho khớp, không nới ngưỡng; mọi thay đổi ghi vào nhật ký số liệu</label>
+<label><input type="radio" name="q5" value="C"> C. Nới ngưỡng VMLU từ ±1 lên ±3 điểm để hai nguồn được coi là khớp — ngưỡng do mình đặt nên mình được điều chỉnh khi số liệu không khớp</label>
+<label><input type="radio" name="q5" value="D"> D. Bỏ luôn ô đó khỏi bảng tổng kết và khỏi báo cáo — ô nào chưa khớp thì không nhắc đến nữa để hội đồng không hỏi</label>
+<div class="expl" id="e5"><b>Đúng: B.</b> Quy trình 4 bước: xác định nguồn sai (bằng nguồn thứ ba) → phân loại lỗi đo/lỗi thật → đo lại hoặc ghi chú → cập nhật bảng + phụ lục. A là sửa số trá hình — gian lận. C vi phạm quy tắc ngưỡng viết trước, không nới sau khi thấy số lệch. D là giấu số liệu — ô chưa khớp phải đánh dấu rõ, không được xóa khỏi bảng.</div>
+</div>
+
+<button class="btn" onclick="grade()">Nộp bài</button>
+<button class="btn2" onclick="copyResult()">Copy kết quả</button>
+<div id="result"></div>
+<input id="copyBox" readonly value="Chưa có kết quả — hãy bấm Nộp bài trước.">
+<p class="note">💡 File HTML này không tự gửi kết quả về được. Sau khi bấm "Copy kết quả", paste chuỗi "Day52 Quiz: 1A 2B … — s/5" vào chat để trợ lý ghi điểm. Điểm dưới 70% (dưới 4/5) — xem lại phần tương ứng trong bài học rồi làm lại nhé.</p>
+<p><a href="Day52_lesson.html">← Quay lại bài học Ngày 52</a></p>
+
+<script>
+const answers = {q1:"B", q2:"A", q3:"D", q4:"C", q5:"B"};
+let resultStr = "";
+function grade(){
+  let score = 0; const letters = [];
+  for(let i=1;i<=5;i++){
+    const sel = document.querySelector('input[name="q'+i+'"]:checked');
+    const expl = document.getElementById('e'+i);
+    const letter = sel ? sel.value : "?";
+    letters.push(letter);
+    if(sel && sel.value === answers["q"+i]){ score++; expl.classList.remove("wrong"); }
+    else if(sel){ expl.classList.add("wrong"); }
+    expl.style.display = "block";
+  }
+  resultStr = "Day52 Quiz: " + letters.map((l,i)=>(i+1)+l).join(" ") + " — " + score + "/5";
+  document.getElementById("result").textContent = "🎯 Bạn được " + score + "/5 câu đúng." + (score<4 ? " Dưới 70% — xem lại phần tương ứng trong bài học rồi làm lại nhé." : " Đạt! Sẵn sàng sang Day 53.");
+  document.getElementById("copyBox").value = resultStr;
+}
+function copyResult(){
+  const box = document.getElementById("copyBox");
+  if(!resultStr){ alert("Bạn chưa nộp bài — hãy chọn đáp án và bấm Nộp bài trước."); return; }
+  box.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(resultStr); }
+  else { document.execCommand("copy"); }
+  alert("Đã copy: " + resultStr);
+}
+</script>
+</div>
+</body>
+</html>
