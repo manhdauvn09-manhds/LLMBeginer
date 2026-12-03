@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 53 Quiz — Đóng băng số liệu: khóa bảng kết quả</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.7;font-size:16.5px;}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:26px;line-height:1.3;margin:6px 0 8px;}
+.sub{color:var(--muted);}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;}
+.q h3{margin:0 0 10px;font-size:17px;color:var(--gold);}
+label{display:block;padding:8px 10px;border-radius:8px;cursor:pointer;margin:4px 0;}
+label:hover{background:#1a2447;}
+input{margin-right:8px;}
+.expl{display:none;margin-top:10px;padding:10px 14px;border-left:4px solid var(--green);background:#0f2233;border-radius:0 10px 10px 0;font-size:15.5px;}
+.expl.wrong{border-left-color:var(--red);background:#2a1218;}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;border:none;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+.btn2{display:inline-block;background:#1a2447;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+#result{font-size:18px;font-weight:700;margin:16px 0 6px;}
+#copyBox{width:100%;background:#0a1428;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;}
+.note{color:var(--muted);font-size:14.5px;margin-top:14px;}
+a{color:var(--cyan);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📝 Day 53 Quiz — Đóng băng số liệu: khóa bảng kết quả</h1>
+<p class="sub">5 câu trắc nghiệm • Chọn đáp án rồi bấm "Nộp bài" để chấm điểm ngay trong file. File HTML này không tự gửi kết quả về được — làm xong bấm "Copy kết quả" rồi paste vào chat để trợ lý ghi điểm.</p>
+
+<div class="q" id="q1">
+<h3>Câu 1. "Đóng băng số liệu" nghĩa là gì, và sau khi đóng băng thì số trong bảng được đổi trong trường hợp nào?</h3>
+<label><input type="radio" name="q1" value="A"> A. Đóng băng là lưu bảng ra file PDF để khỏi mất — sau đó số vẫn được đổi thoải mái khi có lần chạy mới đẹp hơn, vì file PDF chỉ là bản sao lưu</label>
+<label><input type="radio" name="q1" value="B"> B. Đóng băng là tuyên bố bảng đã hoàn tất và không thay đổi nữa; báo cáo, slide và bài bảo vệ đều lấy số từ bảng này. Số chỉ được đổi khi phát hiện lỗi đo (sai nguồn, sai đơn vị, sai checkpoint) và phải ghi vào nhật ký số liệu (số cũ, số mới, lý do) — không bao giờ đổi vì "trông chưa đẹp"</label>
+<label><input type="radio" name="q1" value="C"> C. Đóng băng là dừng mọi thí nghiệm ngay lập tức kể cả khi còn ô chưa khớp — ô nào chưa khớp thì xóa khỏi bảng để bảng trông sạch sẽ trước khi viết báo cáo</label>
+<label><input type="radio" name="q1" value="D"> D. Đóng băng là làm tròn mọi con số về 1 chữ số thập phân để báo cáo gọn — sau đó không ai kiểm tra lại được số gốc nên không cần ghi nguồn hay checkpoint nữa</label>
+<div class="expl" id="e1"><b>Đúng: B.</b> Khóa bảng nghĩa là số chính thức không đổi nữa; ngoại lệ duy nhất là sửa lỗi đo, và mọi lần sửa phải có nhật ký. A sai: đổi số khi có lần chạy đẹp hơn là gian lận chọn lọc. C sai: ô chưa khớp phải xử lý xong (Day 52) rồi mới khóa, không xóa. D sai: làm tròn không thay thế nguồn và checkpoint — thiếu một trong năm thành phần thì ô đó chưa khóa được.</div>
+</div>
+
+<div class="q" id="q2">
+<h3>Câu 2. Theo checklist 5 câu hỏi của Day 53, ô kWh train của A được khóa với số 3,36 — không phải 3,2 như bảng Day 50. Vì sao?</h3>
+<label><input type="radio" name="q2" value="A"> A. Vì 3,36 là số đo lại sau khi A train thêm một epoch nữa — train thêm làm số mới hơn nên thay số cũ, không cần ghi lý do</label>
+<label><input type="radio" name="q2" value="B"> C. Vì 3,2 và 3,36 chênh nhau dưới 5% nên coi như khớp — chọn số nào cũng được, bài chọn 3,36 vì số này trông chính xác hơn</label>
+<label><input type="radio" name="q2" value="C"> D. Vì bảng Day 50 ghi sai đơn vị (ghi kWh nhưng thực ra là MJ) nên phải nhân với hệ số đổi đơn vị để ra 3,36 kWh</label>
+<label><input type="radio" name="q2" value="D"> B. Vì Day 51 kiểm chứng chéo phát hiện 3,2 chỉ là điện GPU thuần, chưa cộng 20% phí hệ thống theo quy tắc đã chốt từ Day 48: GPU 350W × 8 giờ = 2,8 kWh, cộng 20% = 3,36 kWh. Đây là sửa lỗi đo (thiếu phí hệ thống), có ghi nhật ký số liệu — không phải sửa số cho đẹp</label>
+<div class="expl" id="e2"><b>Đúng: D.</b> Câu hỏi số 5 của checklist (đơn vị + phí hệ thống đã đủ chưa) bắt được lỗi này: 3,2 thiếu 20% phí hệ thống. Sửa lỗi đo là trường hợp duy nhất được đổi số đã ghi — và phải ghi nhật ký. A sai: A không train thêm epoch nào; train thêm để đổi số là gian lận chọn lọc. B sai: chênh lệch 5% là ngưỡng khớp giữa hai nguồn độc lập, không phải lý do để tự ý đổi số. C sai: không có lỗi đổi đơn vị ở đây.</div>
+</div>
+
+<div class="q" id="q3">
+<h3>Câu 3. Bảng tổng kết cuối: A có VMLU 49%, C có VMLU 51%, khoảng tin cậy VMLU đủ bộ là ±1 điểm. Kết luận đúng khi viết báo cáo là gì?</h3>
+<label><input type="radio" name="q3" value="A"> B. A và C "hòa trong sai số" về VMLU: chênh 2 điểm, mỗi số có khoảng tin cậy ±1 điểm nên hai khoảng chồng nhau — không được viết "C thắng A". Cấu hình cuối chọn A vì C tốn gấp 4,2 lần điện (14 so với 3,36 kWh) để đổi lấy chênh lệch nằm trong nhiễu; A cho 14,6 điểm VMLU/kWh, gấp 4 lần C</label>
+<label><input type="radio" name="q3" value="B"> A. C tốt hơn A 2 điểm VMLU nên C là cấu hình cuối — PPL của C cũng thấp nhất (7,1 so với 7,8) nên chọn C, không cần nhắc đến điện năng vì đó là chi tiết phụ</label>
+<label><input type="radio" name="q3" value="C"> C. VMLU của A và C đều dưới 55% nên cả hai đều chưa đạt chuẩn — phải train thêm cấu hình D lớn hơn rồi mới được khóa bảng, Day 53 chưa nên đóng băng</label>
+<label><input type="radio" name="q3" value="D"> D. Chỉ báo cáo VMLU tổng, không báo cáo VMLU theo nhóm — vì nhóm toán của A chỉ 32% sẽ làm báo cáo trông yếu đi, hội đồng chỉ cần biết số tổng</label>
+<div class="expl" id="e3"><b>Đúng: A.</b> Chênh lệch nhỏ hơn hoặc tương đương sai số đo thì ghi "hòa", không ghi "thắng" — và mọi câu "X tốt nhất" phải kèm ngay cái giá của X. B sai: bỏ qua chi phí điện là bỏ qua đúng câu hỏi của đề tài tiết kiệm năng lượng. C sai: không có chuẩn 55% nào; train thêm cấu hình D không nằm trong đề cương và vi phạm quy tắc khóa bảng. D sai: giấu số theo nhóm là giấu điểm yếu — Day 52 đã dạy phải mổ theo nhóm.</div>
+</div>
+
+<div class="q" id="q4">
+<h3>Câu 4. Trong bảng tổng kết cuối, ô joules/token suy luận của B để trống với ghi chú "chưa đo". Cách xử lý đúng ô này là gì?</h3>
+<label><input type="radio" name="q4" value="A"> A. Điền tạm số ước lượng bằng cách lấy trung bình của A (0,9) và C (2,1) ra 1,5 — bảng khóa không được có ô trống, số ước lượng vẫn hơn để trống</label>
+<label><input type="radio" name="q4" value="B"> C. Xóa luôn hàng B khỏi bảng tổng kết để bảng gọn — chỉ giữ A và C là hai cấu hình quan trọng nhất, B là cấu hình trung gian không cần nhắc đến</label>
+<label><input type="radio" name="q4" value="C"> B. Để trống và ghi chú rõ "chưa kiểm chứng — không dùng để kết luận"; không được viết bất kỳ câu nào trong báo cáo về hiệu quả suy luận của B, vì ô đó chưa đủ 5 câu hỏi checklist (thiếu nguồn thứ hai đối chiếu)</label>
+<label><input type="radio" name="q4" value="D"> D. Đo lại ngay joules/token của B bằng một lần chạy suy luận mới rồi điền vào — vì bảng đã khóa nên việc đo thêm một ô là bắt buộc để bảng đầy đủ</label>
+<div class="expl" id="e4"><b>Đúng: C.</b> Ô chưa đo thì để trống — bảng có ô trống còn hơn bảng có số bịa; ô đó không được dùng để kết luận. A sai: số ước lượng điền vào bảng khóa là bịa số. B sai: xóa hàng B là giấu dữ liệu — B vẫn là một điểm trên frontier, phải giữ lại. D sai: sau vạch khóa không đo thêm để "làm đầy bảng" — chỉ đo lại khi phát hiện lỗi đo.</div>
+</div>
+
+<div class="q" id="q5">
+<h3>Câu 5. Sau khi đóng băng (Day 53), một ý tưởng mới xuất hiện: "bổ sung dữ liệu toán rồi train tiếp xem VMLU toán có lên không". Xử lý đúng theo quy tắc của bài là gì?</h3>
+<label><input type="radio" name="q5" value="A"> A. Train ngay vì đây là ý hay, có thể cải thiện nhóm yếu nhất (toán 32%) — bảng khóa rồi thì train xong chỉ cần cập nhật số mới vào báo cáo, không cần ghi nhật ký</label>
+<label><input type="radio" name="q5" value="B"> B. Ghi ý tưởng vào danh sách "Việc tương lai" trong gói bàn giao; không mở train lại, vì đề tài có hạn (60 ngày, 1 GPU) và ý tưởng đó không trả lời câu hỏi nghiên cứu nào trong đề cương Day 38 — dừng đúng lúc là quyết định tiết kiệm điện lớn nhất của đề tài</label>
+<label><input type="radio" name="q5" value="C"> C. Train thử nhưng không ghi vào báo cáo — nếu kết quả đẹp thì đưa vào, nếu xấu thì giấu đi, vì đó là thí nghiệm ngoài đề cương</label>
+<label><input type="radio" name="q5" value="D"> D. Hoãn quyết định đến Day 60 — cứ viết báo cáo trước, đến ngày cuối nếu còn thời gian thì train thêm rồi sửa lại toàn bộ báo cáo</label>
+<div class="expl" id="e5"><b>Đúng: B.</b> Sau vạch khóa, câu hỏi mới ghi vào "Việc tương lai" — một đề tài tốt trả lời chắc chắn vài câu hỏi đã đặt ra, không phải trả lời mọi câu hỏi. A sai: cập nhật số sau khóa mà không qua lỗi đo là phá vỡ khóa bảng. C sai: train rồi giấu kết quả xấu là gian lận chọn lọc. D sai: sửa toàn bộ báo cáo vào ngày cuối vì một thí nghiệm ngoài đề cương là phá vỡ lịch viết đã khóa.</div>
+</div>
+
+<button class="btn" onclick="grade()">Nộp bài</button>
+<button class="btn2" onclick="copyResult()">Copy kết quả</button>
+<div id="result"></div>
+<input id="copyBox" readonly value="Chưa có kết quả — hãy bấm Nộp bài trước.">
+<p class="note">💡 File HTML này không tự gửi kết quả về được. Sau khi bấm "Copy kết quả", paste chuỗi "Day53 Quiz: 1A 2B … — s/5" vào chat để trợ lý ghi điểm. Điểm dưới 70% (dưới 4/5) — xem lại phần tương ứng trong bài học rồi làm lại nhé.</p>
+<p><a href="Day53_lesson.html">← Quay lại bài học Ngày 53</a></p>
+
+<script>
+const answers = {q1:"B", q2:"D", q3:"A", q4:"C", q5:"B"};
+let resultStr = "";
+function grade(){
+  let score = 0; const letters = [];
+  for(let i=1;i<=5;i++){
+    const sel = document.querySelector('input[name="q'+i+'"]:checked');
+    const expl = document.getElementById('e'+i);
+    const letter = sel ? sel.value : "?";
+    letters.push(letter);
+    if(sel && sel.value === answers["q"+i]){ score++; expl.classList.remove("wrong"); }
+    else if(sel){ expl.classList.add("wrong"); }
+    expl.style.display = "block";
+  }
+  resultStr = "Day53 Quiz: " + letters.map((l,i)=>(i+1)+l).join(" ") + " — " + score + "/5";
+  document.getElementById("result").textContent = "🎯 Bạn được " + score + "/5 câu đúng." + (score<4 ? " Dưới 70% — xem lại phần tương ứng trong bài học rồi làm lại nhé." : " Đạt! Sẵn sàng sang Day 54 — giai đoạn viết báo cáo.");
+  document.getElementById("copyBox").value = resultStr;
+}
+function copyResult(){
+  const box = document.getElementById("copyBox");
+  if(!resultStr){ alert("Bạn chưa nộp bài — hãy chọn đáp án và bấm Nộp bài trước."); return; }
+  box.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(resultStr); }
+  else { document.execCommand("copy"); }
+  alert("Đã copy: " + resultStr);
+}
+</script>
+</div>
+</body>
+</html>

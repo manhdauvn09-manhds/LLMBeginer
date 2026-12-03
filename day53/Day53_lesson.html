@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 53 — Đóng băng số liệu: khóa bảng kết quả, bàn giao sang viết báo cáo</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.75;font-size:16.5px;}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:27px;line-height:1.3;margin:8px 0 6px;}
+h2{font-size:21px;color:var(--gold);margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px;}
+h3{font-size:18px;color:var(--cyan);margin:22px 0 6px;}
+p{margin:10px 0;}
+.sub{color:var(--muted);}
+.hero{width:100%;border-radius:14px;border:1px solid var(--line);margin:14px 0 6px;}
+.cap{color:var(--muted);font-size:14px;text-align:center;margin:0 0 14px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;}
+.card.energy{border-left:5px solid var(--gold);background:#1a1607;}
+.warn{border-left:5px solid var(--red);background:#2a1218;}
+.good{border-left:5px solid var(--green);background:#0f2233;}
+.formula{background:#0a1428;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;text-align:center;font-size:19px;overflow-x:auto;}
+.formula small{display:block;font-size:14px;color:var(--muted);margin-top:6px;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;}
+th{background:#16224a;color:var(--gold);}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;}
+ul,ol{margin:8px 0 8px 22px;padding:0;}
+li{margin:6px 0;}
+code{background:#1a2447;padding:2px 7px;border-radius:6px;font-size:15px;}
+a{color:var(--cyan);}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;text-decoration:none;margin:10px 8px 0 0;}
+.tag{display:inline-block;background:#1a2447;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13.5px;color:var(--muted);margin:2px 4px 2px 0;}
+svg{display:block;margin:14px auto;max-width:100%;}
+.check{list-style:none;margin:8px 0 8px 0;padding:0;}
+.check li{margin:8px 0;padding-left:28px;position:relative;}
+.check li::before{content:"☐";position:absolute;left:0;top:0;color:var(--gold);font-size:18px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="sub">Phase 2 — Đề tài Tiny Vietnamese LM &bull; Ngày 53 / 60 &bull; Nhóm ngày 45–53: thí nghiệm — <strong>ngày thí nghiệm cuối cùng</strong></p>
+
+<h1>Ngày 53 — Đóng băng số liệu: khóa bảng kết quả, bàn giao sang viết báo cáo</h1>
+<p class="sub">Advisor buổi sáng — đọc ~15 phút, nhiệm vụ chạy script khóa bảng trên log thật vào buổi lab tối nay. Hôm nay là ngày cuối của giai đoạn thí nghiệm (45–53): từ ngày mai (54–60) chỉ viết báo cáo và chuẩn bị bảo vệ, không code mới, không train thêm.</p>
+
+<img class="hero" src="img/hero53.webp" alt="Chiếc khóa vàng khóa chặt một bảng số liệu, bên cạnh là chồng tài liệu báo cáo đang chờ viết">
+<p class="cap">Khóa bảng lại rồi mới viết — báo cáo viết trên số đã khóa thì không bao giờ phải sửa số ngược.</p>
+
+<p>Hôm qua (Day 52) đã phân tích lỗi xong: biết mô hình sai ở đâu, vì sao sai, và lỗi nào sửa được bằng 0 kWh. Hôm nay làm bước cuối cùng của giai đoạn thí nghiệm: <strong>đóng băng số liệu</strong> — khóa toàn bộ bảng tổng kết, bảng lỗi và phụ lục đo lại, rồi bàn giao sang giai đoạn viết báo cáo. Sau hôm nay, con số trong báo cáo không thay đổi nữa, trừ khi phát hiện lỗi đo — và khi đó phải ghi vào nhật ký số liệu.</p>
+
+<p>Một ví dụ cho thấy vì sao bước này bắt buộc: bảng tổng kết Day 50 ghi kWh train của A là 3,2 — nhưng Day 51 kiểm chứng chéo phát hiện đó mới là điện GPU, chưa cộng 20% phí hệ thống. Số đúng là 3,36 kWh. Nếu hôm nay không khóa lại với số đã sửa, báo cáo sẽ có hai con số khác nhau cho cùng một lần train — và hội đồng sẽ hỏi đúng một câu: \"Số nào mới là số thật?\"</p>
+
+<h2>🎯 Mục tiêu buổi học</h2>
+<ul>
+<li>Hiểu \"đóng băng số liệu\" là gì — và vì sao số đã khóa chỉ được đổi khi phát hiện lỗi đo, kèm ghi nhật ký.</li>
+<li>Dùng được checklist 5 câu hỏi để khóa từng ô số trong bảng tổng kết (nguồn, checkpoint, seed, khớp nguồn thứ hai, đơn vị + phí hệ thống).</li>
+<li>Đọc được bảng tổng kết cuối đã khóa của đề tài (E0 / A / B / C) — và viết được một câu chốt cấu hình cuối có kèm cái giá của nó.</li>
+<li>Biết gói bàn giao sang viết báo cáo gồm những gì — và lịch 7 ngày viết (Day 54–60) chia việc ra sao.</li>
+</ul>
+<p>⏱️ Ước lượng: §1 đóng băng là gì ~3 phút • §2 checklist khóa bảng ~4 phút • §3 bảng tổng kết cuối ~4 phút • §4 gói bàn giao + lịch viết ~3 phút • §5 quy tắc không train thêm ~2 phút.</p>
+
+<div class="card warn">
+<strong>📌 Nhắc lại — số liệu thật vẫn đang chờ nộp:</strong> mọi con số kết quả cụ thể trong bài hôm nay (PPL, VMLU, kWh của A/B/C) vẫn là <strong>ví dụ minh họa</strong>, lấy theo các con số đã dùng nhất quán từ Day 47–52 (A: PPL 7,8, VMLU 49%, kWh 3,36; C: PPL 7,1, VMLU 51%, kWh 14). Số thật chỉ có sau khi lab tối chạy script khóa bảng trên log và kết quả đo thật rồi nộp. Bài hôm nay dạy <em>cách khóa bảng</em>; bảng chỉ điền số thật khi số đã về. Ô nào chưa đo thì để trống — bảng có ô trống còn hơn bảng có số bịa.
+</div>
+
+<h2>1. Đóng băng số liệu là gì</h2>
+
+<p><strong>Định nghĩa ngắn:</strong> đóng băng số liệu (freeze) là tuyên bố một bảng số liệu đã hoàn tất và không thay đổi nữa. Từ thời điểm khóa, mọi con số trong bảng được coi là \"số chính thức của đề tài\" — báo cáo, slide và bài bảo vệ đều lấy số từ bảng này, không lấy từ log thô hay từ trí nhớ.</p>
+
+<div class="formula">Số đã khóa = số đo + nguồn (file log) + checkpoint + seed + đơn vị<br>
+<small>Thiếu một trong năm thành phần thì ô đó chưa khóa được — vẫn là số nháp.</small></div>
+
+<svg width="640" height="190" viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dòng thời gian khóa số liệu">
+<rect x="10" y="10" width="620" height="170" rx="14" fill="#101830" stroke="#22305a"/>
+<text x="320" y="38" fill="#f5c542" font-size="16" font-weight="bold" text-anchor="middle">Dòng thời gian khóa số liệu — Day 51 → 54</text>
+<rect x="30" y="60" width="130" height="70" rx="10" fill="#0a1428" stroke="#67e8f9"/><text x="95" y="88" fill="#67e8f9" font-size="14" font-weight="bold" text-anchor="middle">Day 51</text><text x="95" y="110" fill="#e8edf7" font-size="13" text-anchor="middle">Kiểm chứng chéo</text>
+<rect x="180" y="60" width="130" height="70" rx="10" fill="#0a1428" stroke="#67e8f9"/><text x="245" y="88" fill="#67e8f9" font-size="14" font-weight="bold" text-anchor="middle">Day 52</text><text x="245" y="110" fill="#e8edf7" font-size="13" text-anchor="middle">Phân tích lỗi</text>
+<rect x="330" y="60" width="130" height="70" rx="10" fill="#0a1428" stroke="#f5c542"/><text x="395" y="88" fill="#f5c542" font-size="14" font-weight="bold" text-anchor="middle">Day 53 — HÔM NAY</text><text x="395" y="110" fill="#e8edf7" font-size="13" text-anchor="middle">ĐÓNG BĂNG 🔒</text>
+<rect x="480" y="60" width="130" height="70" rx="10" fill="#0a1428" stroke="#4ade80"/><text x="545" y="88" fill="#4ade80" font-size="14" font-weight="bold" text-anchor="middle">Day 54–60</text><text x="545" y="110" fill="#e8edf7" font-size="13" text-anchor="middle">Chỉ viết báo cáo</text>
+<text x="320" y="158" fill="#93a0bd" font-size="13" text-anchor="middle">Sau vạch khóa: không train thêm, không đo thêm — chỉ viết.</text>
+</svg>
+
+<p><strong>Vì sao phải khóa, thay vì cứ để bảng \"mở\" đến lúc nộp báo cáo?</strong> Ba lý do. Một: bảng mở thì số cứ thay đổi theo từng lần chạy mới — báo cáo viết ở chương 3 dùng số cũ, slide bảo vệ dùng số mới, hội đồng đối chiếu thấy lệch nhau là mất tin ngay. Hai: không có vạch khóa, cám dỗ \"chạy thêm một lần nữa xem có đẹp hơn không\" không bao giờ dừng — đó là gian lận chọn lọc (cherry-picking): chỉ giữ lần chạy đẹp nhất, giấu các lần xấu đi. Ba: khóa bảng là khóa cả ngân sách điện — sau vạch này, GPU được nghỉ, mọi câu hỏi mới chuyển sang mục \"Việc tương lai\" (xem §5).</p>
+
+<p><strong>Quy tắc vàng sau khi khóa:</strong> số đã khóa chỉ được đổi trong đúng một trường hợp — phát hiện <em>lỗi đo</em> (sai nguồn, sai đơn vị, sai checkpoint). Khi đó phải ghi vào <strong>nhật ký số liệu</strong>: số cũ, số mới, lý do thay đổi, ai đổi, đổi khi nào. Số không bao giờ được đổi vì \"trông chưa đẹp\" hay \"muốn cao hơn một chút\".</p>
+
+<div class="card">
+<strong>Lỗi thường gặp — khóa quá sớm, khóa quá muộn:</strong> khóa khi còn ô chưa khớp (Day 51) thì bảng khóa mang theo lỗi — phải xử lý ô chưa khớp trước (Day 52) rồi mới khóa. Khóa quá muộn (viết báo cáo xong mới khóa) thì báo cáo viết trên số nháp — sửa một số là phải sửa cả chương. Hôm nay là đúng thời điểm: kiểm chứng xong (51), lỗi đã phân tích xong (52), bảng đủ số để khóa (53).
+</div>
+
+<h2>2. Checklist khóa bảng — 5 câu hỏi cho mỗi ô số</h2>
+
+<p>Một ô số chỉ được đánh dấu \"đã khóa\" khi trả lời được cả 5 câu hỏi dưới đây. Áp dụng checklist này cho từng ô trong bảng tổng kết — ô nào thiếu một câu thì ô đó vẫn mở, ghi rõ \"chưa khóa vì ___\" và không dùng ô đó để kết luận.</p>
+
+<table>
+<tr><th>#</th><th>Câu hỏi</th><th>Trả lời bằng gì</th><th>Ví dụ — ô kWh train của A</th></tr>
+<tr><td class="num">1</td><td><strong>Đo bằng gì?</strong></td><td>Tên công cụ + cách đo</td><td class="num">Log nvidia-smi, lấy từ lúc bắt đầu train đến lúc kết thúc, không tính thời gian idle</td></tr>
+<tr><td class="num">2</td><td><strong>Từ checkpoint nào?</strong></td><td>Tên file checkpoint + bước train</td><td class="num">Checkpoint A cuối epoch 1 (200M token), không phải checkpoint giữa chừng</td></tr>
+<tr><td class="num">3</td><td><strong>Seed nào?</strong></td><td>Số seed đã khóa từ Day 36</td><td class="num">Seed 42 — cùng seed với mọi lần đo của A</td></tr>
+<tr><td class="num">4</td><td><strong>Khớp nguồn thứ hai không?</strong></td><td>Hai nguồn độc lập lệch trong ngưỡng</td><td class="num">Log nvidia-smi 2,8 kWh (GPU) + script tính lại từ loss curve khớp trong 5%</td></tr>
+<tr><td class="num">5</td><td><strong>Đơn vị + phí hệ thống đã đủ chưa?</strong></td><td>Đơn vị chuẩn, đã cộng phí hệ thống nếu có</td><td class="num">2,8 kWh GPU + 20% phí hệ thống = <strong>3,36 kWh</strong> — số này mới đưa vào bảng khóa</td></tr>
+</table>
+
+<p><strong>Ví dụ làm việc — sửa số trước khi khóa (ô kWh của A):</strong> bảng Day 50 ghi A tốn 3,2 kWh. Day 51 kiểm chứng chéo phát hiện 3,2 là điện GPU thuần — chưa cộng 20% phí hệ thống (quạt, CPU, RAM) theo quy tắc đã chốt từ Day 48. Tính lại: GPU 350W chạy 8 giờ = 2,8 kWh; cộng 20% = 3,36 kWh. Số khóa hôm nay là <strong>3,36 kWh</strong>, và nhật ký số liệu ghi: \"3,2 → 3,36 kWh — lý do: bổ sung 20% phí hệ thống theo quy tắc Day 48; nguồn: log nvidia-smi + tính lại độc lập\". Đây là sửa <em>lỗi đo</em>, không phải sửa số cho đẹp — hai việc khác nhau hoàn toàn.</p>
+
+<p>Hai ô mẫu khác, áp cùng checklist: ô PPL held-out của C = 7,1 — đo bằng script eval trên tập held-out đã khóa hash (Day 36), checkpoint C cuối epoch 3, seed 42, khớp với tính lại từ checkpoint trong ±0,05 PPL (ngưỡng Day 51) → <strong>khóa được</strong>. Ô joules/token suy luận của B — chỉ có một nguồn đo, chưa có nguồn thứ hai đối chiếu → <strong>chưa khóa</strong>, để trống trong bảng §3, ghi chú \"chưa kiểm chứng — không dùng để kết luận\".</p>
+
+<h2>3. Bảng tổng kết cuối — đã khóa</h2>
+
+<p>Đây là bảng quan trọng nhất của đề tài: toàn bộ chương Kết quả của báo cáo viết từ bảng này. Đọc bảng theo hàng ngang (mỗi cấu hình là một lựa chọn), và đối chiếu chênh lệch với ngưỡng nhiễu trước khi kết luận \"thắng — thua\": PPL dao động seed ±0,6 (E5), VMLU đủ bộ ±1 điểm (Day 50).</p>
+
+<table>
+<tr><th>Cấu hình</th><th>Tham số</th><th>Token / epoch</th><th>PPL held-out</th><th>VMLU tổng</th><th>VMLU toán (nhóm yếu nhất)</th><th>kWh train</th><th>J/token suy luận</th><th>VMLU / kWh</th></tr>
+<tr><td><strong>E0</strong> — sàn n-gram</td><td class="num">—</td><td class="num">—</td><td class="num">~35</td><td class="num">~27%</td><td class="num">~25%</td><td class="num">~0</td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td><strong>A</strong> ⭐ cấu hình cuối</td><td class="num">10M</td><td class="num">200M / 1</td><td class="num">7,8</td><td class="num">49%</td><td class="num">32%</td><td class="num">3,36</td><td class="num">0,9</td><td class="num">14,6</td></tr>
+<tr><td><strong>B</strong></td><td class="num">25M</td><td class="num">500M / 2,5</td><td class="num">7,2</td><td class="num">50%</td><td class="num">—</td><td class="num">6,5</td><td class="num">— chưa đo</td><td class="num">7,7</td></tr>
+<tr><td><strong>C</strong></td><td class="num">37M</td><td class="num">744M / 3</td><td class="num">7,1</td><td class="num">51%</td><td class="num">—</td><td class="num">14</td><td class="num">2,1</td><td class="num">3,6</td></tr>
+</table>
+<p class="sub">Bảng khóa ngày 53 — số minh họa nhất quán từ Day 47–52, chờ số thật từ lab tối nay thay vào. Ô \"— chưa đo\" để trống có chủ ý. E0 là sàn n-gram (Day 38). VMLU tổng đo đủ bộ 10.880 câu; PPL trên tập held-out đã khóa hash.</p>
+
+<svg width="640" height="230" viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ VMLU trên mỗi kWh">
+<rect x="10" y="10" width="620" height="210" rx="14" fill="#101830" stroke="#22305a"/>
+<text x="320" y="38" fill="#f5c542" font-size="16" font-weight="bold" text-anchor="middle">VMLU / kWh — hiệu quả năng lượng của từng cấu hình</text>
+<rect x="90" y="160" width="120" height="30" rx="6" fill="#4ade80"/><text x="150" y="179" fill="#0a0f1e" font-size="14" font-weight="bold" text-anchor="middle">A: 14,6</text>
+<rect x="90" y="125" width="64" height="30" rx="6" fill="#67e8f9"/><text x="230" y="144" fill="#67e8f9" font-size="14" font-weight="bold">B: 7,7</text>
+<rect x="90" y="90" width="30" height="30" rx="6" fill="#f87171"/><text x="230" y="109" fill="#f87171" font-size="14" font-weight="bold">C: 3,6</text>
+<text x="320" y="205" fill="#93a0bd" font-size="13" text-anchor="middle">Cột càng dài = mỗi kWh đổi được càng nhiều điểm VMLU. A hiệu quả gấp 4 lần C.</text>
+</svg>
+
+<p><strong>Câu chốt cấu hình cuối — viết gọn một câu, kèm cái giá:</strong> \"Cấu hình cuối là <strong>A (10M tham số, 200M token, 1 epoch)</strong>: VMLU đủ bộ 49% ±1 điểm, hơn sàn n-gram E0 (27%) và hơn đoán mò 25%; PPL held-out 7,8; chi phí train 3,36 kWh. Cấu hình C chỉ hơn A 2 điểm VMLU — nằm trong khoảng tin cậy — nhưng tốn gấp 4,2 lần điện (14 so với 3,36 kWh), nên không đáng chi phí thêm.\"</p>
+
+<p><strong>Đọc bảng đúng cách — ba điều cấm:</strong> một, không viết \"C tốt nhất\" mà không kèm cái giá — C thắng PPL 0,7 điểm (vừa vượt ngưỡng nhiễu seed ±0,6) nhưng thua xa về hiệu quả năng lượng. Hai, không so sánh VMLU 51% với 49% rồi kết luận C hơn A — chênh 2 điểm, khoảng tin cậy ±1 điểm cho mỗi số, hai khoảng chồng nhau thì ghi \"hòa trong sai số\", không ghi \"thắng\". Ba, không dùng ô trống để kết luận — B chưa có joules/token thì không được viết câu nào về hiệu quả suy luận của B.</p>
+
+<div class="card good">
+<strong>✅ Ba câu hỏi nghiên cứu — đáp án đã có đủ số để viết:</strong> RQ1 (điểm tối ưu nằm ở đâu?): ở A — sau A, đường frontier gần như nằm ngang, trả thêm rất nhiều điện mà VMLU gần như không nhích. RQ2 (tokenizer nào cho tiếng Việt?): BPE 8k vs 16k đã đo ở E2 (Day 44) — vocab lớn hơn cắt ít vụn hơn, PPL trên văn bản hiếm giảm. RQ3 (đo hiệu quả năng lượng thế nào?): bằng VMLU/kWh và điểm gập năng lượng — A cho 14,6 điểm/kWh, gấp 4 lần C. Cả ba đáp án đều có số khóa đứng sau — đó là điều kiện để bắt đầu viết báo cáo.
+</div>
+
+<h2>4. Gói bàn giao sang viết báo cáo (Day 54–60)</h2>
+
+<p>Gói bàn giao là toàn bộ \"nguyên liệu\" mà giai đoạn viết cần — gom đủ hôm nay thì 7 ngày viết không phải quay lại tìm số. Nội dung gói, kiểm tra từng mục rồi đánh dấu:</p>
+
+<ul class="check">
+<li><strong>Bảng tổng kết cuối đã khóa</strong> (§3) — kèm nhật ký số liệu ghi mọi lần sửa số (vd 3,2 → 3,36 kWh).</li>
+<li><strong>Bảng lỗi Day 52</strong> — VMLU theo 4 nhóm môn + PPL theo 6 loại văn bản + 4 loại lỗi + 5 ví dụ lỗi điển hình.</li>
+<li><strong>Phụ lục phương pháp đo</strong> (Day 52, §5) — held-out + hash, tokenizer, format VMLU, cách đo năng lượng, seed + checkpoint.</li>
+<li><strong>Ma trận thí nghiệm E0–E5</strong> (Day 38) — mỗi thí nghiệm đổi đúng một thứ, kết quả từng ô, thí nghiệm nào đã đóng.</li>
+<li><strong>Ba câu trả lời RQ1/RQ2/RQ3</strong> (§3) — mỗi đáp án kèm số khóa, không kèm số nháp.</li>
+<li><strong>Danh sách \"Việc tương lai\"</strong> — mọi câu hỏi chưa trả lời được (vd bổ sung dữ liệu toán, vocab lớn hơn) chuyển sang đây, không mở train lại.</li>
+</ul>
+
+<table>
+<tr><th>Ngày</th><th>Việc viết</th><th>Nguyên liệu chính dùng hôm đó</th></tr>
+<tr><td class="num">54</td><td>Dàn ý 5 phần + viết Mở đầu và Tổng quan</td><td>Đề cương Day 37–38, ma trận E0–E5</td></tr>
+<tr><td class="num">55</td><td>Viết Phương pháp (dữ liệu, tokenizer, kiến trúc, cách đo)</td><td>Phụ lục phương pháp đo</td></tr>
+<tr><td class="num">56</td><td>Viết Kết quả (bảng tổng kết + biểu đồ frontier)</td><td>Bảng khóa §3</td></tr>
+<tr><td class="num">57</td><td>Viết Thảo luận + Hạn chế</td><td>Bảng lỗi Day 52, 5 ví dụ điển hình</td></tr>
+<tr><td class="num">58</td><td>Hoàn thiện bản nháp đầy đủ + đọc soát lần 1</td><td>Toàn bộ gói bàn giao</td></tr>
+<tr><td class="num">59</td><td>Làm slide bảo vệ + tập trả lời câu hỏi hội đồng</td><td>Câu chốt cấu hình cuối (§3), nhật ký số liệu</td></tr>
+<tr><td class="num">60</td><td>Tổng duyệt + chuẩn bị bảo vệ</td><td>Báo cáo hoàn chỉnh + slide</td></tr>
+</table>
+
+<h2>5. Quy tắc \"không train thêm\"</h2>
+
+<p>Sau vạch khóa, mọi ý \"hay là train thêm một cấu hình nữa\" đều trả lời bằng một câu duy nhất: <strong>ghi vào \"Việc tương lai\"</strong>. Không phải vì ý đó dở — nhiều ý rất hay (bổ sung dữ liệu toán, thử vocab 16k cho cấu hình cuối) — mà vì đề tài có hạn: 60 ngày, một GPU, và báo cáo phải nộp đúng hạn. Một đề tài tốt không phải đề tài trả lời mọi câu hỏi, mà là đề tài trả lời chắc chắn vài câu hỏi đã đặt ra từ đầu.</p>
+
+<div class="card energy">
+<strong>⚡ Góc tiết kiệm năng lượng:</strong> khóa bảng cũng là khóa ngân sách điện. Mỗi lần \"train thêm cho chắc\" tốn hàng kWh mà không trả lời thêm câu hỏi nghiên cứu nào — vì câu hỏi đó không nằm trong đề cương Day 38. Đếm ngược: từ Day 45 đến nay, giai đoạn thí nghiệm đã đốt khoảng 24 kWh cho ba cấu hình chính (3,36 + 6,5 + 14). Dừng đúng lúc là quyết định tiết kiệm năng lượng lớn nhất của cả đề tài — lớn hơn mọi tối ưu kiến trúc, vì nó cắt toàn bộ phần điện không sinh ra đáp án mới.
+</div>
+
+<p><strong>Ngoại lệ duy nhất:</strong> phát hiện lỗi đo trong bảng đã khóa (vd sai checkpoint, sai đơn vị) thì được đo lại — nhưng chỉ đo lại đúng ô lỗi đó, bằng đúng phương pháp đã khóa, và ghi vào nhật ký số liệu. Đo lại để sửa lỗi khác hoàn toàn với train thêm để tìm số đẹp hơn.</p>
+
+<h2>📝 Tóm tắt</h2>
+<ul>
+<li><strong>Đóng băng số liệu:</strong> khóa bảng lại — số khóa = số đo + nguồn + checkpoint + seed + đơn vị; sau khóa chỉ đổi khi phát hiện lỗi đo, kèm nhật ký số liệu.</li>
+<li><strong>Checklist 5 câu hỏi:</strong> đo bằng gì, checkpoint nào, seed nào, khớp nguồn thứ hai không, đơn vị + phí hệ thống đủ chưa — ô nào thiếu một câu thì chưa khóa.</li>
+<li><strong>Bảng tổng kết cuối:</strong> A là cấu hình cuối (VMLU 49%, PPL 7,8, 3,36 kWh, 14,6 điểm/kWh); C chỉ hơn 2 điểm VMLU trong khoảng tin cậy mà tốn gấp 4,2 lần điện.</li>
+<li><strong>Gói bàn giao:</strong> bảng khóa + bảng lỗi + phụ lục đo + ma trận E0–E5 + đáp án RQ1–3 + danh sách việc tương lai — đủ để viết 7 ngày không quay lại tìm số.</li>
+<li><strong>Không train thêm:</strong> câu hỏi mới ghi vào \"Việc tương lai\"; dừng đúng lúc là quyết định tiết kiệm điện lớn nhất của đề tài.</li>
+<li><strong>Từ ngày mai (Day 54):</strong> chỉ viết báo cáo + chuẩn bị bảo vệ, không code mới, không train thêm.</li>
+</ul>
+
+<h2>Nhiệm vụ lab tối nay (account buổi tối)</h2>
+<p class="sub">Lab tối nay do account buổi tối phụ trách — chạy trên log và kết quả đo thật của cấu hình cuối, không chạy trên số minh họa trong bài. Đây là buổi lab code cuối cùng của giai đoạn thí nghiệm.</p>
+<ul class="check">
+<li>Chạy script khóa bảng: duyệt từng ô trong bảng tổng kết, kiểm tra 5 câu hỏi checklist (§2) trên log thật; ô nào đủ 5 câu thì đánh dấu \"đã khóa\", ô nào thiếu thì ghi rõ thiếu gì.</li>
+<li>Xử lý nốt các ô chưa khớp còn lại (nếu có) theo quy trình 4 bước Day 52; mọi lần sửa số ghi vào nhật ký số liệu (số cũ, số mới, lý do).</li>
+<li>Điền số thật vào bảng §3 thay cho số minh họa; ô nào chưa đo được thì để trống và ghi chú — không bịa số.</li>
+<li>Gom đủ 6 mục của gói bàn giao (§4) vào một thư mục, đặt tên rõ ràng để Day 54 mở ra viết ngay được.</li>
+<li>Viết một câu chốt cấu hình cuối bằng số thật (mẫu ở §3) — câu này sẽ mở đầu chương Kết quả của báo cáo.</li>
+</ul>
+
+<p><a class="btn" href="Day53_quiz.html">📝 Làm quiz — checklist tự đánh giá</a> <a class="btn" href="Day53_video.mp4">🎬 Xem video giải thích</a></p>
+<p class="sub">Làm quiz xong bấm "Copy kết quả" rồi paste vào chat để trợ lý ghi điểm. File HTML không tự gửi về được.</p>
+
+</div>
+</body>
+</html>
