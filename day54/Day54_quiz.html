@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 54 Quiz — Viết báo cáo: Abstract và Giới thiệu</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.7;font-size:16.5px;}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:26px;line-height:1.3;margin:6px 0 8px;}
+.sub{color:var(--muted);}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;}
+.q h3{margin:0 0 10px;font-size:17px;color:var(--gold);}
+label{display:block;padding:8px 10px;border-radius:8px;cursor:pointer;margin:4px 0;}
+label:hover{background:#1a2447;}
+input{margin-right:8px;}
+.expl{display:none;margin-top:10px;padding:10px 14px;border-left:4px solid var(--green);background:#0f2233;border-radius:0 10px 10px 0;font-size:15.5px;}
+.expl.wrong{border-left-color:var(--red);background:#2a1218;}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;border:none;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+.btn2{display:inline-block;background:#1a2447;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+#result{font-size:18px;font-weight:700;margin:16px 0 6px;}
+#copyBox{width:100%;background:#0a1428;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;}
+.note{color:var(--muted);font-size:14.5px;margin-top:14px;}
+a{color:var(--cyan);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📝 Day 54 Quiz — Viết báo cáo: Abstract và Giới thiệu</h1>
+<p class="sub">5 câu trắc nghiệm • Chọn đáp án rồi bấm "Nộp bài" để chấm điểm ngay trong file. File HTML này không tự gửi kết quả về được — làm xong bấm "Copy kết quả" rồi paste vào chat để trợ lý ghi điểm.</p>
+
+<div class="q" id="q1">
+<h3>Câu 1. Abstract của đề tài viết theo cấu trúc 5 câu. Câu nào là câu kết quả — và câu đó phải chứa gì?</h3>
+<label><input type="radio" name="q1" value="A"> A. Câu 1 — câu kết quả phải mở đầu bằng bối cảnh chung của lĩnh vực, càng rộng càng tốt để người đọc thấy đề tài quan trọng</label>
+<label><input type="radio" name="q1" value="B"> B. Câu 5 — câu kết quả là câu cuối, nêu ý nghĩa và lời kêu gọi, không cần số vì số đã nằm ở phần Kết quả của báo cáo</label>
+<label><input type="radio" name="q1" value="C"> C. Câu 4 — câu kết quả nêu con số chính kèm so sánh: A đạt 49% VMLU, PPL 7,8 với 3,36 kWh; C chỉ hơn 2 điểm VMLU nhưng tốn gấp 4,2 lần điện. Không có số thì câu này rỗng</label>
+<label><input type="radio" name="q1" value="D"> D. Câu 2 — câu kết quả nêu khoảng trống nghiên cứu, vì khoảng trống chính là kết quả lớn nhất của đề tài</label>
+<div class="expl" id="e1"><b>Đúng: C.</b> Câu 4 là câu kết quả: con số chính + so sánh, luôn viết theo cặp (chất lượng, điện năng). A sai: câu 1 là bối cảnh, không phải kết quả. B sai: câu 5 là ý nghĩa, và "không cần số vì số nằm ở phần Kết quả" là sai — hội đồng đọc Abstract để tìm số. D sai: câu 2 là khoảng trống, không phải kết quả.</div>
+</div>
+
+<div class="q" id="q2">
+<h3>Câu 2. Abstract nháp mẫu trong bài (148 từ) có câu: "Cấu hình 37M tham số chỉ hơn 2 điểm VMLU nhưng tốn gấp 4,2 lần điện." Vì sao câu này viết đúng chuẩn của đề tài?</h3>
+<label><input type="radio" name="q2" value="A"> A. Vì nó nêu cả hai mặt của kết quả — chất lượng hơn 2 điểm và cái giá gấp 4,2 lần điện — dùng đúng số đã khóa Day 53, không thêm số mới, không hứa hẹn điều chưa đo</label>
+<label><input type="radio" name="q2" value="B"> B. Vì nó chỉ nêu phần hơn của C (2 điểm VMLU) để Abstract trông tích cực — phần điện năng để sang phần Kết quả mới nhắc, Abstract nên ngắn gọn và lạc quan</label>
+<label><input type="radio" name="q2" value="C"> C. Vì nó trích dẫn đúng luật scaling Chinchilla để chứng minh 2 điểm VMLU là đáng kể — trích dẫn làm Abstract có trọng lượng hơn</label>
+<label><input type="radio" name="q2" value="D"> D. Vì nó dùng từ "chỉ" để nhấn mạnh C hơn A rất ít — từ ngữ cảm xúc giúp Abstract thuyết phục hơn số liệu khô khan</label>
+<div class="expl" id="e2"><b>Đúng: A.</b> Kết quả của đề tài này luôn là cặp số (chất lượng, điện năng) — tách rời là viết một nửa sự thật. Số dùng trong Abstract phải là số đã khóa. B sai: giấu cái giá ở Abstract là viết một nửa sự thật. C sai: Abstract không trích dẫn. D sai: Abstract thuyết phục bằng số, không bằng từ cảm xúc.</div>
+</div>
+
+<div class="q" id="q3">
+<h3>Câu 3. Giới thiệu viết theo hình cái phễu 4 khối. Khối nào quan trọng nhất, và vì sao?</h3>
+<label><input type="radio" name="q3" value="A"> A. Khối 2 — khoảng trống: phải chỉ ra điều cụ thể chưa ai làm ("chưa ai đo VMLU/kWh cho mô hình tiếng Việt 10M–37M"), đủ hẹp để một đề tài 60 ngày lấp được. Khoảng trống quá rộng ("chưa ai làm LLM tiếng Việt") là khoảng trống giả</label>
+<label><input type="radio" name="q3" value="B"> B. Khối 1 — bối cảnh: càng kể nhiều lịch sử lĩnh vực càng tốt, vì hội đồng đánh giá cao người viết nắm rộng bối cảnh</label>
+<label><input type="radio" name="q3" value="C"> C. Khối 4 — đóng góp: quan trọng nhất vì liệt kê càng nhiều đóng góp càng tốt, kể cả đóng góp chưa có số đứng sau, để báo cáo trông giá trị</label>
+<label><input type="radio" name="q3" value="D"> D. Khối 3 — câu hỏi nghiên cứu: quan trọng nhất vì viết đáp án luôn trong khối này để hội đồng khỏi phải đọc phần Kết quả</label>
+<div class="expl" id="e3"><b>Đúng: A.</b> Khoảng trống là lý do tồn tại của cả đề tài — nó phải cụ thể, kiểm chứng được và vừa sức. B sai: khối 1 chỉ được một đoạn, kể dài thành tổng quan tài liệu. C sai: đóng góp nào cũng phải có số ở phần Kết quả trả lời, không liệt kê cho đầy. D sai: khối 3 chỉ nêu câu hỏi, đáp án nằm ở phần Kết quả.</div>
+</div>
+
+<div class="q" id="q4">
+<h3>Câu 4. Một bản nháp Giới thiệu viết: "Đề tài sẽ chứng minh mô hình nhỏ tốt hơn mô hình lớn." Lỗi của câu này là gì?</h3>
+<label><input type="radio" name="q4" value="A"> A. Không có lỗi — đây là câu tuyên bố mục tiêu mạnh mẽ, đúng tinh thần của một đề tài nghiên cứu tiết kiệm năng lượng</label>
+<label><input type="radio" name="q4" value="B"> B. Lỗi là dùng từ "nhỏ" và "lớn" không có số — phải ghi rõ "10M tốt hơn 37M" thì câu mới đúng</label>
+<label><input type="radio" name="q4" value="C"> C. Lỗi là câu này quá ngắn — Giới thiệu cần câu dài, nhiều mệnh đề thì mới ra dáng báo cáo khoa học</label>
+<label><input type="radio" name="q4" value="D"> D. Đây là hứa hẹn không có số đứng sau: "tốt hơn" về mặt nào không rõ, và kết quả thật là "hòa trong sai số về VMLU, hơn hẳn về điện năng" — viết "tốt hơn" chung chung là nói quá so với số đã khóa. Phải viết đúng điều số chứng minh được</label>
+<div class="expl" id="e4"><b>Đúng: D.</b> Mọi tuyên bố trong Giới thiệu phải có số ở phần Kết quả trả lời đúng điều đó. Số thật: A và C hòa trong sai số về VMLU (±1 điểm), A hơn hẳn về điện năng (14,6 so với ~3,6 điểm/kWh). "Tốt hơn" không nói rõ mặt nào là nói quá. B sai: thêm số vào một tuyên bố sai không làm nó đúng. A và C sai theo đúng lý do trên.</div>
+</div>
+
+<div class="q" id="q5">
+<h3>Câu 5. Nhiệm vụ tối nay: viết nháp Abstract + Giới thiệu. Trình tự làm việc đúng là gì?</h3>
+<label><input type="radio" name="q5" value="A"> A. Viết Giới thiệu trước cho dài, rồi rút gọn thành Abstract — viết từ trí nhớ cho nhanh, số nào quên thì điền số gần đúng rồi sửa sau khi nộp</label>
+<label><input type="radio" name="q5" value="B"> B. Mở bảng tổng kết đã khóa Day 53 đặt cạnh màn hình → viết Abstract 5 câu dưới 200 từ, đếm từ → viết Giới thiệu 4 khối khoảng 600 từ, cắt câu thừa → số nào không tìm thấy trong bảng thì để trống và ghi chú, không bịa</label>
+<label><input type="radio" name="q5" value="C"> C. Viết Abstract dài 300 từ cho đầy đủ rồi cắt sau — càng viết dài càng dễ, Giới thiệu thì copy phần tổng quan tài liệu vào cho đủ 4 khối</label>
+<label><input type="radio" name="q5" value="D"> D. Viết xong thì train thêm một cấu hình nhỏ nữa để có số mới cho Abstract hấp dẫn hơn — Abstract có số mới thì hội đồng mới ấn tượng</label>
+<div class="expl" id="e5"><b>Đúng: B.</b> Quy trình đúng: số đã khóa đặt cạnh màn hình, viết theo cấu trúc, đếm từ, cắt thừa, số thiếu thì để trống có ghi chú. A sai: viết số từ trí nhớ và điền số gần đúng là bịa số. C sai: Abstract quá 200 từ và copy tổng quan vào Giới thiệu đều vi phạm cấu trúc. D sai: giai đoạn thí nghiệm đã đóng băng Day 53 — không train thêm để "làm đẹp" Abstract.</div>
+</div>
+
+<button class="btn" onclick="grade()">Nộp bài</button>
+<button class="btn2" onclick="copyResult()">Copy kết quả</button>
+<div id="result"></div>
+<input id="copyBox" readonly value="Chưa có kết quả — hãy bấm Nộp bài trước.">
+<p class="note">💡 File HTML này không tự gửi kết quả về được. Sau khi bấm "Copy kết quả", paste chuỗi "Day54 Quiz: 1A 2B … — s/5" vào chat để trợ lý ghi điểm. Điểm dưới 70% (dưới 4/5) — xem lại phần tương ứng trong bài học rồi làm lại nhé.</p>
+<p><a href="Day54_lesson.html">← Quay lại bài học Ngày 54</a></p>
+
+<script>
+const answers = {q1:"C", q2:"A", q3:"A", q4:"D", q5:"B"};
+let resultStr = "";
+function grade(){
+  let score = 0; const letters = [];
+  for(let i=1;i<=5;i++){
+    const sel = document.querySelector('input[name="q'+i+'"]:checked');
+    const expl = document.getElementById('e'+i);
+    const letter = sel ? sel.value : "?";
+    letters.push(letter);
+    if(sel && sel.value === answers["q"+i]){ score++; expl.classList.remove("wrong"); }
+    else if(sel){ expl.classList.add("wrong"); }
+    expl.style.display = "block";
+  }
+  resultStr = "Day54 Quiz: " + letters.map((l,i)=>(i+1)+l).join(" ") + " — " + score + "/5";
+  document.getElementById("result").textContent = "🎯 Bạn được " + score + "/5 câu đúng." + (score<4 ? " Dưới 70% — xem lại phần tương ứng trong bài học rồi làm lại nhé." : " Đạt! Sẵn sàng sang Day 55 — viết Phương pháp.");
+  document.getElementById("copyBox").value = resultStr;
+}
+function copyResult(){
+  const box = document.getElementById("copyBox");
+  if(!resultStr){ alert("Bạn chưa nộp bài — hãy chọn đáp án và bấm Nộp bài trước."); return; }
+  box.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(resultStr); }
+  else { document.execCommand("copy"); }
+  alert("Đã copy: " + resultStr);
+}
+</script>
+</div>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 54 — Viết báo cáo: Abstract và Giới thiệu</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.75;font-size:16.5px;}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:27px;line-height:1.3;margin:8px 0 6px;}
+h2{font-size:21px;color:var(--gold);margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px;}
+h3{font-size:18px;color:var(--cyan);margin:22px 0 6px;}
+p{margin:10px 0;}
+.sub{color:var(--muted);}
+.hero{width:100%;border-radius:14px;border:1px solid var(--line);margin:14px 0 6px;}
+.cap{color:var(--muted);font-size:14px;text-align:center;margin:0 0 14px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;}
+.card.energy{border-left:5px solid var(--gold);background:#1a1607;}
+.warn{border-left:5px solid var(--red);background:#2a1218;}
+.good{border-left:5px solid var(--green);background:#0f2233;}
+.formula{background:#0a1428;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;text-align:center;font-size:19px;overflow-x:auto;}
+.formula small{display:block;font-size:14px;color:var(--muted);margin-top:6px;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;}
+th{background:#16224a;color:var(--gold);}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;}
+ul,ol{margin:8px 0 8px 22px;padding:0;}
+li{margin:6px 0;}
+code{background:#1a2447;padding:2px 7px;border-radius:6px;font-size:15px;}
+a{color:var(--cyan);}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;text-decoration:none;margin:10px 8px 0 0;}
+.tag{display:inline-block;background:#1a2447;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13.5px;color:var(--muted);margin:2px 4px 2px 0;}
+svg{display:block;margin:14px auto;max-width:100%;}
+.check{list-style:none;margin:8px 0 8px 0;padding:0;}
+.check li{margin:8px 0;padding-left:28px;position:relative;}
+.check li::before{content:"☐";position:absolute;left:0;top:0;color:var(--gold);font-size:18px;}
+blockquote{border-left:4px solid var(--cyan);margin:14px 0;padding:10px 16px;background:#0d1a30;font-style:italic;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="sub">Phase 2 — Đề tài Tiny Vietnamese LM &bull; Ngày 54 / 60 &bull; Nhóm ngày 54–60: viết báo cáo + chuẩn bị bảo vệ — <strong>không code mới, không train thêm</strong></p>
+
+<h1>Ngày 54 — Viết báo cáo: Abstract và Giới thiệu</h1>
+<p class="sub">Advisor buổi sáng — đọc ~15 phút, nhiệm vụ viết nháp Abstract và Giới thiệu vào buổi lab tối nay. Hôm nay mở đầu giai đoạn viết báo cáo (54–60): mọi con số dùng trong bài đã khóa từ Day 53, không được bịa thêm số mới.</p>
+
+<img class="hero" src="img/hero54.webp" alt="Một trang báo cáo đang được viết, bên cạnh là bảng số liệu đã khóa của ba cấu hình mô hình">
+<p class="cap">Số đã khóa rồi mới viết — Abstract và Giới thiệu chỉ được dùng số có trong bảng tổng kết Day 53.</p>
+
+<p>Hôm qua (Day 53) đã đóng băng toàn bộ số liệu: cấu hình cuối <strong>A: VMLU 49% ±1 điểm, PPL held-out 7,8, chi phí train 3,36 kWh</strong>; cấu hình C hơn A 2 điểm VMLU nhưng tốn gấp 4,2 lần điện (14 kWh so với 3,36 kWh); sàn n-gram E0 đạt 27% VMLU. Hôm nay bắt đầu viết hai phần đầu của báo cáo theo khung 5 phần đã chốt từ Day 38: <strong>Abstract → Giới thiệu → Phương pháp → Kết quả và thảo luận → Kết luận</strong>. Hai phần đầu này quyết định người đọc có đọc tiếp hay không — hội đồng thường đọc Abstract trước, rồi đọc Giới thiệu để biết đề tài có đáng làm hay không.</p>
+
+<h2>🎯 Mục tiêu buổi học</h2>
+<ul>
+<li>Viết được Abstract đúng cấu trúc 5 câu, dưới 200 từ, chỉ dùng số đã khóa.</li>
+<li>Viết được Giới thiệu theo hình cái phễu: bối cảnh rộng → khoảng trống → câu hỏi nghiên cứu → đóng góp.</li>
+<li>Nhận ra 3 bẫy hay gặp nhất khi viết hai phần này — và biết cách tránh bằng checklist cuối bài.</li>
+</ul>
+
+<h2>1. Số liệu đã khóa — nhắc lại một dòng</h2>
+<p>Mọi ví dụ trong bài hôm nay dùng đúng bảng tổng kết đã khóa Day 53, không thêm số mới:</p>
+<table>
+<tr><th>Cấu hình</th><th>VMLU tổng</th><th>PPL held-out</th><th>Điện train</th></tr>
+<tr><td>E0 — sàn n-gram</td><td class="num">27%</td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td>A — cấu hình cuối (10M, 200M token)</td><td class="num">49% ±1</td><td class="num">7,8</td><td class="num">3,36 kWh</td></tr>
+<tr><td>B (25M, 500M token)</td><td class="num">—</td><td class="num">—</td><td class="num">6,5 kWh</td></tr>
+<tr><td>C (37M, 744M token)</td><td class="num">51%</td><td class="num">7,1</td><td class="num">14 kWh</td></tr>
+</table>
+<p>Ba câu hỏi nghiên cứu đã có đáp án: <strong>RQ1</strong> — mô hình nhỏ đạt bao nhiêu? A đạt 49% VMLU, hơn sàn n-gram 22 điểm. <strong>RQ2</strong> — tokenizer nào cho tiếng Việt? BPE 8k so với 16k đã đo ở E2 (Day 44). <strong>RQ3</strong> — đo hiệu quả năng lượng thế nào? Bằng VMLU/kWh: A đạt 14,6 điểm/kWh, gấp 4 lần C. Tổng điện giai đoạn thí nghiệm khoảng 24 kWh.</p>
+
+<h2>2. Abstract — 5 câu, dưới 200 từ</h2>
+<p>Abstract không phải là tóm tắt rút gọn của cả báo cáo, mà là <strong>bản chào hàng 5 câu</strong>: người đọc chỉ có 30 giây để quyết định có đọc tiếp không. Mỗi câu có đúng một nhiệm vụ, không câu nào làm hai việc:</p>
+
+<svg width="680" height="300" viewBox="0 0 680 300" role="img" aria-label="Cấu trúc 5 câu của Abstract">
+<rect x="10" y="8" width="660" height="44" rx="8" fill="#101830" stroke="#f5c542"/>
+<text x="30" y="36" fill="#f5c542" font-size="16" font-weight="bold">Câu 1 — Bối cảnh: vì sao đề tài này đáng làm</text>
+<rect x="10" y="60" width="660" height="44" rx="8" fill="#101830" stroke="#67e8f9"/>
+<text x="30" y="88" fill="#67e8f9" font-size="16" font-weight="bold">Câu 2 — Khoảng trống: điều gì chưa ai trả lời</text>
+<rect x="10" y="112" width="660" height="44" rx="8" fill="#101830" stroke="#67e8f9"/>
+<text x="30" y="140" fill="#67e8f9" font-size="16" font-weight="bold">Câu 3 — Phương pháp: đã làm gì, trên dữ liệu nào</text>
+<rect x="10" y="164" width="660" height="44" rx="8" fill="#101830" stroke="#4ade80"/>
+<text x="30" y="192" fill="#4ade80" font-size="16" font-weight="bold">Câu 4 — Kết quả: con số chính, có so sánh</text>
+<rect x="10" y="216" width="660" height="44" rx="8" fill="#101830" stroke="#4ade80"/>
+<text x="30" y="244" fill="#4ade80" font-size="16" font-weight="bold">Câu 5 — Ý nghĩa: kết quả này thay đổi quyết định gì</text>
+<text x="10" y="290" fill="#93a0bd" font-size="14">Mỗi câu một nhiệm vụ — câu nào làm hai việc thì tách ra, câu nào không có số thì xem lại.</text>
+</svg>
+
+<h3>Ví dụ mẫu — Abstract nháp cho đề tài (148 từ)</h3>
+<blockquote>
+Mô hình ngôn ngữ lớn tiêu tốn nhiều điện năng, trong khi nhu cầu dùng mô hình nhỏ cho tiếng Việt vẫn chưa được đáp ứng. Chưa có nghiên cứu nào đo hiệu quả năng lượng của mô hình tiếng Việt nhỏ trên cùng một thước đo chất lượng và điện năng. Đề tài huấn luyện ba mô hình Transformer từ 10M đến 37M tham số trên Wikipedia tiếng Việt đã làm sạch, đo chất lượng bằng VMLU và perplexity trên tập held-out, đo điện năng bằng GPU cộng 20% phí hệ thống. Cấu hình 10M tham số đạt 49% VMLU và perplexity 7,8 với 3,36 kWh; cấu hình 37M tham số chỉ hơn 2 điểm VMLU nhưng tốn gấp 4,2 lần điện. Kết quả cho thấy với tiếng Việt, tăng quy mô vượt điểm gập năng lượng không còn đáng chi phí — mô hình nhỏ là lựa chọn hợp lý khi điện năng bị giới hạn.
+</blockquote>
+<p>Đọc lại ví dụ và đối chiếu từng câu với sơ đồ trên: câu 1 bối cảnh, câu 2 khoảng trống, câu 3 phương pháp (mô hình nào, dữ liệu nào, đo bằng gì), câu 4 kết quả (cả hai số chính A và C, có so sánh), câu 5 ý nghĩa (quyết định thực tế: chọn mô hình nhỏ khi điện bị giới hạn).</p>
+
+<div class="card good">
+<h3>✅ 4 quy tắc vàng của Abstract</h3>
+<ul>
+<li><strong>Không số mới:</strong> mọi con số trong Abstract phải có mặt trong bảng tổng kết đã khóa Day 53. Số nào chưa khóa thì không được xuất hiện ở đây.</li>
+<li><strong>Không trích dẫn:</strong> Abstract đứng một mình — người đọc không cần mở tài liệu tham khảo mới hiểu. Không ghi tên tác giả, không ghi số hiệu bài báo.</li>
+<li><strong>Không hứa hẹn:</strong> chỉ viết điều đã làm và đã đo được. Cụm "sẽ nghiên cứu", "dự kiến đạt" không có chỗ trong Abstract của báo cáo đã xong thí nghiệm.</li>
+<li><strong>Dưới 200 từ:</strong> đếm từ trước khi nộp. Viết dài hơn thì cắt câu mô tả, không cắt câu kết quả.</li>
+</ul>
+</div>
+
+<div class="card warn">
+<h3>⚠️ Bẫy hay gặp ở Abstract</h3>
+<ul>
+<li><strong>Viết Abstract như mở bài:</strong> kể lịch sử lĩnh vực 3 câu rồi mới vào đề tài — người đọc bỏ đi từ câu 2. Câu 1 chỉ được một dòng bối cảnh, sang câu 2 phải tới khoảng trống ngay.</li>
+<li><strong>Kết quả không có số:</strong> "mô hình đạt kết quả tốt" là câu rỗng. Hội đồng đọc Abstract để tìm số — không có số thì họ cho rằng không có kết quả.</li>
+<li><strong>So sánh không có cái giá:</strong> "C hơn A 2 điểm VMLU" mà giấu 14 kWh là viết một nửa sự thật. Kết quả của đề tài này là cặp số (chất lượng, điện năng), không bao giờ tách rời.</li>
+</ul>
+</div>
+
+<h2>3. Giới thiệu — hình cái phễu, 4 khối</h2>
+<p>Giới thiệu viết theo hình cái phễu: bắt đầu rộng, thu hẹp dần, cuối cùng dừng đúng ở đề tài của mình. Bốn khối, mỗi khối 1–2 đoạn:</p>
+
+<svg width="680" height="260" viewBox="0 0 680 260" role="img" aria-label="Hình cái phễu của phần Giới thiệu">
+<polygon points="40,10 640,10 560,60 120,60" fill="#101830" stroke="#f5c542"/>
+<text x="340" y="42" fill="#f5c542" font-size="16" font-weight="bold" text-anchor="middle">Khối 1 — Bối cảnh: LLM ngày càng lớn, càng tốn điện</text>
+<polygon points="120,70 560,70 500,120 180,120" fill="#101830" stroke="#67e8f9"/>
+<text x="340" y="102" fill="#67e8f9" font-size="16" font-weight="bold" text-anchor="middle">Khối 2 — Khoảng trống: tiếng Việt nhỏ chưa ai đo</text>
+<polygon points="180,130 500,130 450,180 230,180" fill="#101830" stroke="#67e8f9"/>
+<text x="340" y="162" fill="#67e8f9" font-size="16" font-weight="bold" text-anchor="middle">Khối 3 — Câu hỏi RQ1, RQ2, RQ3</text>
+<polygon points="230,190 450,190 400,235 280,235" fill="#101830" stroke="#4ade80"/>
+<text x="340" y="218" fill="#4ade80" font-size="16" font-weight="bold" text-anchor="middle">Khối 4 — Đóng góp + cấu trúc báo cáo</text>
+</svg>
+
+<h3>Khối 1 — Bối cảnh (1 đoạn)</h3>
+<p>Nêu xu hướng lớn nhất liên quan trực tiếp tới đề tài: mô hình ngôn ngữ ngày càng lớn, luật scaling (Chinchilla) cho biết tăng dữ liệu và tham số thì chất lượng tăng — nhưng hóa đơn điện cũng tăng theo. Chỉ nêu điều cần thiết để hiểu khối 2, không kể lịch sử toàn ngành.</p>
+
+<h3>Khối 2 — Khoảng trống (1 đoạn)</h3>
+<p>Đây là khối quan trọng nhất: phải chỉ ra <strong>điều cụ thể chưa ai làm</strong>. Với đề tài này: các nghiên cứu scaling đo trên tiếng Anh, mô hình lớn, không đo điện năng; tiếng Việt chưa có mô hình nhỏ nào được đo cả chất lượng lẫn điện năng trên cùng một thước đo. Khoảng trống phải đủ hẹp để một đề tài 60 ngày lấp được — "chưa ai làm LLM tiếng Việt" thì quá rộng, "chưa ai đo VMLU/kWh cho mô hình tiếng Việt 10M–37M" mới là khoảng trống thật.</p>
+
+<h3>Khối 3 — Câu hỏi nghiên cứu (1 đoạn)</h3>
+<p>Viết đúng 3 câu hỏi đã chốt từ Day 37–38, mỗi câu một dòng: RQ1 — mô hình tiếng Việt nhỏ đạt chất lượng bao nhiêu trên VMLU? RQ2 — tokenizer BPE nào phù hợp cho tiếng Việt? RQ3 — đo hiệu quả năng lượng thế nào để so sánh công bằng các cấu hình? Câu hỏi viết ở thì hiện tại, không viết đáp án ở đây — đáp án nằm ở phần Kết quả.</p>
+
+<h3>Khối 4 — Đóng góp và cấu trúc báo cáo (1 đoạn)</h3>
+<p>Liệt kê 2–3 đóng góp cụ thể: bộ ba cấu hình A/B/C đã đo đầy đủ, thước đo VMLU/kWh, điểm gập năng lượng cho tiếng Việt. Rồi một câu roadmap: "Phần 2 trình bày phương pháp, phần 3 trình bày kết quả, phần 4 thảo luận và kết luận." Hội đồng đọc khối này để biết báo cáo có gì đáng đọc.</p>
+
+<div class="card warn">
+<h3>⚠️ Bẫy hay gặp ở Giới thiệu</h3>
+<ul>
+<li><strong>Viết Giới thiệu thành tổng quan tài liệu:</strong> kể 10 bài báo liên tiếp, mỗi bài một câu — đó là việc của phần Tổng quan, không phải Giới thiệu. Giới thiệu chỉ cần 2–3 trích dẫn làm trụ cho khoảng trống.</li>
+<li><strong>Khoảng trống giả:</strong> "chưa ai nghiên cứu LLM" — sai, đã có rất nhiều. Khoảng trống phải kiểm chứng được: đã đọc các bài liên quan và thấy đúng là chưa ai đo điều mình đo.</li>
+<li><strong>Hứa hẹn không có số đứng sau:</strong> viết "đề tài sẽ chứng minh mô hình nhỏ tốt hơn" nhưng phần Kết quả không có số nào chứng minh điều đó. Mọi tuyên bố trong Giới thiệu phải có số ở phần Kết quả trả lời.</li>
+</ul>
+</div>
+
+<div class="card energy">
+<h2 style="margin-top:0;border:none;">⚡ Góc tiết kiệm năng lượng</h2>
+<p>Viết báo cáo cũng là tiết kiệm năng lượng: một báo cáo viết trên số đã khóa thì không bao giờ phải train lại để sửa số. Ngược lại, viết số chưa khóa rồi phát hiện sai — mỗi lần sửa là một lần đo lại, một lần train lại, tốn thêm kWh. Quyết định dừng thí nghiệm đúng lúc ở Day 53 đã cắt toàn bộ phần điện không sinh ra đáp án mới — đó là khoản tiết kiệm lớn nhất của cả đề tài, lớn hơn mọi tối ưu kiến trúc, và nó xứng đáng có một câu trong phần Giới thiệu: đề tài này đo cả cái giá của từng điểm chất lượng, không chỉ chất lượng.</p>
+</div>
+
+<h2>4. Nhiệm vụ hôm nay</h2>
+<p>Buổi lab tối nay (account khác phụ trách) làm 2 việc, theo đúng thứ tự:</p>
+<ol>
+<li><strong>Viết nháp Abstract</strong> theo cấu trúc 5 câu, dưới 200 từ, chỉ dùng số đã khóa Day 53. Đếm từ trước khi dừng.</li>
+<li><strong>Viết nháp Giới thiệu</strong> theo 4 khối cái phễu, khoảng 600 từ. Mỗi khối xong thì tự hỏi: khối này có câu nào thừa không — thừa thì cắt, không để lại "cho đầy".</li>
+</ol>
+<p>Trước khi viết, mở lại bảng tổng kết đã khóa Day 53 và đặt cạnh màn hình — không viết số từ trí nhớ. Số nào không tìm thấy trong bảng thì để trống và ghi chú, không bịa.</p>
+
+<h2>📝 Tóm tắt</h2>
+<ul class="check">
+<li>Abstract = 5 câu: bối cảnh → khoảng trống → phương pháp → kết quả (có số) → ý nghĩa. Dưới 200 từ, không trích dẫn, không số mới.</li>
+<li>Giới thiệu = cái phễu 4 khối: bối cảnh → khoảng trống hẹp, kiểm chứng được → RQ1/RQ2/RQ3 → đóng góp + roadmap.</li>
+<li>Mọi con số trong hai phần này đều lấy từ bảng đã khóa Day 53: A 49% VMLU, PPL 7,8, 3,36 kWh; C hơn 2 điểm nhưng tốn gấp 4,2 lần điện.</li>
+<li>Nhiệm vụ tối nay: nháp Abstract + Giới thiệu, đếm từ, cắt câu thừa.</li>
+</ul>
+
+<p><a class="btn" href="Day54_quiz.html">📝 Làm quiz tự đánh giá →</a> <a class="btn" href="Day54_video.mp4">🎬 Xem video giới thiệu →</a></p>
+<p class="sub">Phase 2 — Tiny Vietnamese LM • Ngày 54/60 • Ngày mai (55): viết Phương pháp.</p>
+
+</div>
+</body>
+</html>
