@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 55 — Viết báo cáo: Phương pháp</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.75;font-size:16.5px;}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:27px;line-height:1.3;margin:8px 0 6px;}
+h2{font-size:21px;color:var(--gold);margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px;}
+h3{font-size:18px;color:var(--cyan);margin:22px 0 6px;}
+p{margin:10px 0;}
+.sub{color:var(--muted);}
+.hero{width:100%;border-radius:14px;border:1px solid var(--line);margin:14px 0 6px;}
+.cap{color:var(--muted);font-size:14px;text-align:center;margin:0 0 14px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;}
+.card.energy{border-left:5px solid var(--gold);background:#1a1607;}
+.warn{border-left:5px solid var(--red);background:#2a1218;}
+.good{border-left:5px solid var(--green);background:#0f2233;}
+.formula{background:#0a1428;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;text-align:center;font-size:19px;overflow-x:auto;}
+.formula small{display:block;font-size:14px;color:var(--muted);margin-top:6px;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;}
+th{background:#16224a;color:var(--gold);}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;}
+ul,ol{margin:8px 0 8px 22px;padding:0;}
+li{margin:6px 0;}
+code{background:#1a2447;padding:2px 7px;border-radius:6px;font-size:15px;}
+a{color:var(--cyan);}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;text-decoration:none;margin:10px 8px 0 0;}
+.tag{display:inline-block;background:#1a2447;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13.5px;color:var(--muted);margin:2px 4px 2px 0;}
+svg{display:block;margin:14px auto;max-width:100%;}
+.check{list-style:none;margin:8px 0 8px 0;padding:0;}
+.check li{margin:8px 0;padding-left:28px;position:relative;}
+.check li::before{content:"☐";position:absolute;left:0;top:0;color:var(--gold);font-size:18px;}
+blockquote{border-left:4px solid var(--cyan);margin:14px 0;padding:10px 16px;background:#0d1a30;font-style:italic;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="sub">Phase 2 — Đề tài Tiny Vietnamese LM &bull; Ngày 55 / 60 &bull; Nhóm ngày 54–60: viết báo cáo + chuẩn bị bảo vệ — <strong>không code mới, không train thêm</strong></p>
+
+<h1>Ngày 55 — Viết báo cáo: Phương pháp</h1>
+<p class="sub">Advisor buổi sáng — đọc ~15 phút, nhiệm vụ viết nháp phần Phương pháp vào buổi lab tối nay. Hôm qua (Day 54) đã viết hai phần đầu: Abstract 5 câu và Giới thiệu cái phễu 4 khối. Hôm nay viết phần giữa của báo cáo — phần quyết định hội đồng có tin các con số ở phần Kết quả hay không.</p>
+
+<img class="hero" src="img/hero55.webp" alt="Cuốn sổ công thức kỹ thuật mở ra, ba mô hình mạng nơ-ron nhỏ dần tới lớn, cân thăng bằng và đồng hồ đo điện bên cạnh">
+<p class="cap">Phương pháp là công thức nấu ăn của đề tài: người lạ đọc xong phải làm lại được đúng món đó.</p>
+
+<p>Phần Phương pháp có đúng một tiêu chuẩn vàng: <strong>một người lạ có năng lực tương đương, đọc xong phần này, phải làm lại được thí nghiệm và ra kết quả trong cùng khoảng sai số</strong>. Không đạt tiêu chuẩn đó thì mọi con số phía sau — A 49% VMLU, PPL 7,8, 3,36 kWh — đều chỉ là lời kể. Hôm nay ta viết Phương pháp theo 5 khối cố định, mỗi khối trả lời một câu hỏi của hội đồng.</p>
+
+<h2>🎯 Mục tiêu buổi học</h2>
+<ul>
+<li>Viết được phần Phương pháp theo 5 khối: Dữ liệu → Tokenizer → Kiến trúc → Huấn luyện → Đo lường.</li>
+<li>Áp dụng được 3 nguyên tắc: làm lại được, mỗi quyết định kèm lý do, mỗi thí nghiệm chỉ đổi một biến.</li>
+<li>Nhận ra 3 bẫy hay gặp nhất khi viết Phương pháp — và biết cách tránh bằng checklist cuối bài.</li>
+</ul>
+
+<h2>1. Năm khối của Phương pháp — mỗi khối một câu hỏi</h2>
+<p>Hội đồng đọc Phương pháp với 5 câu hỏi trong đầu, theo đúng thứ tự dữ liệu chảy qua hệ thống. Trả lời đủ 5 câu, đúng thứ tự đó, là xong phần này:</p>
+
+<svg width="680" height="360" viewBox="0 0 680 360" role="img" aria-label="Năm khối của phần Phương pháp">
+<rect x="10" y="8" width="660" height="52" rx="8" fill="#101830" stroke="#f5c542"/>
+<text x="30" y="32" fill="#f5c542" font-size="16" font-weight="bold">Khối 1 — Dữ liệu: train trên cái gì, làm sạch thế nào?</text>
+<text x="30" y="52" fill="#93a0bd" font-size="14">Wikipedia tiếng Việt, khử trùng lặp, chuẩn hóa NFC, tách held-out</text>
+<rect x="10" y="68" width="660" height="52" rx="8" fill="#101830" stroke="#67e8f9"/>
+<text x="30" y="92" fill="#67e8f9" font-size="16" font-weight="bold">Khối 2 — Tokenizer: văn bản cắt thành token ra sao?</text>
+<text x="30" y="112" fill="#93a0bd" font-size="14">BPE 8k so với 16k (RQ2) — vì sao chọn kích thước này</text>
+<rect x="10" y="128" width="660" height="52" rx="8" fill="#101830" stroke="#67e8f9"/>
+<text x="30" y="152" fill="#67e8f9" font-size="16" font-weight="bold">Khối 3 — Kiến trúc: ba cấu hình A, B, C khác nhau ở đâu?</text>
+<text x="30" y="172" fill="#93a0bd" font-size="14">10M / 25M / 37M tham số, tied embeddings, theo Chinchilla D/N = 20</text>
+<rect x="10" y="188" width="660" height="52" rx="8" fill="#101830" stroke="#4ade80"/>
+<text x="30" y="212" fill="#4ade80" font-size="16" font-weight="bold">Khối 4 — Huấn luyện: train thế nào, bao lâu, mấy epoch?</text>
+<text x="30" y="232" fill="#93a0bd" font-size="14">200M / 500M / 744M token, 1 GPU RTX 4090, seed cố định</text>
+<rect x="10" y="248" width="660" height="52" rx="8" fill="#101830" stroke="#4ade80"/>
+<text x="30" y="272" fill="#4ade80" font-size="16" font-weight="bold">Khối 5 — Đo lường ★: chất lượng và điện năng đo bằng gì?</text>
+<text x="30" y="292" fill="#93a0bd" font-size="14">VMLU, PPL held-out, điện GPU + 20% phí hệ thống, VMLU/kWh</text>
+<text x="10" y="332" fill="#93a0bd" font-size="14">Đọc theo chiều dữ liệu chảy: văn bản vào ở khối 1, con số ra ở khối 5.</text>
+</svg>
+
+<h3>Khối 1 — Dữ liệu</h3>
+<p>Viết rõ: nguồn (Wikipedia tiếng Việt là nguồn chính, CulturaX-vi dự phòng), các bước làm sạch (khử trùng lặp theo Lee và cộng sự 2022, chuẩn hóa Unicode NFC — bước sống còn với tiếng Việt vì dấu thanh có nhiều cách mã hóa), cách tách tập held-out để đo PPL mà mô hình chưa từng thấy. Mỗi bước một câu, kèm lý do: khử trùng lặp để mô hình không học thuộc đoạn lặp; NFC để cùng một chữ không bị cắt thành hai token khác nhau.</p>
+
+<h3>Khối 2 — Tokenizer</h3>
+<p>Đây là nơi trả lời RQ2. Viết: BPE huấn luyện trên chính dữ liệu đã làm sạch, hai kích thước từ vựng 8k và 16k được so sánh ở thí nghiệm E2, tiêu chí chọn là gì. Điểm hội đồng hay hỏi nhất: vì sao không dùng tokenizer có sẵn của mô hình lớn? Câu trả lời phải có sẵn trong khối này — tokenizer có sẵn cắt tiếng Việt thành nhiều token vụn, làm phồng chi phí tính toán cho cùng một câu.</p>
+
+<h3>Khối 3 — Kiến trúc</h3>
+<p>Bảng ba cấu hình là trung tâm của khối này: A 10M tham số, B 25M, C 37M; cấu hình A dùng tied embeddings với d = 320 và 6 layer. Viết rõ nguyên tắc chọn quy mô: theo Chinchilla, tỉ lệ dữ liệu trên tham số D/N = 20 — đó là lý do A đi với 200M token chứ không phải một con số ngẫu nhiên. Sàn n-gram E0 cũng giới thiệu ở đây: nó là mốc so sánh rẻ nhất, cho biết mô hình học được gì vượt trên thống kê đếm chữ.</p>
+
+<table>
+<tr><th>Cấu hình</th><th>Tham số</th><th>Token huấn luyện</th><th>Vai trò trong báo cáo</th></tr>
+<tr><td>E0 — sàn n-gram</td><td class="num">—</td><td class="num">—</td><td>Mốc sàn: 27% VMLU</td></tr>
+<tr><td>A — cấu hình cuối</td><td class="num">10M</td><td class="num">200M</td><td>Điểm gập năng lượng: 49% ±1, PPL 7,8, 3,36 kWh</td></tr>
+<tr><td>B</td><td class="num">25M</td><td class="num">500M</td><td>Điểm giữa của đường scaling, 6,5 kWh</td></tr>
+<tr><td>C</td><td class="num">37M</td><td class="num">744M</td><td>Đầu trên: 51%, PPL 7,1, 14 kWh</td></tr>
+</table>
+
+<h3>Khối 4 — Huấn luyện</h3>
+<p>Viết đủ để làm lại: phần cứng (1 GPU RTX 4090), số epoch (A 1 epoch, B 2,5 epoch, C 3 epoch theo ngân sách token đã chốt), seed cố định, và điều kiện dừng. Chi tiết nào ảnh hưởng tới kết quả mà không viết ra, hội đồng sẽ hỏi đúng chi tiết đó khi bảo vệ. Ngược lại, chi tiết không ảnh hưởng gì thì cắt — Phương pháp không phải nhật ký phòng lab.</p>
+
+<h3>Khối 5 — Đo lường ★</h3>
+<p>Khối quan trọng nhất của đề tài này, vì RQ3 nằm ở đây. Ba thước đo, mỗi thước một đoạn ngắn: <strong>VMLU</strong> đo chất lượng theo chủ đề, kèm khoảng sai số ±1 điểm; <strong>PPL trên tập held-out</strong> đo độ khớp với văn bản chưa thấy; <strong>điện năng</strong> đo bằng công suất GPU cộng 20% phí hệ thống, nhân với thời gian train, ra kWh. Rồi thước đo hợp nhất của đề tài: <strong>VMLU/kWh</strong> — A đạt 14,6 điểm/kWh, gấp khoảng 4 lần C. Viết rõ công thức và vì sao cộng 20%: đó là cách tính đã khóa từ đầu, viết ra để người khác so sánh công bằng được, không phải để làm số đẹp.</p>
+
+<div class="formula">VMLU/kWh = điểm VMLU ÷ điện năng train (kWh)<small>A: 49 ÷ 3,36 ≈ 14,6 điểm/kWh &nbsp;•&nbsp; C: 51 ÷ 14 ≈ 3,6 điểm/kWh</small></div>
+
+<h2>2. Ba nguyên tắc viết Phương pháp</h2>
+<div class="card good">
+<h3>✅ 3 nguyên tắc vàng</h3>
+<ul>
+<li><strong>Làm lại được:</strong> đọc xong, người lạ dựng lại được đúng thí nghiệm. Thiếu một hyperparameter quan trọng là thiếu một nguyên liệu trong công thức — món ăn sẽ khác.</li>
+<li><strong>Mỗi quyết định kèm lý do:</strong> không viết "chọn BPE 8k" trơ trọi, mà viết "chọn BPE 8k vì E2 cho thấy 16k không cải thiện PPL tương xứng với chi phí embedding". Quyết định không lý do trông như quyết định tùy tiện.</li>
+<li><strong>Mỗi thí nghiệm chỉ đổi một biến:</strong> ma trận E0–E5 đã thiết kế theo nguyên tắc này từ Day 38 — viết rõ trong Phương pháp, vì đây là điều làm cho so sánh A/B/C có giá trị khoa học: chỉ quy mô thay đổi, dữ liệu và cách đo giữ nguyên.</li>
+</ul>
+</div>
+
+<div class="card warn">
+<h3>⚠️ 3 bẫy hay gặp ở Phương pháp</h3>
+<ul>
+<li><strong>Viết như nhật ký:</strong> "Ngày đầu thử cách này không được, ngày sau đổi cách khác..." — Phương pháp viết ở thì quá khứ nhưng theo cấu trúc hệ thống, không theo trình tự thời gian thử-sai. Thử-sai chỉ nhắc khi nó là lý do của một quyết định.</li>
+<li><strong>Giấu chi tiết bất lợi:</strong> không nhắc phí hệ thống 20%, không nhắc sai số ±1 điểm VMLU — hội đồng phát hiện ra sẽ nghi ngờ toàn bộ số liệu. Viết thẳng mọi giả định đo lường; giả định viết ra thì kiểm chứng được, giả định giấu đi thì thành điểm yếu.</li>
+<li><strong>Kết quả lẫn vào Phương pháp:</strong> "A đạt 49% nên được chọn làm cấu hình cuối" là câu của phần Kết quả và thảo luận. Phương pháp chỉ viết cách chọn sẽ dựa trên tiêu chí nào, không viết trước đáp án — lẫn hai phần làm báo cáo mất mạch logic: cách làm trước, kết quả sau.</li>
+</ul>
+</div>
+
+<div class="card energy">
+<h2 style="margin-top:0;border:none;">⚡ Góc tiết kiệm năng lượng</h2>
+<p>Phương pháp viết kỹ là khoản tiết kiệm điện lớn nhất cho người đọc sau: ai muốn làm lại thí nghiệm này sẽ không phải train thử mò mẫm để đoán hyperparameter, không đốt kWh vào các lần chạy sai. Tổng điện giai đoạn thí nghiệm của đề tài khoảng 24 kWh — một phần Phương pháp đủ chi tiết biến 24 kWh đó thành tri thức dùng lại được nhiều lần, thay vì một con số không ai kiểm chứng nổi. Ngược lại, Phương pháp viết ẩu buộc mỗi người sau phải trả lại toàn bộ chi phí điện để tự tìm ra điều người viết đã biết mà không ghi.</p>
+</div>
+
+<h2>3. Nhiệm vụ hôm nay</h2>
+<p>Buổi lab tối nay (account khác phụ trách) làm 2 việc, theo đúng thứ tự:</p>
+<ol>
+<li><strong>Viết nháp Phương pháp theo 5 khối</strong>, khoảng 900–1100 từ. Mỗi khối viết xong tự hỏi: người lạ đọc khối này có làm lại được bước này không — chưa thì bổ sung đúng chi tiết còn thiếu.</li>
+<li><strong>Rà soát 3 bẫy:</strong> gạch bỏ mọi câu nhật ký thử-sai không gắn với quyết định; kiểm tra giả định đo lường đã viết đủ chưa (phí 20%, sai số ±1); chuyển mọi câu chứa kết quả sang ghi chú cho phần Kết quả ngày mai.</li>
+</ol>
+<p>Trước khi viết, mở lại bảng tổng kết đã khóa Day 53 và đề cương Day 38 đặt cạnh màn hình — thông số lấy từ tài liệu đã chốt, không viết từ trí nhớ. Thông số nào không tìm thấy thì để trống và ghi chú, không bịa.</p>
+
+<h2>📝 Tóm tắt</h2>
+<ul class="check">
+<li>Phương pháp = 5 khối theo chiều dữ liệu chảy: Dữ liệu → Tokenizer → Kiến trúc → Huấn luyện → Đo lường.</li>
+<li>Tiêu chuẩn vàng: người lạ đọc xong làm lại được thí nghiệm, ra kết quả trong cùng khoảng sai số.</li>
+<li>3 nguyên tắc: làm lại được; mỗi quyết định kèm lý do; mỗi thí nghiệm chỉ đổi một biến.</li>
+<li>Khối Đo lường là trái tim của đề tài: VMLU ±1, PPL held-out, điện GPU + 20% phí hệ thống, VMLU/kWh.</li>
+<li>Nhiệm vụ tối nay: nháp Phương pháp 900–1100 từ theo 5 khối, rà 3 bẫy, không bịa thông số.</li>
+</ul>
+
+<p><a class="btn" href="Day55_quiz.html">📝 Làm quiz tự đánh giá →</a> <a class="btn" href="Day55_video.mp4">🎬 Xem video giới thiệu →</a></p>
+<p class="sub">Phase 2 — Tiny Vietnamese LM • Ngày 55/60 • Ngày mai (56): viết Kết quả và thảo luận.</p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 55 Quiz — Viết báo cáo: Phương pháp</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.7;font-size:16.5px;}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:26px;line-height:1.3;margin:6px 0 8px;}
+.sub{color:var(--muted);}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;}
+.q h3{margin:0 0 10px;font-size:17px;color:var(--gold);}
+label{display:block;padding:8px 10px;border-radius:8px;cursor:pointer;margin:4px 0;}
+label:hover{background:#1a2447;}
+input{margin-right:8px;}
+.expl{display:none;margin-top:10px;padding:10px 14px;border-left:4px solid var(--green);background:#0f2233;border-radius:0 10px 10px 0;font-size:15.5px;}
+.expl.wrong{border-left-color:var(--red);background:#2a1218;}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;border:none;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+.btn2{display:inline-block;background:#1a2447;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+#result{font-size:18px;font-weight:700;margin:16px 0 6px;}
+#copyBox{width:100%;background:#0a1428;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;}
+.note{color:var(--muted);font-size:14.5px;margin-top:14px;}
+a{color:var(--cyan);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📝 Day 55 Quiz — Viết báo cáo: Phương pháp</h1>
+<p class="sub">5 câu trắc nghiệm • Chọn đáp án rồi bấm "Nộp bài" để chấm điểm ngay trong file. File HTML này không tự gửi kết quả về được — làm xong bấm "Copy kết quả" rồi paste vào chat để trợ lý ghi điểm.</p>
+
+<div class="q" id="q1">
+<h3>Câu 1. Tiêu chuẩn vàng của phần Phương pháp là gì?</h3>
+<label><input type="radio" name="q1" value="A"> A. Viết càng dài càng tốt, kể đủ mọi lần thử-sai theo trình tự thời gian để hội đồng thấy quá trình làm việc chăm chỉ</label>
+<label><input type="radio" name="q1" value="B"> B. Một người lạ có năng lực tương đương, đọc xong phải làm lại được thí nghiệm và ra kết quả trong cùng khoảng sai số — thiếu một hyperparameter quan trọng là thiếu một nguyên liệu trong công thức</label>
+<label><input type="radio" name="q1" value="C"> C. Viết ngắn nhất có thể, chỉ nêu tên phương pháp, vì chi tiết đã có trong code và hội đồng sẽ tự đọc code</label>
+<label><input type="radio" name="q1" value="D"> D. Nêu kết quả chính ngay trong Phương pháp để hội đồng biết trước thí nghiệm thành công, rồi mới đọc cách làm</label>
+<div class="expl" id="e1"><b>Đúng: B.</b> Phương pháp là công thức nấu ăn: làm lại được mới có giá trị khoa học. A sai: kể thử-sai theo thời gian là viết nhật ký. C sai: code không thay thế được mô tả phương pháp trong báo cáo. D sai: kết quả lẫn vào Phương pháp làm mất mạch logic cách làm trước, kết quả sau.</div>
+</div>
+
+<div class="q" id="q2">
+<h3>Câu 2. Phần Phương pháp của đề tài viết theo 5 khối. Thứ tự đúng và lý do của thứ tự đó là gì?</h3>
+<label><input type="radio" name="q2" value="A"> A. Đo lường → Kiến trúc → Dữ liệu → Tokenizer → Huấn luyện, vì đo lường quan trọng nhất nên viết đầu tiên</label>
+<label><input type="radio" name="q2" value="B"> B. Kiến trúc → Huấn luyện → Dữ liệu → Đo lường → Tokenizer, vì mô hình là trung tâm của đề tài</label>
+<label><input type="radio" name="q2" value="C"> C. Dữ liệu → Tokenizer → Kiến trúc → Huấn luyện → Đo lường — theo đúng chiều dữ liệu chảy qua hệ thống: văn bản vào ở khối 1, con số ra ở khối 5, mỗi khối trả lời một câu hỏi của hội đồng</label>
+<label><input type="radio" name="q2" value="D"> D. Thứ tự không quan trọng, miễn đủ 5 khối, vì hội đồng đọc nhảy cóc theo ý thích</label>
+<div class="expl" id="e2"><b>Đúng: C.</b> Thứ tự theo dòng chảy dữ liệu giúp người đọc dựng lại hệ thống trong đầu từng bước. A và B sai: đảo thứ tự làm người đọc phải tự sắp xếp lại. D sai: cấu trúc là một phần của tính làm-lại-được.</div>
+</div>
+
+<div class="q" id="q3">
+<h3>Câu 3. Câu nào viết đúng nguyên tắc "mỗi quyết định kèm lý do"?</h3>
+<label><input type="radio" name="q3" value="A"> A. "Đề tài chọn tokenizer BPE 8k vì thí nghiệm E2 cho thấy BPE 16k không cải thiện PPL tương xứng với chi phí embedding tăng thêm" — quyết định đi kèm bằng chứng và cái giá</label>
+<label><input type="radio" name="q3" value="B"> B. "Đề tài chọn tokenizer BPE 8k" — ngắn gọn, hội đồng tự hiểu lý do</label>
+<label><input type="radio" name="q3" value="C"> C. "Đề tài chọn tokenizer BPE 8k vì đây là lựa chọn phổ biến trong các bài báo gần đây" — có lý do là đủ, không cần số của chính đề tài</label>
+<label><input type="radio" name="q3" value="D"> D. "Đề tài chọn tokenizer BPE 8k và kết quả đạt 49% VMLU nên lựa chọn này đúng" — dùng kết quả cuối để chứng minh quyết định</label>
+<div class="expl" id="e3"><b>Đúng: A.</b> Lý do phải là bằng chứng của chính đề tài, kèm cái giá của lựa chọn thay thế. B sai: quyết định trơ trọi trông tùy tiện. C sai: "phổ biến" không phải bằng chứng cho tiếng Việt. D sai: kết quả lẫn vào Phương pháp, và lập luận vòng tròn.</div>
+</div>
+
+<div class="q" id="q4">
+<h3>Câu 4. Khối Đo lường viết: "Điện năng đo bằng công suất GPU cộng 20% phí hệ thống; VMLU có sai số ±1 điểm." Một bạn góp ý nên bỏ hai chi tiết này cho số đẹp hơn. Đúng hay sai, vì sao?</h3>
+<label><input type="radio" name="q4" value="A"> A. Đúng — phí hệ thống và sai số là chi tiết phụ, bỏ đi báo cáo gọn hơn và số trông ấn tượng hơn</label>
+<label><input type="radio" name="q4" value="B"> B. Đúng một nửa — giữ sai số ±1 nhưng bỏ phí 20% vì đó là giả định, không phải số đo thật</label>
+<label><input type="radio" name="q4" value="C"> C. Sai — nhưng chỉ vì hội đồng sẽ hỏi; nếu không ai hỏi thì giấu vẫn được</label>
+<label><input type="radio" name="q4" value="D"> D. Sai — giả định đo lường viết ra thì kiểm chứng và so sánh công bằng được; giấu đi, khi bị phát hiện, hội đồng sẽ nghi ngờ toàn bộ số liệu. Viết thẳng mọi giả định là một phần của tiêu chuẩn làm-lại-được</label>
+<div class="expl" id="e4"><b>Đúng: D.</b> Giả định viết ra là khoa học; giả định giấu đi là điểm yếu. A và B sai: bỏ chi tiết đo lường phá vỡ khả năng làm lại và so sánh. C sai: lý do viết không phải để né câu hỏi, mà để kết quả kiểm chứng được.</div>
+</div>
+
+<div class="q" id="q5">
+<h3>Câu 5. Nhiệm vụ tối nay: viết nháp Phương pháp. Trình tự làm việc đúng là gì?</h3>
+<label><input type="radio" name="q5" value="A"> A. Mở bảng đã khóa Day 53 và đề cương Day 38 đặt cạnh màn hình → viết 5 khối khoảng 900–1100 từ, mỗi khối tự hỏi người lạ có làm lại được không → rà 3 bẫy: bỏ câu nhật ký, kiểm tra giả định đo lường, chuyển câu chứa kết quả sang ghi chú phần Kết quả → thông số thiếu thì để trống ghi chú, không bịa</label>
+<label><input type="radio" name="q5" value="B"> B. Viết từ trí nhớ cho nhanh, thông số nào quên thì điền số gần đúng rồi sửa sau khi nộp</label>
+<label><input type="radio" name="q5" value="C"> C. Viết Phương pháp kèm luôn kết quả của từng cấu hình cho đầy đủ, ngày mai phần Kết quả chỉ cần copy lại</label>
+<label><input type="radio" name="q5" value="D"> D. Train thêm một cấu hình nữa để Phương pháp có thêm dữ liệu mô tả, báo cáo sẽ phong phú hơn</label>
+<div class="expl" id="e5"><b>Đúng: A.</b> Thông số lấy từ tài liệu đã chốt, viết theo 5 khối, rà 3 bẫy, thiếu thì để trống có ghi chú. B sai: điền số gần đúng là bịa số. C sai: kết quả lẫn vào Phương pháp. D sai: thí nghiệm đã đóng băng Day 53, không train thêm.</div>
+</div>
+
+<button class="btn" onclick="grade()">Nộp bài</button>
+<button class="btn2" onclick="copyResult()">Copy kết quả</button>
+<div id="result"></div>
+<input id="copyBox" readonly value="Chưa có kết quả — hãy bấm Nộp bài trước.">
+<p class="note">💡 File HTML này không tự gửi kết quả về được. Sau khi bấm "Copy kết quả", paste chuỗi "Day55 Quiz: 1A 2B … — s/5" vào chat để trợ lý ghi điểm. Điểm dưới 70% (dưới 4/5) — xem lại phần tương ứng trong bài học rồi làm lại nhé.</p>
+<p><a href="Day55_lesson.html">← Quay lại bài học Ngày 55</a></p>
+
+<script>
+const answers = {q1:"B", q2:"C", q3:"A", q4:"D", q5:"A"};
+let resultStr = "";
+function grade(){
+  let score = 0; const letters = [];
+  for(let i=1;i<=5;i++){
+    const sel = document.querySelector('input[name="q'+i+'"]:checked');
+    const expl = document.getElementById('e'+i);
+    const letter = sel ? sel.value : "?";
+    letters.push(letter);
+    if(sel && sel.value === answers["q"+i]){ score++; expl.classList.remove("wrong"); }
+    else if(sel){ expl.classList.add("wrong"); }
+    expl.style.display = "block";
+  }
+  resultStr = "Day55 Quiz: " + letters.map((l,i)=>(i+1)+l).join(" ") + " — " + score + "/5";
+  document.getElementById("result").textContent = "🎯 Bạn được " + score + "/5 câu đúng." + (score<4 ? " Dưới 70% — xem lại phần tương ứng trong bài học rồi làm lại nhé." : " Đạt! Sẵn sàng sang Day 56 — viết Kết quả và thảo luận.");
+  document.getElementById("copyBox").value = resultStr;
+}
+function copyResult(){
+  const box = document.getElementById("copyBox");
+  if(!resultStr){ alert("Bạn chưa nộp bài — hãy chọn đáp án và bấm Nộp bài trước."); return; }
+  box.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(resultStr); }
+  else { document.execCommand("copy"); }
+  alert("Đã copy: " + resultStr);
+}
+</script>
+</div>
+</body>
+</html>
