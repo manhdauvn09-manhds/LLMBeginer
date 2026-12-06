@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 56 Quiz — Viết báo cáo: Kết quả</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.7;font-size:16.5px;}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:26px;line-height:1.3;margin:6px 0 8px;}
+.sub{color:var(--muted);}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;}
+.q h3{margin:0 0 10px;font-size:17px;color:var(--gold);}
+label{display:block;padding:8px 10px;border-radius:8px;cursor:pointer;margin:4px 0;}
+label:hover{background:#1a2447;}
+input{margin-right:8px;}
+.expl{display:none;margin-top:10px;padding:10px 14px;border-left:4px solid var(--green);background:#0f2233;border-radius:0 10px 10px 0;font-size:15.5px;}
+.expl.wrong{border-left-color:var(--red);background:#2a1218;}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;border:none;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+.btn2{display:inline-block;background:#1a2447;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+#result{font-size:18px;font-weight:700;margin:16px 0 6px;}
+#copyBox{width:100%;background:#0a1428;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;}
+.note{color:var(--muted);font-size:14.5px;margin-top:14px;}
+a{color:var(--cyan);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📝 Day 56 Quiz — Viết báo cáo: Kết quả</h1>
+<p class="sub">5 câu trắc nghiệm • Chọn đáp án rồi bấm "Nộp bài" để chấm điểm ngay trong file. File HTML này không tự gửi kết quả về được — làm xong bấm "Copy kết quả" rồi paste vào chat để trợ lý ghi điểm.</p>
+
+<div class="q" id="q1">
+<h3>Câu 1. Bảng khóa: A đạt VMLU 49% với 3,36 kWh, C đạt 51% với 14 kWh. Câu nào viết đúng về hai cấu hình này?</h3>
+<label><input type="radio" name="q1" value="A"> A. "C tốt nhất vì VMLU cao nhất (51%)" — con số cao nhất là kết luận đủ, không cần nhắc điện năng vì phần Kết quả chỉ nói về chất lượng</label>
+<label><input type="radio" name="q1" value="B"> B. "C hơn A 2 điểm VMLU" — chênh 2 điểm là chênh lệch rõ ràng, viết vậy là đủ chính xác</label>
+<label><input type="radio" name="q1" value="C"> C. "C cao nhất về VMLU tuyệt đối (51%), nhưng A và C hòa trong sai số (mỗi số ±1 điểm, hai khoảng tin cậy chồng nhau), và C tốn gấp 4,2 lần điện (14 so với 3,36 kWh) nên hiệu quả năng lượng thấp nhất (3,6 so với 14,6 điểm/kWh)" — số trước, so sánh kèm ngưỡng nhiễu, kèm cái giá</label>
+<label><input type="radio" name="q1" value="D"> D. "A và C gần như bằng nhau nên chọn cấu hình nào cũng được" — hai điểm chênh lệch là không đáng kể trong mọi trường hợp</label>
+<div class="expl" id="e1"><b>Đúng: C.</b> Viết đúng phải có đủ ba phần: số, ngưỡng nhiễu, cái giá. A sai: bỏ cái giá là trình bày một nửa sự thật. B sai: chênh 2 điểm với sai số ±1 mỗi bên là hòa trong sai số, không được ghi "hơn". D sai: "chọn cấu hình nào cũng được" bỏ qua khác biệt lớn về điện năng — A rẻ gấp 4,2 lần là lý do chọn A.</div>
+</div>
+
+<div class="q" id="q2">
+<h3>Câu 2. Tiêu chuẩn vàng của phần Kết quả là gì?</h3>
+<label><input type="radio" name="q2" value="A"> A. Người đọc chỉ nhìn bảng và biểu đồ cũng nắm được câu chuyện chính của đề tài — không cần đọc một chữ diễn giải nào</label>
+<label><input type="radio" name="q2" value="B"> B. Phần Kết quả càng dài càng tốt, diễn giải thật chi tiết để hội đồng không cần nhìn bảng</label>
+<label><input type="radio" name="q2" value="C"> C. Chỉ cần đưa đủ số, bảng xấu hay đẹp không quan trọng vì hội đồng đọc số trong văn bản</label>
+<label><input type="radio" name="q2" value="D"> D. Viết kết luận trước, đưa số sau để minh họa — người đọc nhớ kết luận là chính</label>
+<div class="expl" id="e2"><b>Đúng: A.</b> Bảng và biểu đồ tự kể chuyện là dấu hiệu phần Kết quả đạt chuẩn. B sai: diễn giải dài để bù bảng yếu là viết ngược. C sai: bảng khó đọc thì số không tới được người đọc. D sai: kể kết luận trước bằng chứng làm mất tính thuyết phục — số trước, diễn giải sau.</div>
+</div>
+
+<div class="q" id="q3">
+<h3>Câu 3. Đường frontier (VMLU theo kWh) cho thấy đoạn E0 → A dốc đứng, đoạn A → B → C gần như nằm ngang. Kết luận nào đúng?</h3>
+<label><input type="radio" name="q3" value="A"> A. Nên train thêm cấu hình D lớn hơn C, vì đường cong vẫn đi lên — thêm điện sẽ thêm điểm</label>
+<label><input type="radio" name="q3" value="B"> B. Điểm gập nằm ở A: sau A, thêm 10,64 kWh (A → C) chỉ đổi được +2 điểm VMLU trong khoảng sai số — đây là đáp án bằng hình của RQ1, và là lý do dừng train đúng lúc</label>
+<label><input type="radio" name="q3" value="C"> C. Đường cong nằm ngang sau A chứng tỏ thí nghiệm thất bại — mô hình lớn hơn phải luôn tốt hơn rõ rệt</label>
+<label><input type="radio" name="q3" value="D"> D. Điểm gập nằm ở C vì C có VMLU cao nhất — điểm cao nhất trên đường cong luôn là điểm tối ưu</label>
+<div class="expl" id="e3"><b>Đúng: B.</b> Bão hòa sau A chính là phát hiện: điểm tối ưu về năng lượng nằm ở A, không phải ở cấu hình lớn nhất. A sai: đoạn nằm ngang nghĩa là thêm điện không thêm điểm — train D là đốt điện không sinh đáp án mới. C sai: bão hòa là kết quả khoa học, không phải thất bại. D sai: điểm tối ưu của đề tài này tính theo hiệu quả năng lượng, không phải VMLU tuyệt đối.</div>
+</div>
+
+<div class="q" id="q4">
+<h3>Câu 4. Bảng khóa để trống ô "J/token suy luận" của B (ghi "— chưa đo") và ô "VMLU toán" của B, C. Cách xử lý đúng là gì?</h3>
+<label><input type="radio" name="q4" value="A"> A. Viết "B tiết kiệm điện suy luận hơn C vì B nhỏ hơn" — suy luận hợp lý thì không cần số đo</label>
+<label><input type="radio" name="q4" value="B"> B. Ước lượng số cho B bằng cách nội suy giữa A (0,9) và C (2,1) rồi điền vào bảng cho đầy đủ</label>
+<label><input type="radio" name="q4" value="C"> C. Viết thẳng "chưa đo" trong bảng, không kết luận gì từ các ô đó, và ghi chú cho công việc tương lai — ô trống được ghi chú rõ là tính trung thực, ô trống bị lấp bằng suy đoán là bịa số</label>
+<label><input type="radio" name="q4" value="D"> D. Xóa luôn cột J/token và cột VMLU toán khỏi bảng để bảng trông gọn, không ai hỏi về số thiếu</label>
+<div class="expl" id="e4"><b>Đúng: C.</b> Ô trống thì nói là trống — đó là nguyên tắc thứ ba của phần Kết quả. A sai: suy luận hợp lý không thay thế được số đo. B sai: nội suy là bịa số. D sai: xóa cột là giấu thông tin, hội đồng vẫn hỏi và sẽ nghi ngờ.</div>
+</div>
+
+<div class="q" id="q5">
+<h3>Câu 5. Nhiệm vụ tối nay: viết nháp phần Kết quả. Trình tự làm việc đúng là gì?</h3>
+<label><input type="radio" name="q5" value="A"> A. Viết đáp án RQ trước cho nhanh, rồi mới trình bày bảng và biểu đồ để minh họa cho đáp án</label>
+<label><input type="radio" name="q5" value="B"> B. Mở bảng khóa Day 53 + Phương pháp Day 55 đặt cạnh màn hình → viết 3 khối khoảng 900–1100 từ (bảng + đoạn đọc bảng; 2 biểu đồ kèm chú thích; 3 đáp án RQ theo mẫu câu trả lời + số + cơ chế) → rà 3 bẫy: bỏ câu "C tốt nhất" không kèm giá, kiểm tra mọi so sánh có ngưỡng nhiễu (VMLU ±1, PPL ±0,6), kiểm tra ô trống ghi "chưa đo" → số nào thiếu thì để trống ghi chú, không bịa</label>
+<label><input type="radio" name="q5" value="C"> C. Viết Kết quả từ trí nhớ cho nhanh, số nào quên thì lấy số gần đúng rồi đối chiếu sau khi nộp</label>
+<label><input type="radio" name="q5" value="D"> D. Vẽ biểu đồ frontier với trục kWh bắt đầu từ 3 kWh để chênh lệch 2 điểm VMLU trông rõ hơn, hội đồng sẽ ấn tượng hơn</label>
+<div class="expl" id="e5"><b>Đúng: B.</b> Số lấy từ tài liệu đã chốt, viết theo 3 khối, rà 3 bẫy, thiếu thì để trống có ghi chú. A sai: đáp án RQ chỉ thuyết phục khi người đọc đã thấy số — số trước, đáp án sau. C sai: điền số gần đúng là bịa số. D sai: cắt trục để phóng to chênh lệch nhỏ là cách vẽ gây hiểu lầm kinh điển.</div>
+</div>
+
+<button class="btn" onclick="grade()">Nộp bài</button>
+<button class="btn2" onclick="copyResult()">Copy kết quả</button>
+<div id="result"></div>
+<input id="copyBox" readonly value="Chưa có kết quả — hãy bấm Nộp bài trước.">
+<p class="note">💡 File HTML này không tự gửi kết quả về được. Sau khi bấm "Copy kết quả", paste chuỗi "Day56 Quiz: 1A 2B … — s/5" vào chat để trợ lý ghi điểm. Điểm dưới 70% (dưới 4/5) — xem lại phần tương ứng trong bài học rồi làm lại nhé.</p>
+<p><a href="Day56_lesson.html">← Quay lại bài học Ngày 56</a></p>
+
+<script>
+const answers = {q1:"C", q2:"A", q3:"B", q4:"C", q5:"B"};
+let resultStr = "";
+function grade(){
+  let score = 0; const letters = [];
+  for(let i=1;i<=5;i++){
+    const sel = document.querySelector('input[name="q'+i+'"]:checked');
+    const expl = document.getElementById('e'+i);
+    const letter = sel ? sel.value : "?";
+    letters.push(letter);
+    if(sel && sel.value === answers["q"+i]){ score++; expl.classList.remove("wrong"); }
+    else if(sel){ expl.classList.add("wrong"); }
+    expl.style.display = "block";
+  }
+  resultStr = "Day56 Quiz: " + letters.map((l,i)=>(i+1)+l).join(" ") + " — " + score + "/5";
+  document.getElementById("result").textContent = "🎯 Bạn được " + score + "/5 câu đúng." + (score<4 ? " Dưới 70% — xem lại phần tương ứng trong bài học rồi làm lại nhé." : " Đạt! Sẵn sàng sang Day 57 — viết Thảo luận và Hạn chế.");
+  document.getElementById("copyBox").value = resultStr;
+}
+function copyResult(){
+  const box = document.getElementById("copyBox");
+  if(!resultStr){ alert("Bạn chưa nộp bài — hãy chọn đáp án và bấm Nộp bài trước."); return; }
+  box.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(resultStr); }
+  else { document.execCommand("copy"); }
+  alert("Đã copy: " + resultStr);
+}
+</script>
+</div>
+</body>
+</html>

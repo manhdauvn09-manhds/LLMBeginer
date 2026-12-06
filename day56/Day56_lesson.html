@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 56 — Viết báo cáo: Kết quả (bảng tổng kết + biểu đồ frontier)</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.75;font-size:16.5px;}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:27px;line-height:1.3;margin:8px 0 6px;}
+h2{font-size:21px;color:var(--gold);margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px;}
+h3{font-size:18px;color:var(--cyan);margin:22px 0 6px;}
+p{margin:10px 0;}
+.sub{color:var(--muted);}
+.hero{width:100%;border-radius:14px;border:1px solid var(--line);margin:14px 0 6px;}
+.cap{color:var(--muted);font-size:14px;text-align:center;margin:0 0 14px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;}
+.card.energy{border-left:5px solid var(--gold);background:#1a1607;}
+.warn{border-left:5px solid var(--red);background:#2a1218;}
+.good{border-left:5px solid var(--green);background:#0f2233;}
+.formula{background:#0a1428;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;text-align:center;font-size:19px;overflow-x:auto;}
+.formula small{display:block;font-size:14px;color:var(--muted);margin-top:6px;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;}
+th{background:#16224a;color:var(--gold);}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;}
+ul,ol{margin:8px 0 8px 22px;padding:0;}
+li{margin:6px 0;}
+code{background:#1a2447;padding:2px 7px;border-radius:6px;font-size:15px;}
+a{color:var(--cyan);}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;text-decoration:none;margin:10px 8px 0 0;}
+.tag{display:inline-block;background:#1a2447;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13.5px;color:var(--muted);margin:2px 4px 2px 0;}
+svg{display:block;margin:14px auto;max-width:100%;}
+.check{list-style:none;margin:8px 0 8px 0;padding:0;}
+.check li{margin:8px 0;padding-left:28px;position:relative;}
+.check li::before{content:"☐";position:absolute;left:0;top:0;color:var(--gold);font-size:18px;}
+blockquote{border-left:4px solid var(--cyan);margin:14px 0;padding:10px 16px;background:#0d1a30;font-style:italic;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="sub">Phase 2 — Đề tài Tiny Vietnamese LM &bull; Ngày 56 / 60 &bull; Nhóm ngày 54–60: viết báo cáo + chuẩn bị bảo vệ — <strong>không code mới, không train thêm</strong></p>
+
+<h1>Ngày 56 — Viết báo cáo: Kết quả (bảng tổng kết + biểu đồ frontier)</h1>
+<p class="sub">Advisor buổi sáng — đọc ~15 phút, nhiệm vụ viết nháp phần Kết quả vào buổi lab tối nay. Hôm qua (Day 55) đã viết xong Phương pháp theo 5 khối. Hôm nay viết phần được đọc nhiều nhất của cả báo cáo — phần mà hội đồng lật tới đầu tiên sau Abstract: <strong>Kết quả</strong>. Mọi con số dưới đây lấy từ bảng đã khóa Ngày 53, không thêm, không bớt, không bịa.</p>
+
+<img class="hero" src="img/hero56.webp" alt="Biểu đồ đường cong tăng trưởng rồi bão hòa trên nền tối, ba điểm sáng vàng xanh lam, cột hiệu quả năng lượng cao dần về phía mô hình nhỏ">
+<p class="cap">Kết quả là bảng số nói thay cho lời kể: đọc bảng trước, diễn giải sau.</p>
+
+<p>Phần Kết quả có đúng một tiêu chuẩn vàng: <strong>người đọc chỉ nhìn bảng và biểu đồ cũng phải nắm được câu chuyện chính của đề tài — không cần đọc một chữ diễn giải nào</strong>. Bảng viết tốt thì câu chuyện tự hiện: A rẻ mà gần như ngang C, đường cong bão hòa sau A, hiệu quả năng lượng rơi thẳng đứng khi tăng quy mô. Hôm nay ta học cách trình bày bảng đó, vẽ hai biểu đồ, và trả lời ba câu hỏi nghiên cứu bằng chính các con số này.</p>
+
+<h2>🎯 Mục tiêu buổi học</h2>
+<ul>
+<li>Đọc đúng bảng tổng kết đã khóa Ngày 53: biết ô nào là số thật, ô nào là ô trống có chủ ý, ô nào cần khoảng sai số đi kèm.</li>
+<li>Vẽ được 2 biểu đồ của phần Kết quả: đường frontier (VMLU theo kWh) và cột VMLU/kWh.</li>
+<li>Áp dụng được 3 nguyên tắc trình bày kết quả và tránh được 3 bẫy hay gặp nhất.</li>
+</ul>
+
+<h2>1. Bảng tổng kết đã khóa — đọc theo hàng, so sánh theo cột</h2>
+<p>Đây là bảng quan trọng nhất của đề tài. Toàn bộ chương Kết quả viết từ bảng này. Đọc bảng theo hàng ngang (mỗi cấu hình là một lựa chọn), và đối chiếu chênh lệch với ngưỡng nhiễu trước khi kết luận "thắng — thua": PPL dao động theo seed ±0,6 (thí nghiệm E5), VMLU đủ bộ ±1 điểm (Day 50).</p>
+
+<table>
+<tr><th>Cấu hình</th><th>Tham số</th><th>Token / epoch</th><th>PPL held-out</th><th>VMLU tổng</th><th>VMLU toán</th><th>kWh train</th><th>J/token suy luận</th><th>VMLU / kWh</th></tr>
+<tr><td>E0 — sàn n-gram</td><td class="num">—</td><td class="num">—</td><td class="num">~35</td><td class="num">~27%</td><td class="num">~25%</td><td class="num">~0</td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td><strong>A ⭐ cấu hình cuối</strong></td><td class="num">10M</td><td class="num">200M / 1</td><td class="num">7,8</td><td class="num">49%</td><td class="num">32%</td><td class="num">3,36</td><td class="num">0,9</td><td class="num">14,6</td></tr>
+<tr><td>B</td><td class="num">25M</td><td class="num">500M / 2,5</td><td class="num">7,2</td><td class="num">50%</td><td class="num">—</td><td class="num">6,5</td><td class="num">— chưa đo</td><td class="num">7,7</td></tr>
+<tr><td>C</td><td class="num">37M</td><td class="num">744M / 3</td><td class="num">7,1</td><td class="num">51%</td><td class="num">—</td><td class="num">14</td><td class="num">2,1</td><td class="num">3,6</td></tr>
+</table>
+<p class="sub">Bảng khóa ngày 53 — số đã kiểm chứng chéo, chờ số thật từ lab tối thay vào các ô còn trống. E0 là sàn n-gram (Day 38). VMLU tổng đo đủ bộ 10.880 câu; PPL trên tập held-out đã khóa hash.</p>
+
+<p>Ba điều đọc được ngay từ bảng, chưa cần diễn giải dài:</p>
+<ul>
+<li><strong>A vượt xa sàn:</strong> VMLU 49% so với 27% của n-gram và 25% đoán mò — mô hình nhỏ đã học được thứ vượt hẳn thống kê đếm chữ. PPL 7,8 so với ~35 của sàn: văn bản tiếng Việt đã trở nên "dễ đoán" hơn gần 5 lần.</li>
+<li><strong>C chỉ hơn A 2 điểm VMLU</strong> (51% so với 49%) — mà mỗi số có sai số ±1 điểm, hai khoảng tin cậy chồng nhau. Về PPL, C hơn A 0,7 điểm (7,1 so với 7,8), vừa vượt ngưỡng nhiễu seed ±0,6 — một chiến thắng thật nhưng rất nhỏ.</li>
+<li><strong>Cái giá của 2 điểm đó:</strong> C tốn 14 kWh so với 3,36 kWh của A — gấp 4,2 lần điện. Hiệu quả năng lượng rơi từ 14,6 xuống 3,6 điểm/kWh. Đây là câu chuyện trung tâm của đề tài.</li>
+</ul>
+
+<h2>2. Biểu đồ 1 — Đường frontier: càng đốt điện, điểm càng bão hòa</h2>
+<p>Một bảng số kể chuyện, một biểu đồ làm câu chuyện không thể chối cãi. Trục ngang là điện năng train (kWh), trục dọc là VMLU. Nối bốn điểm E0 → A → B → C:</p>
+
+<svg width="680" height="340" viewBox="0 0 680 340" role="img" aria-label="Biểu đồ frontier VMLU theo kWh">
+<line x1="70" y1="20" x2="70" y2="280" stroke="#22305a" stroke-width="2"/>
+<line x1="70" y1="280" x2="650" y2="280" stroke="#22305a" stroke-width="2"/>
+<text x="10" y="30" fill="#93a0bd" font-size="13">52%</text>
+<text x="10" y="90" fill="#93a0bd" font-size="13">45%</text>
+<text x="10" y="150" fill="#93a0bd" font-size="13">38%</text>
+<text x="10" y="210" fill="#93a0bd" font-size="13">31%</text>
+<text x="10" y="270" fill="#93a0bd" font-size="13">25%</text>
+<text x="70" y="305" fill="#93a0bd" font-size="13">0 kWh</text>
+<text x="230" y="305" fill="#93a0bd" font-size="13">3,36 kWh</text>
+<text x="390" y="305" fill="#93a0bd" font-size="13">6,5 kWh</text>
+<text x="570" y="305" fill="#93a0bd" font-size="13">14 kWh</text>
+<text x="330" y="330" fill="#93a0bd" font-size="13">Điện năng train (kWh)</text>
+<line x1="70" y1="270" x2="70" y2="270" stroke="#f87171" stroke-width="2"/>
+<path d="M 70 265 L 230 55 L 395 45 L 590 35" fill="none" stroke="#f5c542" stroke-width="3"/>
+<circle cx="70" cy="265" r="7" fill="#f87171"/>
+<text x="82" y="258" fill="#f87171" font-size="14" font-weight="bold">E0 — 27%</text>
+<circle cx="230" cy="55" r="9" fill="#f5c542"/>
+<text x="180" y="40" fill="#f5c542" font-size="15" font-weight="bold">A ⭐ 49% — điểm gập</text>
+<circle cx="395" cy="45" r="7" fill="#67e8f9"/>
+<text x="360" y="30" fill="#67e8f9" font-size="14" font-weight="bold">B — 50%</text>
+<circle cx="590" cy="35" r="7" fill="#4ade80"/>
+<text x="560" y="18" fill="#4ade80" font-size="14" font-weight="bold">C — 51%</text>
+<text x="70" y="80" fill="#93a0bd" font-size="13">Từ E0 lên A: +22 điểm chỉ với 3,36 kWh.</text>
+<text x="70" y="100" fill="#93a0bd" font-size="13">Từ A lên C: +2 điểm, tốn thêm 10,64 kWh.</text>
+</svg>
+<p>Đọc đường cong: đoạn đầu dốc đứng (E0 → A), đoạn sau gần như nằm ngang (A → B → C). Điểm gập nằm ở A — sau A, đường frontier bão hòa. Đây chính là đáp án bằng hình của RQ1: điểm tối ưu nằm ở A, vì sau A trả thêm rất nhiều điện mà VMLU gần như không nhích.</p>
+<p>Khi vẽ biểu đồ này vào báo cáo, nhớ 3 chi tiết: ghi rõ khoảng sai số ±1 điểm bằng thanh lỗi ở mỗi điểm (không có thanh lỗi, người đọc tưởng 49% và 51% là hai số chính xác tuyệt đối); trục kWh bắt đầu từ 0 (cắt trục để "phóng to" chênh lệch 2 điểm là cách vẽ gây hiểu lầm kinh điển); và ghi chú ngay dưới biểu đồ rằng VMLU toán của B và C chưa đo nên không có trong hình.</p>
+
+<h2>3. Biểu đồ 2 — Cột VMLU/kWh: hiệu quả năng lượng rơi thẳng đứng</h2>
+<p>Biểu đồ thứ hai trả lời câu hỏi "mỗi kWh mua được bao nhiêu điểm VMLU" — thước đo hợp nhất của đề tài, đã định nghĩa ở Phương pháp:</p>
+
+<div class="formula">VMLU/kWh = điểm VMLU ÷ điện năng train (kWh)<small>A: 49 ÷ 3,36 ≈ 14,6 &nbsp;•&nbsp; B: 50 ÷ 6,5 ≈ 7,7 &nbsp;•&nbsp; C: 51 ÷ 14 ≈ 3,6</small></div>
+
+<svg width="680" height="300" viewBox="0 0 680 300" role="img" aria-label="Biểu đồ cột VMLU trên mỗi kWh">
+<line x1="70" y1="20" x2="70" y2="250" stroke="#22305a" stroke-width="2"/>
+<line x1="70" y1="250" x2="650" y2="250" stroke="#22305a" stroke-width="2"/>
+<text x="30" y="30" fill="#93a0bd" font-size="13">15</text>
+<text x="30" y="95" fill="#93a0bd" font-size="13">10</text>
+<text x="30" y="160" fill="#93a0bd" font-size="13">5</text>
+<text x="30" y="240" fill="#93a0bd" font-size="13">0</text>
+<rect x="120" y="42" width="110" height="208" fill="#f5c542"/>
+<text x="140" y="32" fill="#f5c542" font-size="16" font-weight="bold">14,6</text>
+<text x="155" y="272" fill="#e8edf7" font-size="15" font-weight="bold">A</text>
+<rect x="300" y="146" width="110" height="104" fill="#67e8f9"/>
+<text x="330" y="136" fill="#67e8f9" font-size="16" font-weight="bold">7,7</text>
+<text x="345" y="272" fill="#e8edf7" font-size="15" font-weight="bold">B</text>
+<rect x="480" y="200" width="110" height="50" fill="#4ade80"/>
+<text x="510" y="190" fill="#4ade80" font-size="16" font-weight="bold">3,6</text>
+<text x="525" y="272" fill="#e8edf7" font-size="15" font-weight="bold">C</text>
+<text x="70" y="295" fill="#93a0bd" font-size="13">VMLU / kWh — cột càng dài = mỗi kWh đổi được càng nhiều điểm VMLU. A hiệu quả gấp 4 lần C.</text>
+</svg>
+<p>Hai biểu đồ kể cùng một câu chuyện từ hai góc nhìn: frontier cho thấy điểm số bão hòa, cột hiệu quả cho thấy cái giá của mỗi điểm thêm vào. Trong báo cáo, đặt hai biểu đồ cạnh nhau: người đọc nhìn một lần là thấy vì sao A là cấu hình cuối, không cần đọc đoạn văn diễn giải.</p>
+
+<h2>4. Ba nguyên tắc trình bày Kết quả</h2>
+<div class="card good">
+<h3>✅ 3 nguyên tắc vàng</h3>
+<ul>
+<li><strong>Số trước, diễn giải sau:</strong> mỗi đoạn mở đầu bằng con số ("A đạt 49% VMLU với 3,36 kWh"), rồi mới diễn giải ý nghĩa. Đoạn nào mở đầu bằng cảm nhận ("mô hình hoạt động khá tốt") rồi mới đưa số ở cuối là đoạn hội đồng sẽ gạch chân hỏi lại.</li>
+<li><strong>Mọi so sánh đi kèm ngưỡng nhiễu:</strong> chênh 2 điểm VMLU chỉ có nghĩa khi đặt cạnh sai số ±1 điểm; chênh 0,7 PPL chỉ có nghĩa khi đặt cạnh dao động seed ±0,6. Không có ngưỡng nhiễu, mọi "hơn — kém" đều là phóng đại. Viết đúng mẫu: "C hơn A 2 điểm VMLU, nằm trong khoảng tin cậy chồng nhau — ghi là hòa trong sai số, không ghi là thắng."</li>
+<li><strong>Ô trống thì nói là trống:</strong> B chưa đo joules/token suy luận, VMLU toán của B và C chưa đo — viết thẳng "chưa đo" trong bảng và không kết luận gì từ các ô đó. Ô trống được ghi chú rõ là tính trung thực; ô trống bị lấp bằng suy đoán là bịa số.</li>
+</ul>
+</div>
+
+<div class="card warn">
+<h3>⚠️ 3 bẫy hay gặp ở Kết quả</h3>
+<ul>
+<li><strong>Viết "C tốt nhất" không kèm cái giá:</strong> C thắng PPL 0,7 điểm (vừa vượt ngưỡng nhiễu) và hơn 2 điểm VMLU trong khoảng tin cậy — nhưng tốn gấp 4,2 lần điện. Câu đúng: "C cao nhất về VMLU tuyệt đối (51%), nhưng hiệu quả năng lượng thấp nhất (3,6 điểm/kWh)." Bỏ vế sau là trình bày một nửa sự thật.</li>
+<li><strong>Kết luận thắng — thua khi khoảng tin cậy chồng nhau:</strong> 49% ±1 và 51% ±1 là hai khoảng [48, 50] và [50, 52] chạm nhau ở 50. Viết "C hơn A" là sai phương pháp. Viết "A và C hòa trong sai số về VMLU, C hơn về PPL" mới đúng — và chính sự phân biệt này làm hội đồng tin người viết.</li>
+<li><strong>Dùng ô trống để kết luận:</strong> "B tiết kiệm điện suy luận hơn C vì B nhỏ hơn" — không có số joules/token của B thì không được viết câu đó, dù suy luận nghe hợp lý. Suy luận hợp lý không thay thế được số đo. Muốn kết luận thì đo, chưa đo thì ghi chú cho công việc tương lai.</li>
+</ul>
+</div>
+
+<h2>5. Trả lời 3 câu hỏi nghiên cứu bằng số khóa</h2>
+<p>Mỗi câu hỏi nghiên cứu (RQ) chốt ở Day 37–38 giờ có đáp án đứng sau bằng số. Viết mỗi đáp án thành một đoạn ngắn theo mẫu: câu trả lời một dòng, số đứng sau, rồi một câu giải thích cơ chế.</p>
+<ul>
+<li><strong>RQ1 — Điểm tối ưu nằm ở đâu?</strong> Ở A. Sau A, đường frontier gần như nằm ngang: thêm 10,64 kWh (A → C) chỉ đổi được +2 điểm VMLU trong khoảng sai số, còn PPL chỉ cải thiện 0,7 điểm. Điểm gập năng lượng là A — đây là đóng góp chính của đề tài.</li>
+<li><strong>RQ2 — Tokenizer nào cho tiếng Việt?</strong> BPE 8k so với 16k đã đo ở E2 (Day 44): vocab lớn hơn cắt ít vụn hơn, PPL trên văn bản hiếm giảm — nhưng chi phí embedding tăng. Trong bảng khóa, cả ba cấu hình dùng cùng tokenizer đã chọn, nên so sánh A/B/C là so sánh sạch về quy mô, không bị nhiễu bởi tokenizer.</li>
+<li><strong>RQ3 — Đo hiệu quả năng lượng thế nào?</strong> Bằng VMLU/kWh và điểm gập năng lượng: A cho 14,6 điểm/kWh, gấp 4 lần C (3,6). Thước đo này cho phép so sánh công bằng giữa các cấu hình khác quy mô — và là thước đo mà một đề tài chỉ báo cáo VMLU tuyệt đối không có được.</li>
+</ul>
+<p>Một lưu ý về thứ tự: ba đáp án RQ nằm ở cuối phần Kết quả, sau bảng và biểu đồ — vì đáp án chỉ thuyết phục khi người đọc đã thấy số. Viết đáp án trước khi trình bày số là kể kết luận trước bằng chứng.</p>
+
+<div class="card energy">
+<h2 style="margin-top:0;border:none;">⚡ Góc tiết kiệm năng lượng</h2>
+<p>Đường frontier là bằng chứng hình học cho quyết định dừng đúng lúc: từ Day 45 đến nay, giai đoạn thí nghiệm đã đốt khoảng 24 kWh cho ba cấu hình chính (3,36 + 6,5 + 14). Con số 14 kWh của C không phải lãng phí — nó là cái giá phải trả để biết đường cong bão hòa ở đâu; không có điểm C, không ai biết A là điểm gập. Nhưng train thêm một cấu hình D lớn hơn nữa sau khi đã thấy đường nằm ngang thì là đốt điện không sinh đáp án mới — đó là lý do bảng khóa Ngày 53 cũng là khóa ngân sách điện. Trong báo cáo, chính hai biểu đồ hôm nay làm cho quyết định dừng train trở nên hiển nhiên với hội đồng: ai nhìn đường cong cũng thấy train thêm là vô ích.</p>
+</div>
+
+<h2>6. Nhiệm vụ hôm nay</h2>
+<p>Buổi lab tối nay (account khác phụ trách) làm 2 việc, theo đúng thứ tự:</p>
+<ol>
+<li><strong>Viết nháp phần Kết quả theo 3 khối</strong>, khoảng 900–1100 từ: (a) bảng tổng kết + một đoạn đọc bảng; (b) hai biểu đồ kèm chú thích — mỗi biểu đồ một đoạn mô tả điều người đọc phải thấy; (c) ba đáp án RQ, mỗi đáp án một đoạn ngắn theo mẫu câu trả lời + số + cơ chế.</li>
+<li><strong>Rà soát 3 bẫy:</strong> gạch bỏ mọi câu "C tốt nhất" không kèm cái giá; kiểm tra mọi so sánh đã có ngưỡng nhiễu đi kèm chưa (VMLU ±1, PPL ±0,6); kiểm tra mọi ô trống (J/token của B, VMLU toán của B/C) đều được ghi "chưa đo" và không có kết luận nào rút ra từ đó.</li>
+</ol>
+<p>Trước khi viết, mở lại bảng khóa Day 53 và Phương pháp Day 55 đặt cạnh màn hình — con số trong Kết quả phải khớp từng chữ số với Phương pháp (cùng cách đo, cùng phí 20%, cùng seed 42). Số nào trong Kết quả lệch với Phương pháp, hội đồng sẽ hỏi đúng số đó. Thông số nào không tìm thấy thì để trống và ghi chú, không bịa.</p>
+
+<h2>📝 Tóm tắt</h2>
+<ul class="check">
+<li>Bảng khóa: A 49% VMLU, PPL 7,8, 3,36 kWh, 14,6 điểm/kWh; C hơn 2 điểm VMLU trong khoảng tin cậy mà tốn gấp 4,2 lần điện.</li>
+<li>Tiêu chuẩn vàng: chỉ nhìn bảng + biểu đồ cũng nắm được câu chuyện chính của đề tài.</li>
+<li>Đường frontier bão hòa sau A — điểm gập năng lượng là A; cột VMLU/kWh: A gấp 4 lần C.</li>
+<li>3 nguyên tắc: số trước diễn giải sau; so sánh kèm ngưỡng nhiễu (VMLU ±1, PPL ±0,6); ô trống thì nói là trống.</li>
+<li>Nhiệm vụ tối nay: nháp Kết quả 900–1100 từ + 2 biểu đồ, rà 3 bẫy, số khớp với Phương pháp Day 55.</li>
+</ul>
+
+<p><a class="btn" href="Day56_quiz.html">📝 Làm quiz tự đánh giá →</a> <a class="btn" href="Day56_video.mp4">🎬 Xem video giới thiệu →</a></p>
+<p class="sub">Phase 2 — Tiny Vietnamese LM • Ngày 56/60 • Ngày mai (57): viết Thảo luận và Hạn chế.</p>
+
+</div>
+</body>
+</html>
