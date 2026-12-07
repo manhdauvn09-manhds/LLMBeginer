@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 57 Quiz — Viết báo cáo: Thảo luận và Hạn chế</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.7;font-size:16.5px;}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:26px;line-height:1.3;margin:6px 0 8px;}
+.sub{color:var(--muted);}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;}
+.q h3{margin:0 0 10px;font-size:17px;color:var(--gold);}
+label{display:block;padding:8px 10px;border-radius:8px;cursor:pointer;margin:4px 0;}
+label:hover{background:#1a2447;}
+input{margin-right:8px;}
+.expl{display:none;margin-top:10px;padding:10px 14px;border-left:4px solid var(--green);background:#0f2233;border-radius:0 10px 10px 0;font-size:15.5px;}
+.expl.wrong{border-left-color:var(--red);background:#2a1218;}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;border:none;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+.btn2{display:inline-block;background:#1a2447;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+#result{font-size:18px;font-weight:700;margin:16px 0 6px;}
+#copyBox{width:100%;background:#0a1428;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;}
+.note{color:var(--muted);font-size:14.5px;margin-top:14px;}
+a{color:var(--cyan);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📝 Day 57 Quiz — Viết báo cáo: Thảo luận và Hạn chế</h1>
+<p class="sub">5 câu trắc nghiệm • Chọn đáp án rồi bấm "Nộp bài" để chấm điểm ngay trong file. File HTML này không tự gửi kết quả về được — làm xong bấm "Copy kết quả" rồi paste vào chat để trợ lý ghi điểm.</p>
+
+<div class="q" id="q1">
+<h3>Câu 1. Câu nào sau đây thuộc phần Thảo luận, KHÔNG thuộc phần Kết quả?</h3>
+<label><input type="radio" name="q1" value="A"> A. "C đạt 51% VMLU với 14 kWh, A đạt 49% với 3,36 kWh" — trình bày số đo của hai cấu hình</label>
+<label><input type="radio" name="q1" value="B"> B. "VMLU/kWh của A là 14,6; của C là 3,6" — con số hiệu quả năng lượng trong bảng khóa</label>
+<label><input type="radio" name="q1" value="C"> C. "Chênh 2 điểm VMLU nằm trong khoảng tin cậy ±1 nên A và C hòa nhau về VMLU — và đó là bằng chứng đường cong đã bão hòa, vì dữ liệu lặp lại 3 epoch khiến mô hình thuộc dữ liệu train hơn là hiểu tiếng Việt hơn" — diễn giải cơ chế đằng sau con số</label>
+<label><input type="radio" name="q1" value="D"> D. "B đạt 50% VMLU với 6,5 kWh" — một hàng nữa trong bảng tổng kết</label>
+<div class="expl" id="e1"><b>Đúng: C.</b> Thảo luận diễn giải số: vì sao chênh lệch có/không có ý nghĩa và cơ chế nào đứng sau. A, B, D chỉ trình bày số — thuộc Kết quả, viết lại trong Thảo luận là lặp thừa.</div>
+</div>
+
+<div class="q" id="q2">
+<h3>Câu 2. Với 3 cấu hình, 1 GPU và 1 nguồn dữ liệu, cách viết nào đúng trong Thảo luận?</h3>
+<label><input type="radio" name="q2" value="A"> A. "Kết quả gợi ý A là điểm gập năng lượng và phù hợp với luật Chinchilla ở quy mô 10M" — dùng từ "gợi ý / phù hợp với", đúng tầm bằng chứng</label>
+<label><input type="radio" name="q2" value="B"> B. "Đề tài chứng minh A là cấu hình tối ưu tuyệt đối cho mọi mô hình tiếng Việt" — kết luận mạnh thể hiện sự tự tin của người viết</label>
+<label><input type="radio" name="q2" value="C"> C. "A tốt nhất trong mọi trường hợp, không cần bàn thêm" — ngắn gọn, dứt khoát, hội đồng thích câu khẳng định</label>
+<label><input type="radio" name="q2" value="D"> D. "Không thể kết luận gì từ các con số này vì mẫu quá nhỏ" — khiêm tốn là an toàn nhất</label>
+<div class="expl" id="e2"><b>Đúng: A.</b> Từ đúng là "gợi ý", "phù hợp với", "ủng hộ giả thuyết". B và C sai: phóng đại — không thí nghiệm nào trong đề tài chứng minh được tính tối ưu tuyệt đối. D sai: hạ thấp quá mức cũng sai — số đo vẫn đủ để gợi ý kết luận trong phạm vi đã nêu.</div>
+</div>
+
+<div class="q" id="q3">
+<h3>Câu 3. Ba cơ chế giải thích đường cong bão hòa. Cơ chế nào có dấu vết đo được rõ nhất trong chính các thí nghiệm E0–E5?</h3>
+<label><input type="radio" name="q3" value="A"> A. "Mô hình nhỏ nên không học được gì thêm" — giải thích chung chung, không cần bằng chứng</label>
+<label><input type="radio" name="q3" value="B"> B. "Dữ liệu lặp lại: C chạy 3 epoch trên cùng Wikipedia tiếng Việt, PPL chỉ hơn A 0,7 (ngưỡng nhiễu ±0,6) — đúng như Muennighoff và cộng sự (2023) dự đoán về lợi ích giảm dần của dữ liệu lặp" — có số đo + có tài liệu đối chiếu</label>
+<label><input type="radio" name="q3" value="C"> C. "Do may mắn — seed 42 cho A điểm cao bất thường" — seed tốt giải thích mọi chênh lệch</label>
+<label><input type="radio" name="q3" value="D"> D. "Do phần cứng RTX 4090 quá yếu nên C không phát huy được" — lỗi thuộc về thiết bị</label>
+<div class="expl" id="e3"><b>Đúng: B.</b> Cơ chế tốt phải có dấu vết đo được (PPL C chỉ hơn A 0,7 sau 3 epoch) và tài liệu đối chiếu (Muennighoff 2023). A sai: chung chung, không kiểm chứng được. C sai: dao động seed chỉ ±0,6, không giải thích được bão hòa hệ thống. D sai: phần cứng không giới hạn chất lượng học, chỉ giới hạn tốc độ và quy mô thử được.</div>
+</div>
+
+<div class="q" id="q4">
+<h3>Câu 4. Hạn chế nào ảnh hưởng trực tiếp nhất tới kết luận chính "A là cấu hình cuối", và phải viết rõ trong Thảo luận (không được đẩy xuống phụ lục)?</h3>
+<label><input type="radio" name="q4" value="A"> A. "Nghiên cứu còn một số hạn chế về thời gian và tài nguyên" — viết chung chung một dòng là đủ, hội đồng hiểu ý</label>
+<label><input type="radio" name="q4" value="B"> B. "Không có đánh giá con người về văn bản sinh ra" — đây là hạn chế duy nhất đáng kể, các hạn chế khác không ảnh hưởng tới kết luận chính</label>
+<label><input type="radio" name="q4" value="C"> C. "Seed chính là 42, dao động seed chỉ đo ở E5 (±0,6 PPL) nên kết luận 'C hơn về PPL' là yếu (chênh 0,7 vừa vượt ngưỡng nhiễu); VMLU toán của B/C và J/token của B chưa đo nên không kết luận được gì về suy luận hay chi phí chạy của B/C" — gọi tên cụ thể cái chưa đo và ảnh hưởng của nó lên kết luận chính</label>
+<label><input type="radio" name="q4" value="D"> D. "Chỉ train trên Wikipedia tiếng Việt" — hạn chế về dữ liệu là nghiêm trọng nhất vì nó làm mọi kết luận khác vô nghĩa</label>
+<div class="expl" id="e4"><b>Đúng: C.</b> Hạn chế càng ảnh hưởng tới kết luận chính càng phải viết sớm và rõ, gọi tên được cái gì chưa đo và nó làm yếu kết luận nào. A sai: câu chung chung không nói gì cả. B sai: còn nhiều hạn chế khác ảnh hưởng trực tiếp hơn. D sai: dữ liệu hẹp hạn chế tính khái quát, nhưng không làm vô nghĩa kết luận trong phạm vi đã nêu.</div>
+</div>
+
+<div class="q" id="q5">
+<h3>Câu 5. Nhiệm vụ tối nay: viết nháp phần Thảo luận + Hạn chế. Trình tự làm việc đúng là gì?</h3>
+<label><input type="radio" name="q5" value="A"> A. Viết ý nghĩa thực tiễn trước cho ấn tượng, rồi mới viết hạn chế ở cuối nếu còn chỗ — hạn chế viết ngắn thôi vì hội đồng ít đọc phần đó</label>
+<label><input type="radio" name="q5" value="B"> B. Mở Kết quả Day 56 + Phương pháp Day 55 đặt cạnh màn hình → viết nháp 900–1100 từ theo 4 tầng (trả lời RQ gắn cơ chế bão hòa; 3 cơ chế kèm dấu vết đo được; bảng đối chiếu tài liệu 3 hàng + bảng hạn chế 7 hàng; 1 đoạn ý nghĩa thực tiễn đóng bằng quy tắc dừng train) → rà 3 bẫy: bỏ câu viết lại Kết quả, thay "chứng minh / tốt nhất" bằng "gợi ý / phù hợp với", kiểm tra đủ 7 hạn chế trong bảng → số nào thiếu thì để trống ghi chú, không bịa</label>
+<label><input type="radio" name="q5" value="C"> C. Đưa thêm vài con số mới phân tích nhanh trong lúc viết Thảo luận để phần này trông đầy đặn hơn — số mới thì hay, không cần quay lại Kết quả</label>
+<label><input type="radio" name="q5" value="D"> D. Viết Thảo luận bằng cách diễn giải lại toàn bộ bảng khóa bằng lời, để người đọc không cần lật lại phần Kết quả</label>
+<div class="expl" id="e5"><b>Đúng: B.</b> Viết theo 4 tầng, 2 bảng là xương sống, rà 3 bẫy, số khớp với Kết quả và Phương pháp. A sai: hạn chế phải viết đủ, không lược — giấu hạn chế là mất điểm tin cậy. C sai: số mới không được "ra mắt" ở Thảo luận. D sai: diễn giải lại bảng là lặp Kết quả, đoạn Thảo luận phải có ý riêng khi xóa hết số đi.</div>
+</div>
+
+<button class="btn" onclick="grade()">Nộp bài</button>
+<button class="btn2" onclick="copyResult()">Copy kết quả</button>
+<div id="result"></div>
+<input id="copyBox" readonly value="Chưa có kết quả — hãy bấm Nộp bài trước.">
+<p class="note">💡 File HTML này không tự gửi kết quả về được. Sau khi bấm "Copy kết quả", paste chuỗi "Day57 Quiz: 1A 2B … — s/5" vào chat để trợ lý ghi điểm. Điểm dưới 70% (dưới 4/5) — xem lại phần tương ứng trong bài học rồi làm lại nhé.</p>
+<p><a href="Day57_lesson.html">← Quay lại bài học Ngày 57</a></p>
+
+<script>
+const answers = {q1:"C", q2:"A", q3:"B", q4:"C", q5:"B"};
+let resultStr = "";
+function grade(){
+  let score = 0; const letters = [];
+  for(let i=1;i<=5;i++){
+    const sel = document.querySelector('input[name="q'+i+'"]:checked');
+    const expl = document.getElementById('e'+i);
+    const letter = sel ? sel.value : "?";
+    letters.push(letter);
+    if(sel && sel.value === answers["q"+i]){ score++; expl.classList.remove("wrong"); }
+    else if(sel){ expl.classList.add("wrong"); }
+    expl.style.display = "block";
+  }
+  resultStr = "Day57 Quiz: " + letters.map((l,i)=>(i+1)+l).join(" ") + " — " + score + "/5";
+  document.getElementById("result").textContent = "🎯 Bạn được " + score + "/5 câu đúng." + (score<4 ? " Dưới 70% — xem lại phần tương ứng trong bài học rồi làm lại nhé." : " Đạt! Sẵn sàng sang Day 58 — viết Kết luận và Hướng phát triển.");
+  document.getElementById("copyBox").value = resultStr;
+}
+function copyResult(){
+  const box = document.getElementById("copyBox");
+  if(!resultStr){ alert("Bạn chưa nộp bài — hãy chọn đáp án và bấm Nộp bài trước."); return; }
+  box.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(resultStr); }
+  else { document.execCommand("copy"); }
+  alert("Đã copy: " + resultStr);
+}
+</script>
+</div>
+</body>
+</html>

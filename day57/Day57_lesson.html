@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 57 — Viết báo cáo: Thảo luận và Hạn chế</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.75;font-size:16.5px;}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:27px;line-height:1.3;margin:8px 0 6px;}
+h2{font-size:21px;color:var(--gold);margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px;}
+h3{font-size:18px;color:var(--cyan);margin:22px 0 6px;}
+p{margin:10px 0;}
+.sub{color:var(--muted);}
+.hero{width:100%;border-radius:14px;border:1px solid var(--line);margin:14px 0 6px;}
+.cap{color:var(--muted);font-size:14px;text-align:center;margin:0 0 14px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;}
+.card.energy{border-left:5px solid var(--gold);background:#1a1607;}
+.warn{border-left:5px solid var(--red);background:#2a1218;}
+.good{border-left:5px solid var(--green);background:#0f2233;}
+.formula{background:#0a1428;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;text-align:center;font-size:19px;overflow-x:auto;}
+.formula small{display:block;font-size:14px;color:var(--muted);margin-top:6px;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;}
+th{background:#16224a;color:var(--gold);}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;}
+ul,ol{margin:8px 0 8px 22px;padding:0;}
+li{margin:6px 0;}
+code{background:#1a2447;padding:2px 7px;border-radius:6px;font-size:15px;}
+a{color:var(--cyan);}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;text-decoration:none;margin:10px 8px 0 0;}
+.tag{display:inline-block;background:#1a2447;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13.5px;color:var(--muted);margin:2px 4px 2px 0;}
+svg{display:block;margin:14px auto;max-width:100%;}
+.check{list-style:none;margin:8px 0 8px 0;padding:0;}
+.check li{margin:8px 0;padding-left:28px;position:relative;}
+.check li::before{content:"☐";position:absolute;left:0;top:0;color:var(--gold);font-size:18px;}
+blockquote{border-left:4px solid var(--cyan);margin:14px 0;padding:10px 16px;background:#0d1a30;font-style:italic;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="sub">Phase 2 — Đề tài Tiny Vietnamese LM &bull; Ngày 57 / 60 &bull; Nhóm ngày 54–60: viết báo cáo + chuẩn bị bảo vệ — <strong>không code mới, không train thêm</strong></p>
+
+<h1>Ngày 57 — Viết báo cáo: Thảo luận và Hạn chế</h1>
+<p class="sub">Advisor buổi sáng — đọc ~15 phút, nhiệm vụ viết nháp phần Thảo luận + Hạn chế vào buổi lab tối nay. Hôm qua (Day 56) đã viết xong Kết quả: bảng khóa, đường frontier bão hòa sau A, và ba đáp án RQ. Hôm nay là phần quyết định điểm số của báo cáo — phần mà hội đồng đọc để biết người viết <strong>có hiểu mình đã làm gì hay chỉ biết kể lại mình đã làm gì</strong>: <em>Thảo luận</em>. Mọi con số dưới đây lấy từ bảng đã khóa Ngày 53, không thêm, không bớt, không bịa.</p>
+
+<img class="hero" src="img/hero57.webp" alt="Mô hình nhỏ màu vàng trên cân thắng mô hình lớn, đường cong tăng rồi bão hòa phía sau, kính lúp soi vào điểm gập">
+<p class="cap">Kết quả kể chuyện gì đã xảy ra. Thảo luận trả lời vì sao nó xảy ra — và tới đâu thì dừng lại không dám nói.</p>
+
+<p>Một báo cáo có Kết quả tốt nhưng Thảo luận yếu giống như một thí nghiệm có số đẹp mà không ai biết số đó nghĩa là gì. Ngược lại, Thảo luận tốt cứu được cả một đề tài có kết quả khiêm tốn: nó cho thấy người viết hiểu cơ chế đằng sau con số, biết giới hạn của chính mình, và biết đặt kết quả của mình vào bức tranh lớn hơn. Với đề tài này, Thảo luận có đúng một nhiệm vụ trung tâm: <strong>giải thích vì sao A là điểm gập — và thừa nhận thành thật những gì bộ số này chưa chứng minh được</strong>.</p>
+
+<h2>🎯 Mục tiêu buổi học</h2>
+<ul>
+<li>Phân biệt được ranh giới Kết quả — Thảo luận: câu nào thuộc phần nào, và viết Thảo luận theo 4 tầng (trả lời RQ → giải thích cơ chế → đối chiếu tài liệu → ý nghĩa thực tiễn).</li>
+<li>Giải thích được cơ chế bão hòa bằng 3 lý do có bằng chứng đứng sau, không phải bằng cảm nhận.</li>
+<li>Liệt kê được đầy đủ hạn chế của đề tài theo bảng (hạn chế → ảnh hưởng → cách ghi trong báo cáo) và tránh được 3 bẫy hay gặp nhất ở Thảo luận.</li>
+</ul>
+
+<h2>1. Thảo luận viết gì — và không viết gì</h2>
+<p>Ranh giới đầu tiên phải thuộc lòng: <strong>Kết quả trình bày số, Thảo luận diễn giải số</strong>. Câu "C đạt 51% VMLU, A đạt 49%" thuộc Kết quả. Câu "2 điểm chênh lệch nằm trong khoảng tin cậy ±1 nên A và C hòa nhau về VMLU — và đó là bằng chứng đường cong đã bão hòa" thuộc Thảo luận. Hai lỗi ngược nhau đều bị trừ điểm: lặp lại bảng số trong Thảo luận (viết lại Kết quả lần hai), và đưa số mới toanh chưa từng xuất hiện ở Kết quả (số mới phải quay lại khóa ở Kết quả trước, không được "ra mắt" ở Thảo luận).</p>
+
+<table>
+<tr><th>Thuộc Kết quả (Day 56)</th><th>Thuộc Thảo luận (hôm nay)</th></tr>
+<tr><td>Bảng khóa, 2 biểu đồ, số đo + sai số</td><td>Vì sao đường cong bão hòa; cơ chế đằng sau số</td></tr>
+<tr><td>"C hơn A 2 điểm VMLU, 0,7 PPL"</td><td>"Chênh lệch đó có ý nghĩa gì, và không có ý nghĩa gì"</td></tr>
+<tr><td>"A: 14,6 điểm/kWh; C: 3,6 điểm/kWh"</td><td>"A là điểm gập năng lượng — quy tắc dừng train cho ngôn ngữ ít tài nguyên"</td></tr>
+<tr><td>Ba đáp án RQ, mỗi đáp án 1 đoạn</td><td>Đặt 3 đáp án vào bối cảnh tài liệu và thực tiễn</td></tr>
+</table>
+
+<p>Cấu trúc 4 tầng của phần Thảo luận, viết theo đúng thứ tự này:</p>
+
+<svg width="680" height="260" viewBox="0 0 680 260" role="img" aria-label="Sơ đồ 4 tầng của phần Thảo luận">
+<rect x="90" y="12" width="500" height="44" rx="10" fill="#16224a" stroke="#f5c542" stroke-width="2"/>
+<text x="340" y="40" fill="#f5c542" font-size="16" font-weight="bold" text-anchor="middle">Tầng 1 — Trả lời RQ: A là điểm gập</text>
+<line x1="340" y1="56" x2="340" y2="72" stroke="#22305a" stroke-width="2"/>
+<rect x="90" y="72" width="500" height="44" rx="10" fill="#16224a" stroke="#67e8f9" stroke-width="2"/>
+<text x="340" y="100" fill="#67e8f9" font-size="16" font-weight="bold" text-anchor="middle">Tầng 2 — Cơ chế: vì sao bão hòa (3 lý do)</text>
+<line x1="340" y1="116" x2="340" y2="132" stroke="#22305a" stroke-width="2"/>
+<rect x="90" y="132" width="500" height="44" rx="10" fill="#16224a" stroke="#4ade80" stroke-width="2"/>
+<text x="340" y="160" fill="#4ade80" font-size="16" font-weight="bold" text-anchor="middle">Tầng 3 — Đối chiếu tài liệu: Chinchilla, Muennighoff, Lee</text>
+<line x1="340" y1="176" x2="340" y2="192" stroke="#22305a" stroke-width="2"/>
+<rect x="90" y="192" width="500" height="44" rx="10" fill="#16224a" stroke="#f87171" stroke-width="2"/>
+<text x="340" y="220" fill="#f87171" font-size="16" font-weight="bold" text-anchor="middle">Tầng 4 — Ý nghĩa thực tiễn + Hạn chế (đi kèm nhau)</text>
+</svg>
+<p>Thứ tự này không được đảo: diễn giải cơ chế trước khi đối chiếu tài liệu thì thành kể chuyện không căn cứ; khoe ý nghĩa thực tiễn trước khi ghi hạn chế thì thành quảng cáo. Hạn chế đặt cuối Thảo luận, ngay trước Kết luận — không giấu ở phụ lục, không viết một dòng chung chung cho xong.</p>
+
+<h2>2. Vì sao đường cong bão hòa — 3 cơ chế có bằng chứng</h2>
+<p>Câu hỏi hội đồng chắc chắn sẽ hỏi: "Vì sao thêm 4,2 lần điện mà VMLU chỉ nhích 2 điểm?" Câu trả lời không được là "vì mô hình nhỏ" — mà là ba cơ chế cụ thể sau, mỗi cơ chế có dấu vết đo được trong chính các thí nghiệm E0–E5:</p>
+
+<p><strong>Cơ chế 1 — Dữ liệu lặp lại, không phải dữ liệu mới.</strong> Cả ba cấu hình train trên cùng một nguồn Wikipedia tiếng Việt đã khóa. C chạy 3 epoch (Day 45–53): epoch 2 và 3 là đọc lại cùng một câu. Muennighoff và cộng sự (2023) đã chỉ ra lặp lại dữ liệu cho lợi ích giảm dần sau ~4 epoch, và tới gần 0 khi dữ liệu đã thuộc lòng. Dấu vết trong đề tài: PPL của C chỉ cải thiện 0,7 so với A — mô hình thuộc dữ liệu train hơn chứ không hiểu tiếng Việt hơn. Đây là lý do mạnh nhất để viết vào Thảo luận, vì nó dẫn thẳng tới hướng phát triển Day 58: muốn điểm cao hơn thì cần dữ liệu mới (CulturaX-vi), không phải train lâu hơn.</p>
+
+<p><strong>Cơ chế 2 — Trần của bài đo, không phải trần của mô hình.</strong> VMLU tổng đo 10.880 câu kiến thức phổ thông — một bài đo có trần. Khi mô hình đã trả lời đúng gần hết các câu "dễ học" (ngữ pháp, kiến thức phổ biến), các câu còn lại là câu khó, mơ hồ hoặc cần suy luận nhiều bước — tăng tham số gấp 3,7 lần không giải quyết được loại câu đó. Dấu vết: VMLU toán của A chỉ 32% — thấp hẳn so với VMLU tổng 49%. Toán là phần cần suy luận, và nó cho thấy điểm yếu thật của mô hình nhỏ không nằm ở "biết ít chữ" mà ở "suy luận yếu". Tăng quy mô mà không đổi kiến trúc suy luận thì điểm toán không nhích — đúng như đã thấy ở B và C khi VMLU toán của chúng chưa đo cũng không dám kỳ vọng cao.</p>
+
+<p><strong>Cơ chế 3 — Tỉ lệ D/N đã tối ưu, phần dư nằm ở dữ liệu.</strong> Cả ba cấu hình đều giữ tỉ lệ token/tham số D/N = 20, đúng vùng tối ưu theo luật Chinchilla. Khi tỉ lệ đã tối ưu, tăng cả hai vế cùng lúc chỉ dời điểm làm việc dọc theo đường frontier — không phá được đường cong. Dấu vết: từ E0 lên A (+22 điểm VMLU, 3,36 kWh) và từ A lên C (+2 điểm, thêm 10,64 kWh) — cùng một tỉ lệ D/N, nhưng lợi ích biên rơi thẳng đứng. Kết luận cho Thảo luận: bài toán không còn là "train to hơn" mà là "train khôn hơn" — dữ liệu sạch hơn, tokenizer hợp hơn, hoặc mục tiêu train khác đi.</p>
+
+<div class="formula">Lợi ích biên: E0 → A: +22 điểm / 3,36 kWh &nbsp;•&nbsp; A → C: +2 điểm / 10,64 kWh<small>Cùng tỉ lệ D/N = 20 — đường cong bão hòa vì dữ liệu và bài đo chạm trần, không phải vì chưa train đủ.</small></div>
+
+<h2>3. Đối chiếu với tài liệu — dự đoán nào khớp, dự đoán nào lệch</h2>
+<p>Thảo luận thuyết phục khi đặt kết quả của mình cạnh dự đoán của tài liệu và nói thẳng chỗ nào khớp, chỗ nào lệch. Ba tài liệu đã đọc ở Day 37–44:</p>
+
+<table>
+<tr><th>Tài liệu / dự đoán</th><th>Quan sát trong đề tài</th><th>Kết luận</th></tr>
+<tr><td><strong>Chinchilla (2022):</strong> D/N ≈ 20 là tối ưu tính toán</td><td>Cả A, B, C đều D/N = 20; A đạt điểm gập đúng vùng này</td><td class="num">Khớp — luật mở rộng đúng cả ở quy mô 10M</td></tr>
+<tr><td><strong>Muennighoff và cộng sự (2023):</strong> lặp dữ liệu cho lợi ích giảm dần</td><td>C chạy 3 epoch, PPL chỉ hơn A 0,7 (ngưỡng nhiễu ±0,6)</td><td class="num">Khớp — epoch 3 gần như không sinh đáp án mới</td></tr>
+<tr><td><strong>Lee và cộng sự (2022):</strong> khử trùng lặp giúp dữ liệu sạch hơn</td><td>Chưa có thí nghiệm ablation khử trùng lặp riêng (nằm trong pipeline Day 45)</td><td class="num">Chưa kiểm chứng — ghi vào Hướng phát triển, không kết luận</td></tr>
+</table>
+<p>Hàng thứ ba là mẫu mực của sự trung thực: một dự đoán chưa có thí nghiệm đối chứng thì viết "chưa kiểm chứng", không viết như thể đã đúng. Hội đồng tin người viết ở chính những câu như vậy — vì ai cũng biết không một đề tài 60 ngày nào kiểm chứng được mọi thứ.</p>
+
+<h2>4. Hạn chế — viết trung thực, có bảng, có mức độ</h2>
+<p>Phần Hạn chế không phải là lời xin lỗi, mà là bản đồ độ tin cậy của báo cáo: độc giả đọc xong biết kết luận nào chắc, kết luận nào chỉ là gợi ý. Viết dưới dạng bảng — mỗi hạn chế đi kèm ảnh hưởng cụ thể và cách đã giảm nhẹ (hoặc cách ghi chú cho người làm tiếp):</p>
+
+<table>
+<tr><th>Hạn chế</th><th>Ảnh hưởng tới kết luận</th><th>Cách ghi trong báo cáo</th></tr>
+<tr><td>Chỉ 1 GPU RTX 4090, ngân sách ~24 kWh</td><td>Không kiểm chứng được quy mô lớn hơn 37M; đường frontier dừng ở C</td><td>Ghi rõ phạm vi: kết luận chỉ đúng tới 37M, không ngoại suy lên tỉ tham số</td></tr>
+<tr><td>Seed chính là 42; dao động seed chỉ đo ở E5 (±0,6 PPL)</td><td>Chênh lệch PPL 0,7 (A–C) vừa vượt ngưỡng nhiễu — kết luận "C hơn về PPL" là yếu</td><td>Ghi "C hơn về PPL" kèm chú thích "vừa vượt ngưỡng nhiễu seed", không ghi "vượt trội"</td></tr>
+<tr><td>VMLU toán của B và C chưa đo; J/token suy luận của B chưa đo</td><td>Không kết luận được gì về khả năng suy luận hay chi phí chạy của B/C</td><td>Ô trống ghi "chưa đo", không suy đoán thay số</td></tr>
+<tr><td>Chỉ train trên Wikipedia tiếng Việt</td><td>Kết quả có thể không khái quát sang văn bản đời thường, báo chí, hội thoại</td><td>Ghi rõ miền dữ liệu; đề xuất CulturaX-vi ở Hướng phát triển</td></tr>
+<tr><td>Không so sánh với mô hình có sẵn cùng quy mô</td><td>Chưa biết A đứng ở đâu so với các mô hình nhỏ công bố sẵn</td><td>Ghi là việc cần làm tiếp, không tự nhận "tốt nhất"</td></tr>
+<tr><td>Không có đánh giá con người về chất lượng văn bản sinh ra</td><td>VMLU và PPL là chỉ số tự động — chưa đo được văn bản có tự nhiên với người đọc không</td><td>Ghi rõ giới hạn của chỉ số tự động</td></tr>
+<tr><td>Năng lượng chỉ đo lúc train, chưa đo suy luận ở quy mô triển khai</td><td>14,6 điểm/kWh mới là nửa câu chuyện chi phí — nửa còn lại nằm ở lúc chạy thật</td><td>Ghi rõ phạm vi đo; 0,9 J/token của A mới là số suy luận duy nhất có được</td></tr>
+</table>
+<p>Một quy tắc vàng: <strong>hạn chế nào càng ảnh hưởng tới kết luận chính thì càng phải viết sớm và viết rõ</strong> — hàng 2 và 3 trong bảng trên liên quan trực tiếp tới câu "A là cấu hình cuối", nên phải xuất hiện trong Thảo luận, không được đẩy xuống phụ lục. Hạn chế viết càng cụ thể càng tốt: "chỉ 1 GPU" cụ thể hơn "tài nguyên hạn chế"; "VMLU toán của B/C chưa đo" cụ thể hơn "chưa đo đầy đủ".</p>
+
+<div class="card energy">
+<h2 style="margin-top:0;border:none;">⚡ Góc tiết kiệm năng lượng</h2>
+<p>Chính phần Thảo luận biến "tiết kiệm điện" từ một con số thành đóng góp của đề tài. Ở Kết quả, 14,6 điểm/kWh chỉ là một cột trong bảng. Ở Thảo luận, nó trở thành một quy tắc dừng: <em>khi đường frontier đã nằm ngang, train thêm là đốt điện không sinh đáp án mới</em>. Quy tắc này khái quát được ra ngoài đề tài: bất kỳ ai train mô hình nhỏ cho ngôn ngữ ít tài nguyên cũng có thể áp dụng — vẽ frontier, tìm điểm gập, dừng ở đó. Đó là lúc hội đồng thấy đề tài không chỉ "làm ra một mô hình nhỏ", mà "chỉ ra cách làm mô hình nhỏ mà không lãng phí". Nhưng ghi chú trung thực đi kèm: quy tắc dừng này mới kiểm chứng trên một GPU, một nguồn dữ liệu, một bài đo — muốn thành quy tắc chung thì cần nhiều thí nghiệm hơn, và câu đó phải nằm trong Hạn chế, không được giấu đi.</p>
+</div>
+
+<div class="card warn">
+<h3>⚠️ 3 bẫy hay gặp ở Thảo luận</h3>
+<ul>
+<li><strong>Viết lại Kết quả bằng lời khác:</strong> đoạn Thảo luận mở đầu bằng "Như đã thấy ở bảng 1, A đạt 49%..." rồi lặp lại toàn bộ bảng là đoạn thừa. Kiểm tra: xóa hết số khỏi đoạn Thảo luận, đoạn còn lại phải vẫn có ý — ý đó là diễn giải, không phải số.</li>
+<li><strong>Phóng đại: "chứng minh", "khẳng định", "tốt nhất":</strong> với 3 cấu hình, 1 GPU và 1 nguồn dữ liệu, từ đúng là "gợi ý", "phù hợp với", "ủng hộ giả thuyết". Viết "đề tài chứng minh A tối ưu" là câu hội đồng gạch đầu tiên — vì không có thí nghiệm nào trong đề tài chứng minh được tính tối ưu tuyệt đối.</li>
+<li><strong>Giấu hạn chế hoặc viết hạn chế chung chung:</strong> "nghiên cứu còn một số hạn chế về thời gian và tài nguyên" là câu không nói gì cả. Hạn chế phải gọi tên được: cái gì chưa đo, đo chưa đủ, hay ngoại suy quá xa — như bảng ở mục 4. Một báo cáo không có hạn chế cụ thể không phải là báo cáo hoàn hảo, mà là báo cáo chưa tự kiểm tra.</li>
+</ul>
+</div>
+
+<h2>5. Nhiệm vụ hôm nay</h2>
+<p>Buổi lab tối nay (account khác phụ trách) làm 2 việc, theo đúng thứ tự:</p>
+<ol>
+<li><strong>Viết nháp phần Thảo luận + Hạn chế theo 4 tầng</strong>, khoảng 900–1100 từ: (a) trả lời lại 3 RQ bằng một đoạn gắn với cơ chế bão hòa — không lặp bảng số; (b) 3 cơ chế giải thích, mỗi cơ chế một đoạn ngắn kèm dấu vết đo được; (c) bảng đối chiếu tài liệu 3 hàng và bảng hạn chế 7 hàng — hai bảng này là xương sống của phần; (d) một đoạn ý nghĩa thực tiễn, đóng bằng quy tắc dừng train ở điểm gập.</li>
+<li><strong>Rà soát 3 bẫy:</strong> gạch bỏ mọi câu viết lại Kết quả; thay mọi từ "chứng minh / tốt nhất / khẳng định" bằng "gợi ý / phù hợp với / ủng hộ"; kiểm tra mọi hạn chế trong bảng mục 4 đã xuất hiện trong bản nháp chưa — thiếu hàng nào thì bổ sung, không được lược.</li>
+</ol>
+<p>Trước khi viết, mở lại Kết quả Day 56 và Phương pháp Day 55 đặt cạnh màn hình — mọi con số nhắc tới trong Thảo luận phải khớp từng chữ số với hai phần đó (A 49%, PPL 7,8, 3,36 kWh, 14,6 điểm/kWh; C 51%, 14 kWh, 3,6; ngưỡng nhiễu VMLU ±1, PPL ±0,6). Số nào trong Thảo luận lệch với Kết quả, hội đồng sẽ hỏi đúng số đó. Thông số nào không tìm thấy thì để trống và ghi chú, không bịa.</p>
+
+<h2>📝 Tóm tắt</h2>
+<ul class="check">
+<li>Thảo luận = diễn giải số, không lặp số: 4 tầng — trả lời RQ → cơ chế → đối chiếu tài liệu → ý nghĩa + hạn chế.</li>
+<li>3 cơ chế bão hòa: dữ liệu lặp lại 3 epoch; trần của bài đo VMLU (toán A chỉ 32%); tỉ lệ D/N = 20 đã tối ưu nên phần dư nằm ở dữ liệu.</li>
+<li>Đối chiếu tài liệu: khớp Chinchilla và Muennighoff; Lee chưa kiểm chứng — ghi rõ, không kết luận.</li>
+<li>7 hạn chế, đứng đầu là: seed 42 + PPL chênh 0,7 vừa vượt ngưỡng nhiễu; VMLU toán B/C và J/token B chưa đo; chỉ Wikipedia tiếng Việt; chỉ đo điện lúc train.</li>
+<li>Nhiệm vụ tối nay: nháp Thảo luận + Hạn chế 900–1100 từ + 2 bảng, rà 3 bẫy (lặp kết quả, phóng đại, giấu hạn chế).</li>
+</ul>
+
+<p><a class="btn" href="Day57_quiz.html">📝 Làm quiz tự đánh giá →</a> <a class="btn" href="Day57_video.mp4">🎬 Xem video giới thiệu →</a></p>
+<p class="sub">Phase 2 — Tiny Vietnamese LM • Ngày 57/60 • Ngày mai (58): viết Kết luận và Hướng phát triển.</p>
+
+</div>
+</body>
+</html>
