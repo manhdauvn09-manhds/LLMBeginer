@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 58 — Viết báo cáo: Kết luận và Hướng phát triển</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.75;font-size:16.5px;}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:27px;line-height:1.3;margin:8px 0 6px;}
+h2{font-size:21px;color:var(--gold);margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px;}
+h3{font-size:18px;color:var(--cyan);margin:22px 0 6px;}
+p{margin:10px 0;}
+.sub{color:var(--muted);}
+.hero{width:100%;border-radius:14px;border:1px solid var(--line);margin:14px 0 6px;}
+.cap{color:var(--muted);font-size:14px;text-align:center;margin:0 0 14px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;}
+.card.energy{border-left:5px solid var(--gold);background:#1a1607;}
+.warn{border-left:5px solid var(--red);background:#2a1218;}
+.good{border-left:5px solid var(--green);background:#0f2233;}
+.formula{background:#0a1428;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;text-align:center;font-size:19px;overflow-x:auto;}
+.formula small{display:block;font-size:14px;color:var(--muted);margin-top:6px;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;}
+th{background:#16224a;color:var(--gold);}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;}
+ul,ol{margin:8px 0 8px 22px;padding:0;}
+li{margin:6px 0;}
+code{background:#1a2447;padding:2px 7px;border-radius:6px;font-size:15px;}
+a{color:var(--cyan);}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;text-decoration:none;margin:10px 8px 0 0;}
+.tag{display:inline-block;background:#1a2447;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13.5px;color:var(--muted);margin:2px 4px 2px 0;}
+svg{display:block;margin:14px auto;max-width:100%;}
+.check{list-style:none;margin:8px 0 8px 0;padding:0;}
+.check li{margin:8px 0;padding-left:28px;position:relative;}
+.check li::before{content:"☐";position:absolute;left:0;top:0;color:var(--gold);font-size:18px;}
+blockquote{border-left:4px solid var(--cyan);margin:14px 0;padding:10px 16px;background:#0d1a30;font-style:italic;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="sub">Phase 2 — Đề tài Tiny Vietnamese LM &bull; Ngày 58 / 60 &bull; Nhóm ngày 54–60: viết báo cáo + chuẩn bị bảo vệ — <strong>không code mới, không train thêm</strong></p>
+
+<h1>Ngày 58 — Viết báo cáo: Kết luận và Hướng phát triển</h1>
+<p class="sub">Advisor buổi sáng — đọc ~15 phút, nhiệm vụ viết nháp phần Kết luận + Hướng phát triển vào buổi lab tối nay. Hôm qua (Day 57) đã viết xong Thảo luận và Hạn chế: 3 cơ chế bão hòa, đối chiếu tài liệu, bảng 7 hạn chế. Hôm nay là phần cuối cùng của thân báo cáo — phần hội đồng đọc đầu tiên sau Abstract và nhớ lâu nhất sau khi gấp báo cáo lại: <em>Kết luận</em>. Mọi con số dưới đây lấy từ bảng đã khóa Ngày 53, không thêm, không bớt, không bịa.</p>
+
+<img class="hero" src="img/hero58.webp" alt="Mô hình nhỏ màu vàng cán đích trước mô hình lớn, đường cong bão hòa phía sau, cuốn báo cáo đóng lại với dấu kiểm vàng">
+<p class="cap">Kết luận không phải là tóm tắt lần hai. Kết luận là đáp án — viết xong, người đọc phải trả lời được: đề tài này chứng tỏ điều gì, và làm tiếp thế nào.</p>
+
+<p>Một báo cáo có Kết quả tốt, Thảo luận sâu, nhưng Kết luận nhạt thì giống như một cuộc đua về đích mà không ai biết ai thắng. Người đọc đã đi qua 4 phần — Abstract, Phương pháp, Kết quả, Thảo luận — và ở phần cuối họ chỉ cần một thứ: <strong>câu trả lời ngắn gọn cho 3 câu hỏi nghiên cứu, đóng gói thành một đóng góp duy nhất, kèm theo con đường đi tiếp</strong>. Với đề tài này, câu trả lời đó gói trong một câu: <strong>A là cấu hình cuối — 49% VMLU với chỉ 3,36 kWh — và quy tắc dừng train ở điểm gập là đóng góp thực tiễn của đề tài</strong>.</p>
+
+<h2>🎯 Mục tiêu buổi học</h2>
+<ul>
+<li>Viết được phần Kết luận theo 4 thành phần (đóng góp → đáp án 3 RQ → quy tắc thực tiễn → phạm vi), không đưa số mới, không đưa khẳng định mới.</li>
+<li>Trình bày được 6 hướng phát triển gắn trực tiếp với 7 hạn chế Day 57, xếp theo ma trận tác động / chi phí — rẻ làm trước, đắt làm sau.</li>
+<li>Lập được danh mục tài liệu tham khảo đúng chuẩn: mọi nguồn trích trong bài đều có mặt, mọi mục trong danh mục đều được trích.</li>
+</ul>
+
+<h2>1. Kết luận viết gì — 4 thành phần, đúng thứ tự</h2>
+<p>Kết luận của một báo cáo nghiên cứu ngắn (đề tài 60 ngày, 3 cấu hình, 1 GPU) chỉ cần 4 thành phần, viết theo đúng thứ tự này — đảo thứ tự là mất nhịp:</p>
+
+<svg width="680" height="300" viewBox="0 0 680 300" role="img" aria-label="Sơ đồ 4 thành phần của phần Kết luận">
+<rect x="90" y="12" width="500" height="48" rx="10" fill="#16224a" stroke="#f5c542" stroke-width="2"/>
+<text x="340" y="42" fill="#f5c542" font-size="16" font-weight="bold" text-anchor="middle">1 — Đóng góp: A là điểm gập năng lượng</text>
+<line x1="340" y1="60" x2="340" y2="78" stroke="#22305a" stroke-width="2"/>
+<rect x="90" y="78" width="500" height="48" rx="10" fill="#16224a" stroke="#67e8f9" stroke-width="2"/>
+<text x="340" y="108" fill="#67e8f9" font-size="16" font-weight="bold" text-anchor="middle">2 — Đáp án 3 RQ, mỗi đáp án 1–2 câu</text>
+<line x1="340" y1="126" x2="340" y2="144" stroke="#22305a" stroke-width="2"/>
+<rect x="90" y="144" width="500" height="48" rx="10" fill="#16224a" stroke="#4ade80" stroke-width="2"/>
+<text x="340" y="174" fill="#4ade80" font-size="16" font-weight="bold" text-anchor="middle">3 — Quy tắc thực tiễn: dừng train ở điểm gập</text>
+<line x1="340" y1="192" x2="340" y2="210" stroke="#22305a" stroke-width="2"/>
+<rect x="90" y="210" width="500" height="48" rx="10" fill="#16224a" stroke="#f87171" stroke-width="2"/>
+<text x="340" y="240" fill="#f87171" font-size="16" font-weight="bold" text-anchor="middle">4 — Phạm vi: kết luận đúng tới 37M, 1 GPU</text>
+<text x="340" y="284" fill="#93a0bd" font-size="14" text-anchor="middle">Không số mới — không khẳng định mới — không trích dẫn mới</text>
+</svg>
+
+<p><strong>Thành phần 1 — Đóng góp, một đoạn mở đầu.</strong> Trả lời câu hỏi: đề tài này đóng góp điều gì mà trước đó chưa có? Với đề tài này, đóng góp là một <em>điểm gập đo được</em>, không phải một mô hình mới: cấu hình A (10M tham số, 200M token, 1 epoch) đạt 49% VMLU với 3,36 kWh, trong khi cấu hình C (37M, 744M token, 3 epoch) chỉ hơn 2 điểm VMLU mà tốn gấp 4,2 lần điện. Đóng góp viết ở thì hiện tại, khẳng định, không vòng vo — đây là câu hội đồng sẽ trích lại khi nhận xét.</p>
+<p><strong>Thành phần 2 — Đáp án 3 RQ, mỗi đáp án 1–2 câu, không thêm số mới.</strong> Mỗi đáp án chỉ nhắc lại con số đã khóa ở Kết quả Day 56, không được "ra mắt" số mới ở đây. Xem mục 2 dưới đây — ba đáp án viết gọn trong ba câu.</p>
+<p><strong>Thành phần 3 — Quy tắc thực tiễn, một đoạn.</strong> Đây là phần biến kết quả thành thứ người khác dùng được: khi đường frontier đã nằm ngang, train thêm là đốt điện không sinh đáp án mới — với ngôn ngữ ít tài nguyên và ngân sách nhỏ, hãy dừng ở điểm gập và đầu tư vào dữ liệu thay vì tham số. Một quy tắc viết được thành một câu, dùng được ngay, là dấu hiệu của Kết luận tốt.</p>
+<p><strong>Thành phần 4 — Phạm vi, một đến hai câu cuối.</strong> Khép lại bằng ranh giới đã ghi ở Hạn chế Day 57: kết luận chỉ đúng trong phạm vi đã đo — tới 37M tham số, trên Wikipedia tiếng Việt, với 1 GPU RTX 4090 và ngân sách khoảng 24 kWh. Câu cuối không phải lời xin lỗi, mà là lời mời: phạm vi này chính là nơi Hướng phát triển bắt đầu.</p>
+
+<div class="card warn">
+<p style="margin-top:0;"><strong>⛔ 3 thứ cấm đưa vào Kết luận:</strong></p>
+<ul>
+<li><strong>Số mới:</strong> mọi con số trong Kết luận phải đã xuất hiện ở Kết quả. Một số mới ở đây là số chưa qua kiểm chứng của hội đồng — bị hỏi là không trả lời được.</li>
+<li><strong>Khẳng định mới:</strong> không được kết luận điều mà Thảo luận chưa diễn giải. Ví dụ: không viết "khử trùng lặp chắc chắn cải thiện VMLU" khi Day 57 đã ghi Lee là <em>chưa kiểm chứng</em> — câu đó thuộc Hướng phát triển, không thuộc Kết luận.</li>
+<li><strong>Trích dẫn mới:</strong> không đưa tài liệu chưa từng xuất hiện trong thân bài vào Kết luận. Nguồn mới chỉ được xuất hiện ở Hướng phát triển khi nó là cơ sở của một hướng đi tiếp.</li>
+</ul>
+</div>
+
+<h2>2. Ba đáp án RQ — viết gọn trong ba câu</h2>
+<p>Ba câu hỏi nghiên cứu đã chốt từ Day 37–38. Mỗi đáp án viết thành một câu duy nhất, dùng đúng số đã khóa:</p>
+
+<div class="formula">Hiệu quả năng lượng = ΔVMLU ÷ Δđiện năng (kWh)<br><small>A: 22 điểm ÷ 3,36 kWh ≈ 6,5 điểm/kWh (so với E0) &nbsp;•&nbsp; C so với A: 2 điểm ÷ 10,64 kWh ≈ 0,19 điểm/kWh</small></div>
+
+<table>
+<tr><th>Câu hỏi nghiên cứu</th><th>Đáp án (1 câu)</th><th>Số khóa</th></tr>
+<tr><td><strong>RQ1:</strong> Luật mở rộng Chinchilla có đúng ở quy mô nhỏ (10–37M) cho tiếng Việt không?</td><td>Đúng: cả ba cấu hình giữ tỉ lệ D/N = 20 và điểm gập xuất hiện đúng vùng tối ưu — A đạt 49% VMLU, C chỉ hơn 2 điểm dù gấp 3,7 lần tham số.</td><td class="num">D/N = 20; A 49%, C 51%</td></tr>
+<tr><td><strong>RQ2:</strong> Dữ liệu sạch và lặp lại có giới hạn ảnh hưởng thế nào tới chất lượng?</td><td>Lặp lại cho lợi ích giảm dần: C chạy 3 epoch trên cùng dữ liệu, PPL chỉ hơn A 0,7 — vừa vượt ngưỡng nhiễu ±0,6 — phù hợp với dự đoán của Muennighoff và cộng sự.</td><td class="num">PPL A 7,8; C 7,1; ngưỡng ±0,6</td></tr>
+<tr><td><strong>RQ3:</strong> Cấu hình nào hiệu quả năng lượng nhất cho ngôn ngữ ít tài nguyên?</td><td>A: 14,6 điểm VMLU trên mỗi kWh, gấp khoảng 4 lần C (3,6 điểm/kWh) — A là cấu hình cuối, C hơn 2 điểm VMLU mà tốn gấp 4,2 lần điện.</td><td class="num">A 3,36 kWh; C 14 kWh</td></tr>
+</table>
+
+<p>Ba đáp án này phải khớp từng chữ số với Kết quả Day 56 và Thảo luận Day 57. Một mẹo kiểm tra nhanh trước khi nộp: <strong>đọc ba câu đáp án, rồi đối chiếu ngược lên bảng khóa</strong> — số nào trong đáp án không có trong bảng thì hoặc là số mới (bỏ đi), hoặc là số nhớ nhầm (sửa lại).</p>
+
+<h2>3. Hướng phát triển — 6 hướng, xếp theo tác động / chi phí</h2>
+<p>Hướng phát triển tốt không phải là danh sách ước muốn — mỗi hướng phải gắn với một hạn chế cụ thể đã ghi ở Day 57, và phải nói được <em>làm thế nào</em>, không chỉ <em>làm gì</em>. Sáu hướng dưới đây xếp theo ma trận tác động / chi phí: <strong>rẻ và tác động cao làm trước, đắt và tác động chưa rõ làm sau</strong>.</p>
+
+<svg width="680" height="330" viewBox="0 0 680 330" role="img" aria-label="Ma trận ưu tiên hướng phát triển: tác động cao chi phí thấp làm trước">
+<rect x="40" y="20" width="600" height="270" fill="#0d1a30" stroke="#22305a" stroke-width="2" rx="10"/>
+<line x1="340" y1="20" x2="340" y2="290" stroke="#22305a" stroke-width="1" stroke-dasharray="5,5"/>
+<line x1="40" y1="155" x2="640" y2="155" stroke="#22305a" stroke-width="1" stroke-dasharray="5,5"/>
+<text x="340" y="312" fill="#93a0bd" font-size="14" text-anchor="middle">Chi phí (điện + thời gian) →</text>
+<text x="28" y="160" fill="#93a0bd" font-size="14" text-anchor="middle" transform="rotate(-90 28 160)">Tác động →</text>
+<text x="190" y="48" fill="#4ade80" font-size="14" font-weight="bold" text-anchor="middle">LÀM TRƯỚC</text>
+<text x="490" y="48" fill="#f5c542" font-size="14" font-weight="bold" text-anchor="middle">CÂN NHẮC</text>
+<text x="190" y="278" fill="#93a0bd" font-size="14" text-anchor="middle">ĐỂ SAU</text>
+<circle cx="130" cy="90" r="26" fill="#4ade80" opacity="0.9"/><text x="130" y="96" fill="#0a0f1e" font-size="15" font-weight="bold" text-anchor="middle">1</text>
+<circle cx="220" cy="120" r="26" fill="#4ade80" opacity="0.9"/><text x="220" y="126" fill="#0a0f1e" font-size="15" font-weight="bold" text-anchor="middle">2</text>
+<circle cx="420" cy="100" r="26" fill="#f5c542" opacity="0.9"/><text x="420" y="106" fill="#0a0f1e" font-size="15" font-weight="bold" text-anchor="middle">3</text>
+<circle cx="500" cy="140" r="26" fill="#f5c542" opacity="0.9"/><text x="500" y="146" fill="#0a0f1e" font-size="15" font-weight="bold" text-anchor="middle">4</text>
+<circle cx="150" cy="220" r="26" fill="#67e8f9" opacity="0.9"/><text x="150" y="226" fill="#0a0f1e" font-size="15" font-weight="bold" text-anchor="middle">5</text>
+<circle cx="520" cy="230" r="26" fill="#f87171" opacity="0.9"/><text x="520" y="236" fill="#0a0f1e" font-size="15" font-weight="bold" text-anchor="middle">6</text>
+</svg>
+
+<table>
+<tr><th>#</th><th>Hướng phát triển</th><th>Gắn với hạn chế Day 57</th><th>Làm thế nào (1 dòng)</th></tr>
+<tr><td class="num">1</td><td><strong>Ablation khử trùng lặp</strong> — kiểm chứng Lee và cộng sự (2022)</td><td>Chưa có thí nghiệm ablation khử trùng lặp riêng</td><td>Train A hai lần: có/không khử trùng lặp, giữ mọi thứ khác bằng nhau, so PPL + VMLU</td></tr>
+<tr><td class="num">2</td><td><strong>Tokenizer BPE 8k so với 16k</strong> trên cùng dữ liệu</td><td>Tokenizer chưa được ablation; phần dư có thể nằm ở dữ liệu/tokenizer</td><td>Giữ cấu hình A, đổi vocab 8k ↔ 16k, đo PPL + tỉ lệ token/từ</td></tr>
+<tr><td class="num">3</td><td><strong>Đo năng lượng suy luận (J/token)</strong> cho cả ba cấu hình</td><td>Chỉ đo điện lúc train; J/token của B chưa đo</td><td>Chạy suy luận chuẩn 1.000 câu, đo watt trung bình × thời gian ÷ số token</td></tr>
+<tr><td class="num">4</td><td><strong>Đánh giá con người</strong> trên văn bản sinh ra</td><td>Chỉ có chỉ số tự động VMLU + PPL</td><td>20 đoạn sinh mẫu, 3 người chấm trôi chảy + đúng ngữ pháp, đối chiếu với PPL</td></tr>
+<tr><td class="num">5</td><td><strong>Thêm nguồn dữ liệu</strong> ngoài Wikipedia (CulturaX-vi)</td><td>Chỉ train trên Wikipedia tiếng Việt</td><td>Trộn 20% văn bản đời thường, train lại A, xem VMLU toán có nhích không</td></tr>
+<tr><td class="num">6</td><td><strong>Mở rộng quy mô</strong> vượt 37M, kiểm chứng đường frontier</td><td>Frontier dừng ở C; 1 GPU, ngân sách ~24 kWh</td><td>Cần ngân sách lớn hơn — chỉ làm khi có thêm GPU/điện, không phải bước tiếp theo</td></tr>
+</table>
+
+<p><strong>Vì sao hướng 1 và 2 làm trước?</strong> Cả hai đều rẻ (chạy lại cấu hình A, không cần mô hình lớn hơn), và cả hai trả lời đúng câu hỏi mà Thảo luận đã mở ra nhưng chưa đóng lại: phần dư nằm ở dữ liệu hay ở tokenizer? Nếu ablation khử trùng lặp cho thấy VMLU nhích rõ mà không tốn thêm điện, đó là đóng góp tiếp theo — rẻ hơn nhiều so với việc train mô hình lớn hơn. Ngược lại, hướng 6 (mở rộng quy mô) là đắt nhất và tác động chưa rõ: nếu đường cong đã bão hòa, train to hơn chỉ lặp lại bài học của C với giá cao hơn.</p>
+
+<h2>4. Tài liệu tham khảo — 2 quy tắc vàng</h2>
+<p>Danh mục tài liệu tham khảo không phải là phần "cho có" ở cuối báo cáo — hội đồng kiểm tra nó để biết người viết có đọc thật tài liệu mình trích hay không. Hai quy tắc vàng:</p>
+<p><strong>Quy tắc 1 — Khớp hai chiều.</strong> Mọi nguồn trích trong thân bài đều phải có mặt trong danh mục, và mọi mục trong danh mục đều phải được trích ít nhất một lần trong thân bài. Một mục "mồ côi" trong danh mục (không ai trích) hoặc một trích dẫn "vô danh" trong bài (không có trong danh mục) đều là lỗi trình bày — hội đồng đọc là thấy ngay.</p>
+<p><strong>Quy tắc 2 — Đủ thông tin để tìm lại.</strong> Mỗi mục ghi đủ: tác giả, năm, tên bài, nơi xuất bản. Với đề tài này, 4 nguồn lõi đã trích trong thân bài là:</p>
+
+<table>
+<tr><th>Nguồn</th><th>Dùng ở phần nào</th><th>Vai trò</th></tr>
+<tr><td>Hoffmann và cộng sự (2022) — Chinchilla, luật mở rộng</td><td>Phương pháp, Thảo luận, Kết luận RQ1</td><td>Căn cứ chọn tỉ lệ D/N = 20</td></tr>
+<tr><td>Muennighoff và cộng sự (2023) — lặp lại dữ liệu có giới hạn</td><td>Phương pháp, Thảo luận, Kết luận RQ2</td><td>Giải thích lợi ích giảm dần của epoch 2–3</td></tr>
+<tr><td>Lee và cộng sự (2022) — khử trùng lặp dữ liệu</td><td>Thảo luận (chưa kiểm chứng), Hướng phát triển 1</td><td>Hướng đi tiếp theo, không phải kết luận</td></tr>
+<tr><td>VMLU — bộ đo kiến thức tiếng Việt</td><td>Kết quả, Thảo luận, Kết luận RQ1/RQ3</td><td>Thước đo chính: A 49%, C 51%, toán A 32%</td></tr>
+</table>
+
+<p>Định dạng trích dẫn giữ nhất quán một kiểu từ đầu tới cuối (tác giả + năm trong bài, danh mục đầy đủ cuối bài). Trước khi nộp, rà một lượt: mở danh mục, đếm số mục, rồi tìm từng mục trong thân bài — mục nào không tìm thấy thì hoặc trích thêm một câu, hoặc bỏ khỏi danh mục.</p>
+
+<div class="card energy">
+<h2 style="margin-top:0;border:none;">⚡ Góc tiết kiệm năng lượng</h2>
+<p>Chính phần Kết luận biến tiết kiệm điện từ một con số thành <em>đóng góp</em> của đề tài: A đạt 49% VMLU với 3,36 kWh, C hơn 2 điểm mà tốn gấp 4,2 lần điện — con số này không chỉ nói "A rẻ hơn", mà nói "với ngân sách điện giới hạn, train to hơn là lựa chọn sai". Quy tắc dừng train ở điểm gập là thứ người làm tiếp theo dùng được ngay, không cần đọc lại toàn bộ báo cáo. Và Hướng phát triển cũng tuân cùng một logic: ablation khử trùng lặp và tokenizer 8k/16k đều là những thí nghiệm <em>rẻ</em> — chạy lại cấu hình A thay vì train mô hình lớn hơn. Tiết kiệm năng lượng, tới cuối báo cáo, không còn là một mục riêng — nó là tiêu chí chọn hướng đi tiếp theo.</p>
+</div>
+
+<h2>5. Nhiệm vụ hôm nay</h2>
+<p>Buổi lab tối nay (account khác phụ trách) làm 2 việc, theo đúng thứ tự:</p>
+<ol>
+<li><strong>Viết nháp phần Kết luận + Hướng phát triển</strong>, khoảng 700–1000 từ: (a) Kết luận 400–600 từ theo đúng 4 thành phần mục 1, ba đáp án RQ mỗi đáp án 1 câu dùng số đã khóa; (b) Hướng phát triển 300–400 từ: bảng 6 hướng theo ma trận mục 3, mỗi hướng 1–2 câu nêu cách làm; (c) danh mục tài liệu tham khảo: ít nhất 4 nguồn lõi trong bảng mục 4, kiểm tra khớp hai chiều.</li>
+<li><strong>Rà soát 3 lỗi cấm:</strong> gạch bỏ mọi con số chưa xuất hiện ở Kết quả; thay mọi khẳng định về Lee ("khử trùng lặp cải thiện...") thành câu hướng phát triển ("cần kiểm chứng..."); kiểm tra mọi mục trong danh mục đều được trích trong thân bài.</li>
+</ol>
+<p>Trước khi viết, mở lại Kết quả Day 56 và Thảo luận Day 57 đặt cạnh màn hình — mọi con số nhắc tới trong Kết luận phải khớp từng chữ số với hai phần đó (A 49%, PPL 7,8, 3,36 kWh, 14,6 điểm/kWh; C 51%, PPL 7,1, 14 kWh, 3,6; ngưỡng nhiễu VMLU ±1, PPL ±0,6; D/N = 20). Số nào trong Kết luận lệch với Kết quả, hội đồng sẽ hỏi đúng số đó.</p>
+
+<h2>📝 Tóm tắt</h2>
+<ul class="check">
+<li>Kết luận = 4 thành phần: đóng góp (A là điểm gập) → đáp án 3 RQ → quy tắc dừng train → phạm vi (đúng tới 37M, 1 GPU).</li>
+<li>Ba đáp án RQ gọn trong ba câu: RQ1 Chinchilla đúng ở quy mô nhỏ; RQ2 lặp dữ liệu lợi ích giảm dần (PPL C hơn A 0,7); RQ3 A hiệu quả nhất — 14,6 điểm/kWh, gấp ~4 lần C.</li>
+<li>Hướng phát triển: 6 hướng gắn với 7 hạn chế — làm trước ablation khử trùng lặp + tokenizer 8k/16k (rẻ, tác động cao); mở rộng quy mô để sau cùng (đắt, tác động chưa rõ).</li>
+<li>Tài liệu tham khảo: khớp hai chiều — mọi nguồn trích đều có trong danh mục, mọi mục đều được trích; 4 nguồn lõi: Chinchilla, Muennighoff, Lee, VMLU.</li>
+<li>Nhiệm vụ tối nay: nháp Kết luận + Hướng phát triển 700–1000 từ + danh mục 4 nguồn, rà 3 lỗi cấm (số mới, khẳng định mới, trích dẫn mồ côi).</li>
+</ul>
+
+<p><a class="btn" href="Day58_quiz.html">📝 Làm quiz tự đánh giá →</a> <a class="btn" href="Day58_video.mp4">🎬 Xem video giới thiệu →</a></p>
+<p class="sub">Phase 2 — Tiny Vietnamese LM • Ngày 58/60 • Ngày mai (59): chuẩn bị bảo vệ — slide và câu hỏi phản biện.</p>
+
+</div>
+</body>
+</html>
