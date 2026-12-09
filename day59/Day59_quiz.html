@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 59 Quiz — Chuẩn bị bảo vệ: Slide và Câu hỏi phản biện</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.7;font-size:16.5px;}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:26px;line-height:1.3;margin:6px 0 8px;}
+.sub{color:var(--muted);}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;}
+.q h3{margin:0 0 10px;font-size:17px;color:var(--gold);}
+label{display:block;padding:8px 10px;border-radius:8px;cursor:pointer;margin:4px 0;}
+label:hover{background:#1a2447;}
+input{margin-right:8px;}
+.expl{display:none;margin-top:10px;padding:10px 14px;border-left:4px solid var(--green);background:#0f2233;border-radius:0 10px 10px 0;font-size:15.5px;}
+.expl.wrong{border-left-color:var(--red);background:#2a1218;}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;border:none;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+.btn2{display:inline-block;background:#1a2447;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+#result{font-size:18px;font-weight:700;margin:16px 0 6px;}
+#copyBox{width:100%;background:#0a1428;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;}
+.note{color:var(--muted);font-size:14.5px;margin-top:14px;}
+a{color:var(--cyan);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📝 Day 59 Quiz — Chuẩn bị bảo vệ: Slide và Câu hỏi phản biện</h1>
+<p class="sub">5 câu trắc nghiệm • Chọn đáp án rồi bấm "Nộp bài" để chấm điểm ngay trong file. File HTML này không tự gửi kết quả về được — làm xong bấm "Copy kết quả" rồi paste vào chat để trợ lý ghi điểm.</p>
+
+<div class="q" id="q1">
+<h3>Câu 1. Dàn slide bảo vệ 15 phút của đề tài này gồm bao nhiêu slide, và slide nào quan trọng nhất?</h3>
+<label><input type="radio" name="q1" value="A"> A. 20 slide — càng nhiều slide càng chứng tỏ làm nhiều; slide quan trọng nhất là slide tiêu đề vì hội đồng nhìn nó đầu tiên</label>
+<label><input type="radio" name="q1" value="B"> B. 10 slide chia 3 chặng (mở đầu 3 phút — bằng chứng 8 phút — kết thúc 4 phút); slide 6 quan trọng nhất — đường frontier bão hòa với điểm gập A, nơi train thêm bắt đầu đốt điện không sinh đáp án mới</label>
+<label><input type="radio" name="q1" value="C"> C. 5 slide — ít slide cho đỡ mệt; slide quan trọng nhất là slide cảm ơn cuối cùng vì để lại ấn tượng tốt</label>
+<label><input type="radio" name="q1" value="D"> D. Không cần dàn cố định — tới đâu nói tới đó, slide chỉ để trang trí phía sau</label>
+<div class="expl" id="e1"><b>Đúng: B.</b> 10 slide, 3 chặng 3–8–4 phút, mỗi slide 1 ý + 1 con số khóa; slide 6 là slide hội đồng nhớ nhất — đường frontier nằm ngang, điểm A đúng chỗ gập. A sai: 20 slide trong 15 phút là đọc lướt, không kịp chứng minh gì. C sai: 5 slide không đủ chỗ cho bằng chứng (bảng A/B/C, frontier, PPL). D sai: không dàn = lạc đề giữa chừng.</div>
+</div>
+
+<div class="q" id="q2">
+<h3>Câu 2. Hội đồng hỏi: "PPL của C chỉ hơn A 0,7 — có ý nghĩa không, hay chỉ là nhiễu?" Đáp án đúng là gì?</h3>
+<label><input type="radio" name="q2" value="A"> A. "Chắc chắn có ý nghĩa — C tốt hơn A rõ rệt, cứ tin con số này" — khẳng định mạnh cho hội đồng yên tâm</label>
+<label><input type="radio" name="q2" value="B"> B. "Vừa vượt ngưỡng nhiễu ±0,6 nên có ý nghĩa, nhưng sát ngưỡng — vì vậy Kết luận chỉ nói 'lợi ích giảm dần', không nói 'C tốt hơn hẳn'" — trả lời bằng số khóa, kèm giới hạn đúng tầm bằng chứng</label>
+<label><input type="radio" name="q2" value="C"> C. "0,7 là nhiễu, bỏ qua đi — PPL không quan trọng, chỉ VMLU mới đáng nói" — né câu hỏi bằng cách hạ thấp chỉ số</label>
+<label><input type="radio" name="q2" value="D"> D. "Chưa đo kỹ, để lần sau đo lại" — thành thật nhưng không đưa ra được gì để hội đồng bám vào</label>
+<div class="expl" id="e2"><b>Đúng: B.</b> 0,7 vừa vượt ngưỡng nhiễu ±0,6 (Day 56) nên có ý nghĩa thống kê, nhưng sát ngưỡng nên Kết luận nói đúng tầm: "lợi ích giảm dần". A sai: phóng đại — 0,7 sát ngưỡng không cho phép nói "tốt hơn rõ rệt". C sai: PPL là chỉ số chính của đề tài, không thể bỏ qua. D sai: đã đo rồi, có số rồi — trả lời bằng số, không né.</div>
+</div>
+
+<div class="q" id="q3">
+<h3>Câu 3. Hội đồng hỏi: "Tại sao không train mô hình lớn hơn 37M?" Đáp án nào đúng với số liệu đề tài?</h3>
+<label><input type="radio" name="q3" value="A"> A. "Vì hết tiền mua GPU" — trả lời thật lòng, ngắn gọn, không cần số liệu</label>
+<label><input type="radio" name="q3" value="B"> B. "Đường frontier đã nằm ngang ở C: từ A sang C thêm 10,64 kWh chỉ thêm 2 điểm VMLU (0,19 điểm/kWh, so với 6,5 điểm/kWh ở đoạn đầu) — train to hơn trong phạm vi này là đốt điện không sinh đáp án mới; kiểm chứng trên 100M là hướng 6, cần thêm ngân sách" — số khóa trước, giới hạn sau</label>
+<label><input type="radio" name="q3" value="C"> C. "Vì mô hình lớn chắc chắn tệ hơn mô hình nhỏ — càng to càng dở" — khẳng định ngược lại để gây ấn tượng</label>
+<label><input type="radio" name="q3" value="D"> D. "Vì Chinchilla cấm train quá 37M" — viện dẫn luật mở rộng như một giới hạn cứng</label>
+<div class="expl" id="e3"><b>Đúng: B.</b> Đáp án có 2 phần đúng mẫu: số khóa (10,64 kWh → 2 điểm; 0,19 vs 6,5 điểm/kWh) rồi giới hạn (chưa kiểm chứng trên 100M, hướng 6). A sai: "hết tiền" không phải lý do khoa học — lý do là đường cong bão hòa. C sai: không có số nào chứng minh "càng to càng dở" — C vẫn hơn A 2 điểm, chỉ là đắt. D sai: Chinchilla không cấm gì cả — nó dự đoán tỉ lệ tối ưu, và RQ1 đã kiểm chứng tỉ lệ đó đúng ở quy mô nhỏ.</div>
+</div>
+
+<div class="q" id="q4">
+<h3>Câu 4. Về danh mục tài liệu tham khảo, trước khi nộp cần kiểm tra điều gì, và phụ lục bắt buộc có những gì?</h3>
+<label><input type="radio" name="q4" value="A"> A. Danh mục càng dài càng tốt — cứ liệt kê mọi tài liệu từng đọc; phụ lục thì thêm ảnh minh họa cho đẹp là đủ</label>
+<label><input type="radio" name="q4" value="B"> B. Kiểm tra khớp hai chiều: 4 nguồn lõi (Chinchilla, Muennighoff, Lee, VMLU) đều được trích trong thân bài, không mục mồ côi; phụ lục đủ 3 mục — bảng E0–E5 đầy đủ, log train + phương pháp đo điện, link repo code</label>
+<label><input type="radio" name="q4" value="C"> C. Chỉ cần kiểm tra chính tả trong danh mục; phụ lục không quan trọng vì hội đồng ít khi mở</label>
+<label><input type="radio" name="q4" value="D"> D. Bỏ Lee khỏi danh mục vì Lee "chưa kiểm chứng" — nguồn chưa kiểm chứng thì không được trích</label>
+<div class="expl" id="e4"><b>Đúng: B.</b> Khớp hai chiều (trích trong bài ↔ có trong danh mục) + phụ lục 3 mục bắt buộc để hội đồng kiểm tra lại số liệu và chạy lại code. A sai: mục mồ côi không được trích là lỗi trình bày; phụ lục không phải chỗ trang trí. C sai: hội đồng mở phụ lục đúng lúc nghi ngờ một con số — đó là lúc cần nó nhất. D sai: Lee được trích ở Thảo luận + Hướng phát triển với vai trò rõ ràng (hướng kiểm chứng tiếp theo) — bỏ khỏi danh mục sẽ tạo trích dẫn "vô danh".</div>
+</div>
+
+<div class="q" id="q5">
+<h3>Câu 5. Khi hội đồng hỏi một câu bạn chưa có đáp án (ví dụ: "sao không ablation khử trùng lặp ngay từ đầu?"), cách trả lời nào được đánh giá cao nhất?</h3>
+<label><input type="radio" name="q5" value="A"> A. Bịa một con số nghe hợp lý rồi trả lời trôi chảy — hội đồng không kiểm tra được ngay đâu</label>
+<label><input type="radio" name="q5" value="B"> B. Nói "chưa đo trong đề tài này, nhưng hướng kiểm chứng là..." rồi chỉ đúng hướng phát triển tương ứng — ví dụ: ngân sách 24 kWh chỉ đủ cho ma trận chính E0–E5, ablation khử trùng lặp là hướng 1, chạy lại A, không cần mô hình lớn hơn</label>
+<label><input type="radio" name="q5" value="C"> C. Im lặng rồi chuyển chủ đề sang slide khác — tránh câu khó là cách an toàn nhất</label>
+<label><input type="radio" name="q5" value="D"> D. Đổ lỗi cho thiếu GPU, thiếu thời gian, thiếu dữ liệu — hội đồng sẽ thông cảm vì ai cũng thiếu</label>
+<div class="expl" id="e5"><b>Đúng: B.</b> Mẫu trả lời câu khó: thừa nhận "chưa đo" + chỉ hướng kiểm chứng cụ thể (hướng 1, chạy lại A). Hội đồng đánh giá cao sự thành thật kèm phương án hơn một con số bịa ra rồi bị hỏi xoáy thêm ba câu nữa. A sai: bịa số là lỗi nghiêm trọng nhất trong bảo vệ — bị phát hiện là mất toàn bộ độ tin cậy. C sai: né tránh làm hội đồng nghi ngờ cả những phần đã trả lời tốt. D sai: đổ lỗi không phải đáp án khoa học — ngân sách 24 kWh là lựa chọn thiết kế (chạy rẻ trước đắt sau), không phải cái cớ.</div>
+</div>
+
+<button class="btn" onclick="grade()">Nộp bài</button>
+<button class="btn2" onclick="copyResult()">Copy kết quả</button>
+<div id="result"></div>
+<input id="copyBox" readonly value="Chưa có kết quả — hãy bấm Nộp bài trước.">
+<p class="note">💡 File HTML này không tự gửi kết quả về được. Sau khi bấm "Copy kết quả", paste chuỗi "Day59 Quiz: 1A 2B … — s/5" vào chat để trợ lý ghi điểm. Điểm dưới 70% (dưới 4/5) — xem lại phần tương ứng trong bài học rồi làm lại nhé.</p>
+<p><a href="Day59_lesson.html">← Quay lại bài học Ngày 59</a></p>
+
+<script>
+const answers = {q1:"B", q2:"B", q3:"B", q4:"B", q5:"B"};
+let resultStr = "";
+function grade(){
+  let score = 0; const letters = [];
+  for(let i=1;i<=5;i++){
+    const sel = document.querySelector('input[name="q'+i+'"]:checked');
+    const expl = document.getElementById('e'+i);
+    const letter = sel ? sel.value : "?";
+    letters.push(letter);
+    if(sel && sel.value === answers["q"+i]){ score++; expl.classList.remove("wrong"); }
+    else if(sel){ expl.classList.add("wrong"); }
+    expl.style.display = "block";
+  }
+  resultStr = "Day59 Quiz: " + letters.map((l,i)=>(i+1)+l).join(" ") + " — " + score + "/5";
+  document.getElementById("result").textContent = "🎯 Bạn được " + score + "/5 câu đúng." + (score<4 ? " Dưới 70% — xem lại phần tương ứng trong bài học rồi làm lại nhé." : " Đạt! Sẵn sàng sang Day 60 — tổng duyệt toàn bộ + tập bảo vệ thử, rồi nộp báo cáo.");
+  document.getElementById("copyBox").value = resultStr;
+}
+function copyResult(){
+  const box = document.getElementById("copyBox");
+  if(!resultStr){ alert("Bạn chưa nộp bài — hãy chọn đáp án và bấm Nộp bài trước."); return; }
+  box.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(resultStr); }
+  else { document.execCommand("copy"); }
+  alert("Đã copy: " + resultStr);
+}
+</script>
+</div>
+</body>
+</html>

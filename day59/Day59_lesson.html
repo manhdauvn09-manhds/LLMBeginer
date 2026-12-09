@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 59 — Chuẩn bị bảo vệ: Slide và Câu hỏi phản biện</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.75;font-size:16.5px;}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:27px;line-height:1.3;margin:8px 0 6px;}
+h2{font-size:21px;color:var(--gold);margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px;}
+h3{font-size:18px;color:var(--cyan);margin:22px 0 6px;}
+p{margin:10px 0;}
+.sub{color:var(--muted);}
+.hero{width:100%;border-radius:14px;border:1px solid var(--line);margin:14px 0 6px;}
+.cap{color:var(--muted);font-size:14px;text-align:center;margin:0 0 14px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;}
+.card.energy{border-left:5px solid var(--gold);background:#1a1607;}
+.warn{border-left:5px solid var(--red);background:#2a1218;}
+.good{border-left:5px solid var(--green);background:#0f2233;}
+.formula{background:#0a1428;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;text-align:center;font-size:19px;overflow-x:auto;}
+.formula small{display:block;font-size:14px;color:var(--muted);margin-top:6px;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;}
+th{background:#16224a;color:var(--gold);}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;}
+ul,ol{margin:8px 0 8px 22px;padding:0;}
+li{margin:6px 0;}
+code{background:#1a2447;padding:2px 7px;border-radius:6px;font-size:15px;}
+a{color:var(--cyan);}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;text-decoration:none;margin:10px 8px 0 0;}
+.tag{display:inline-block;background:#1a2447;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13.5px;color:var(--muted);margin:2px 4px 2px 0;}
+svg{display:block;margin:14px auto;max-width:100%;}
+.check{list-style:none;margin:8px 0 8px 0;padding:0;}
+.check li{margin:8px 0;padding-left:28px;position:relative;}
+.check li::before{content:"☐";position:absolute;left:0;top:0;color:var(--gold);font-size:18px;}
+blockquote{border-left:4px solid var(--cyan);margin:14px 0;padding:10px 16px;background:#0d1a30;font-style:italic;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="sub">Phase 2 — Đề tài Tiny Vietnamese LM &bull; Ngày 59 / 60 &bull; Nhóm ngày 54–60: viết báo cáo + chuẩn bị bảo vệ — <strong>không code mới, không train thêm</strong></p>
+
+<h1>Ngày 59 — Chuẩn bị bảo vệ: Slide và Câu hỏi phản biện</h1>
+<p class="sub">Advisor buổi sáng — đọc ~15 phút, nhiệm vụ làm slide bảo vệ + viết đáp án 8 câu hỏi phản biện vào buổi lab tối nay. Hôm qua (Day 58) đã viết xong Kết luận và Hướng phát triển: A là cấu hình cuối, 49% VMLU với 3,36 kWh, 6 hướng đi tiếp xếp theo tác động / chi phí. Hôm nay không viết thêm phần nào của báo cáo — hôm nay biến báo cáo thành một buổi bảo vệ: <strong>10 slide trong 15 phút, và 8 câu hỏi hội đồng chắc chắn sẽ hỏi, kèm đáp án đã chuẩn bị sẵn bằng đúng số đã khóa</strong>. Mọi con số dưới đây lấy từ bảng đã khóa Ngày 53, không thêm, không bớt, không bịa.</p>
+
+<img class="hero" src="img/hero59.webp" alt="Người thuyết trình bảo vệ luận văn trước hội đồng, màn hình lớn phía sau hiện biểu đồ hiệu quả năng lượng màu vàng trên nền xanh navy">
+<p class="cap">Bảo vệ không phải là đọc lại báo cáo. Bảo vệ là chứng minh bạn hiểu rõ từng con số của mình — và biết nó dừng ở đâu.</p>
+
+<p>Một buổi bảo vệ tốt không được quyết định bởi báo cáo dày bao nhiêu, mà bởi 15 phút đầu tiên: hội đồng có hiểu đề tài này chứng tỏ điều gì không, và 15 phút hỏi đáp sau đó: người trình bày có trả lời được bằng số liệu của chính mình không. Với đề tài này, câu chuyện chỉ có một dòng duy nhất, và mọi slide, mọi câu trả lời đều phải quay về dòng đó: <strong>mô hình nhỏ A đạt 49% VMLU với 3,36 kWh — train to hơn chỉ hơn 2 điểm mà tốn gấp 4,2 lần điện — nên quy tắc dừng train ở điểm gập là đóng góp thực tiễn của đề tài</strong>.</p>
+
+<h2>🎯 Mục tiêu buổi học</h2>
+<ul>
+<li>Dựng được dàn 10 slide bảo vệ trong 15 phút: mỗi slide 1 ý chính, đúng 1 con số khóa, không slide nào đọc lại báo cáo.</li>
+<li>Viết được đáp án cho 8 câu hỏi phản biện chắc chắn gặp — mỗi đáp án trả lời bằng đúng số đã khóa Ngày 53, kèm giới hạn đã thừa nhận ở Day 57.</li>
+<li>Rà soát xong phần cuối báo cáo trước khi nộp: danh mục tài liệu tham khảo khớp hai chiều + phụ lục (bảng E0–E5, log train, link repo).</li>
+</ul>
+
+<h2>1. Dàn 10 slide — 15 phút, mỗi slide 1 ý</h2>
+<p>Quy tắc vàng của slide bảo vệ: <strong>một slide, một ý, một con số</strong>. Slide nào có hai ý thì tách làm hai; slide nào không có con số thì xem lại — có phải slide đó chỉ là lời nói suông không. 10 slide dưới đây chia 15 phút thành 3 chặng: mở đầu 3 phút, bằng chứng 8 phút, kết thúc 4 phút.</p>
+
+<svg width="680" height="330" viewBox="0 0 680 330" role="img" aria-label="Sơ đồ 10 slide bảo vệ chia 3 chặng: mở đầu, bằng chứng, kết thúc">
+<rect x="40" y="20" width="600" height="60" rx="10" fill="#16224a" stroke="#f5c542" stroke-width="2"/>
+<text x="340" y="48" fill="#f5c542" font-size="16" font-weight="bold" text-anchor="middle">MỞ ĐẦU — 3 phút: slide 1–3</text>
+<text x="340" y="70" fill="#93a0bd" font-size="13.5" text-anchor="middle">Vấn đề • 3 câu hỏi nghiên cứu • Phương pháp (D/N = 20)</text>
+<rect x="40" y="100" width="600" height="90" rx="10" fill="#16224a" stroke="#67e8f9" stroke-width="2"/>
+<text x="340" y="128" fill="#67e8f9" font-size="16" font-weight="bold" text-anchor="middle">BẰNG CHỨNG — 8 phút: slide 4–7</text>
+<text x="340" y="152" fill="#e8edf7" font-size="13.5" text-anchor="middle">Frontier bão hòa • A 49% / 3,36 kWh • PPL + VMLU • Điện năng</text>
+<text x="340" y="174" fill="#93a0bd" font-size="13.5" text-anchor="middle">Slide 6 là slide quan trọng nhất — đường frontier nằm ngang</text>
+<rect x="40" y="210" width="600" height="60" rx="10" fill="#16224a" stroke="#4ade80" stroke-width="2"/>
+<text x="340" y="238" fill="#4ade80" font-size="16" font-weight="bold" text-anchor="middle">KẾT THÚC — 4 phút: slide 8–10</text>
+<text x="340" y="260" fill="#93a0bd" font-size="13.5" text-anchor="middle">Hạn chế (thành thật) • Hướng phát triển • Câu kết: quy tắc điểm gập</text>
+<text x="340" y="310" fill="#93a0bd" font-size="14" text-anchor="middle">Không slide cảm ơn dài — câu kết là quy tắc, không phải lời chào</text>
+</svg>
+
+<table>
+<tr><th>Slide</th><th>Ý chính (1 dòng)</th><th>Con số khóa duy nhất</th><th>Thời gian</th></tr>
+<tr><td class="num">1</td><td><strong>Tiêu đề + câu chuyện 1 dòng:</strong> mô hình nhỏ thắng về điện</td><td class="num">A: 49% VMLU, 3,36 kWh</td><td class="num">1 phút</td></tr>
+<tr><td class="num">2</td><td><strong>Vấn đề:</strong> ngôn ngữ ít tài nguyên, ngân sách điện giới hạn</td><td class="num">24 kWh toàn đề tài</td><td class="num">1 phút</td></tr>
+<tr><td class="num">3</td><td><strong>3 RQ + phương pháp:</strong> 3 cấu hình, giữ D/N = 20, chỉ đổi một thứ mỗi thí nghiệm</td><td class="num">D/N = 20</td><td class="num">1 phút</td></tr>
+<tr><td class="num">4</td><td><strong>Ma trận E0–E5:</strong> chạy rẻ trước, đắt sau</td><td class="num">~3 GPU-giờ</td><td class="num">1,5 phút</td></tr>
+<tr><td class="num">5</td><td><strong>Kết quả chính:</strong> bảng A / B / C</td><td class="num">A 49%, B 50%, C 51%</td><td class="num">2 phút</td></tr>
+<tr><td class="num">6</td><td><strong>Đường frontier bão hòa:</strong> C hơn 2 điểm, tốn gấp 4,2 lần điện</td><td class="num">0,19 điểm/kWh (C so với A)</td><td class="num">2,5 phút</td></tr>
+<tr><td class="num">7</td><td><strong>PPL + VMLU:</strong> lặp dữ liệu lợi ích giảm dần</td><td class="num">PPL A 7,8; C 7,1; ngưỡng ±0,6</td><td class="num">2 phút</td></tr>
+<tr><td class="num">8</td><td><strong>Hạn chế:</strong> nói thẳng 3 hạn chế lớn nhất</td><td class="num">Chỉ Wikipedia; 1 GPU; tới 37M</td><td class="num">1,5 phút</td></tr>
+<tr><td class="num">9</td><td><strong>Hướng phát triển:</strong> 2 hướng rẻ làm trước</td><td class="num">Ablation + tokenizer 8k/16k</td><td class="num">1,5 phút</td></tr>
+<tr><td class="num">10</td><td><strong>Câu kết:</strong> quy tắc dừng train ở điểm gập</td><td class="num">14,6 điểm/kWh (A)</td><td class="num">1 phút</td></tr>
+</table>
+
+<p><strong>Vì sao slide 6 là slide quan trọng nhất?</strong> Vì nó là slide duy nhất hội đồng sẽ nhớ sau khi buổi bảo vệ kết thúc: một đường cong đi lên rồi nằm ngang — trục ngang là điện năng, trục dọc là VMLU — và điểm A nằm đúng chỗ đường cong bắt đầu gập. Nói slide này trong 2,5 phút, chậm rãi, chỉ vào điểm gập bằng tay: "từ A sang C, thêm 10,64 kWh mà chỉ thêm 2 điểm — 0,19 điểm trên mỗi kWh, so với 6,5 điểm trên mỗi kWh ở đoạn đầu". Một slide vẽ được điểm gập rõ ràng đáng giá hơn ba slide bảng số.</p>
+
+<div class="card warn">
+<p style="margin-top:0;"><strong>⛔ 3 lỗi slide hay gặp — và cách tránh:</strong></p>
+<ul>
+<li><strong>Nhồi chữ:</strong> slide đầy chữ là slide người trình bày đọc lại — hội đồng đọc nhanh hơn bạn nói. Mỗi slide tối đa 6 dòng ngắn, còn lại nói bằng miệng.</li>
+<li><strong>Bảng số không có điểm nhấn:</strong> bảng A/B/C phải tô vàng đúng ô A (49% / 3,36 kWh) — mắt hội đồng phải rơi vào đó trong 2 giây đầu tiên nhìn bảng.</li>
+<li><strong>Giấu hạn chế ở slide cuối:</strong> hạn chế nói ở slide 8, trước Hướng phát triển — người tự nói hạn chế của mình trước thì hội đồng không còn gì để "bắt lỗi", chỉ còn hỏi sâu.</li>
+</ul>
+</div>
+
+<h2>2. Tám câu hỏi phản biện — và đáp án bằng số khóa</h2>
+<p>Hội đồng không hỏi những gì bạn đã viết rõ — họ hỏi những gì bạn <em>chưa</em> viết, hoặc viết mà chưa chứng minh. Tám câu dưới đây là những câu chắc chắn gặp với đề tài này, xếp theo độ khó tăng dần. Mỗi đáp án có 2 phần: <strong>trả lời bằng số khóa</strong>, rồi <strong>thừa nhận giới hạn</strong> — câu trả lời không có giới hạn là câu trả lời hội đồng không tin.</p>
+
+<table>
+<tr><th>#</th><th>Câu hỏi phản biện</th><th>Đáp án (số khóa + giới hạn)</th></tr>
+<tr><td class="num">1</td><td>Tại sao chỉ train tới 37M? Sao không train mô hình lớn hơn?</td><td>Đường frontier đã nằm ngang ở C: thêm 10,64 kWh chỉ thêm 2 điểm VMLU. Giới hạn: đúng là chưa kiểm chứng trên 100M — đó là hướng 6, cần thêm ngân sách.</td></tr>
+<tr><td class="num">2</td><td>PPL của C chỉ hơn A 0,7 — có ý nghĩa không, hay chỉ là nhiễu?</td><td>Vừa vượt ngưỡng nhiễu ±0,6 nên có ý nghĩa, nhưng sát ngưỡng — vì vậy Kết luận không phóng đại: chỉ nói "lợi ích giảm dần", không nói "C tốt hơn hẳn".</td></tr>
+<tr><td class="num">3</td><td>VMLU của A là 49%, nhưng điểm toán của A chỉ 32% — mô hình có yếu toán không?</td><td>Đúng, A yếu toán — đã ghi trong Thảo luận. Điểm trung bình 49% không che được điểm toán 32%; đó là lý do hướng 5 thêm dữ liệu đời thường.</td></tr>
+<tr><td class="num">4</td><td>Tại sao không ablation khử trùng lặp ngay từ đầu?</td><td>Vì ngân sách 24 kWh chỉ đủ cho ma trận chính E0–E5 chạy rẻ trước đắt sau. Ablation là hướng 1, làm trước trong giai đoạn tiếp theo — chạy lại A, không cần mô hình lớn hơn.</td></tr>
+<tr><td class="num">5</td><td>Chỉ train trên Wikipedia — kết quả có áp dụng cho văn bản đời thường không?</td><td>Chưa chứng minh được — đã ghi là hạn chế Day 57. Hướng 5 trộn 20% văn bản đời thường rồi train lại A để kiểm tra, chưa làm trong đề tài này.</td></tr>
+<tr><td class="num">6</td><td>Chinchilla tính cho mô hình lớn — áp vào 10M có hợp lý không?</td><td>Đây chính là RQ1, và đáp án là có: cả ba cấu hình giữ D/N = 20, điểm gập xuất hiện đúng vùng tối ưu — luật mở rộng vẫn đứng ở quy mô nhỏ cho tiếng Việt.</td></tr>
+<tr><td class="num">7</td><td>Đo điện năng bằng cách nào? Con số 3,36 kWh có tin được không?</td><td>Đo công suất GPU trong suốt quá trình train rồi nhân thời gian; phương pháp ghi ở Phương pháp Day 55, log train đầy đủ trong phụ lục. Giới hạn: chưa đo điện lúc suy luận — hướng 3.</td></tr>
+<tr><td class="num">8</td><td>Đóng góp thực sự của đề tài là gì — mô hình mới, hay chỉ là một quy tắc?</td><td>Một quy tắc đo được: dừng train ở điểm gập. Đề tài không tạo mô hình mới — nó chứng minh bằng số liệu rằng với ngân sách điện giới hạn, train to hơn là lựa chọn sai, và quy tắc đó dùng được ngay.</td></tr>
+</table>
+
+<p><strong>Mẹo trả lời câu khó:</strong> khi không biết đáp án, đừng bịa số — nói "chưa đo trong đề tài này, nhưng hướng kiểm chứng là..." rồi chỉ đúng hướng phát triển tương ứng. Câu 4, 5, 7 đều có thể trả lời theo mẫu này, và hội đồng đánh giá cao câu trả lời thành thật hơn một con số bịa ra rồi bị hỏi xoáy thêm ba câu nữa.</p>
+
+<h2>3. Rà soát cuối báo cáo — tài liệu tham khảo + phụ lục</h2>
+<p>Trước khi nộp, báo cáo còn hai phần cuối cần khóa lại: danh mục tài liệu tham khảo và phụ lục. Cả hai đều không phải phần "cho có" — hội đồng kiểm tra danh mục để biết người viết có đọc thật tài liệu mình trích, và mở phụ lục để kiểm tra lại số liệu khi nghi ngờ.</p>
+
+<p><strong>Tài liệu tham khảo — kiểm tra khớp hai chiều lần cuối.</strong> Mở danh mục, đếm số mục, rồi tìm từng mục trong thân bài: mục nào không tìm thấy thì hoặc trích thêm một câu, hoặc bỏ khỏi danh mục. Bốn nguồn lõi phải có mặt, đúng vai trò đã ghi ở Day 58:</p>
+
+<table>
+<tr><th>Nguồn</th><th>Vai trò trong báo cáo</th><th>Đã trích ở</th></tr>
+<tr><td>Hoffmann và cộng sự (2022) — Chinchilla</td><td>Căn cứ chọn tỉ lệ D/N = 20</td><td>Phương pháp, Thảo luận, Kết luận RQ1</td></tr>
+<tr><td>Muennighoff và cộng sự (2023) — lặp dữ liệu có giới hạn</td><td>Giải thích lợi ích giảm dần của epoch 2–3</td><td>Phương pháp, Thảo luận, Kết luận RQ2</td></tr>
+<tr><td>Lee và cộng sự (2022) — khử trùng lặp</td><td>Hướng phát triển 1 — chưa kiểm chứng, không phải kết luận</td><td>Thảo luận, Hướng phát triển</td></tr>
+<tr><td>VMLU — bộ đo kiến thức tiếng Việt</td><td>Thước đo chính: A 49%, C 51%, toán A 32%</td><td>Kết quả, Thảo luận, Kết luận</td></tr>
+</table>
+
+<p><strong>Phụ lục — 3 mục bắt buộc, không thêm mục trang trí:</strong></p>
+<ol>
+<li><strong>Bảng E0–E5 đầy đủ:</strong> toàn bộ ma trận thí nghiệm — cấu hình, token, epoch, PPL, VMLU, điện năng — để hội đồng kiểm tra lại mọi con số trong Kết quả.</li>
+<li><strong>Log train + phương pháp đo điện:</strong> lệnh train, thời gian chạy từng cấu hình (A ~8 phút, B ~50 phút, C ~110 phút), cách đo công suất GPU — để câu hỏi 7 có bằng chứng đi kèm.</li>
+<li><strong>Link repo code:</strong> <code>github.com/manhdauvn09-manhds/LLMBeginer</code> — toàn bộ code train, đánh giá và bài học 60 ngày — hội đồng mở ra là chạy lại được.</li>
+</ol>
+
+<div class="card">
+<p style="margin-top:0;"><strong>✅ Checklist rà soát toàn bộ trước khi nộp (đọc to từng dòng, tích từng ô):</strong></p>
+<ul class="check">
+<li>Mọi con số trong Kết luận đều đã xuất hiện ở Kết quả (A 49%, PPL 7,8, 3,36 kWh; C 51%, PPL 7,1, 14 kWh; ngưỡng ±1 / ±0,6; D/N = 20).</li>
+<li>Không còn câu nào khẳng định Lee "chắc chắn cải thiện" — chỉ còn "cần kiểm chứng" ở Hướng phát triển.</li>
+<li>Danh mục khớp hai chiều: 4 nguồn lõi đều được trích, không mục mồ côi.</li>
+<li>Phụ lục đủ 3 mục: bảng E0–E5, log train + đo điện, link repo.</li>
+<li>Slide 6 vẽ rõ điểm gập; bảng A/B/C tô vàng ô A; hạn chế ở slide 8, không giấu cuối.</li>
+<li>8 đáp án phản biện đã viết ra giấy, mỗi đáp án có số khóa + giới hạn.</li>
+</ul>
+</div>
+
+<div class="card energy">
+<h2 style="margin-top:0;border:none;">⚡ Góc tiết kiệm năng lượng</h2>
+<p>Slide 6 — đường frontier bão hòa — chính là slide tiết kiệm năng lượng của buổi bảo vệ: một hình duy nhất nói thay cho cả đề tài. Từ A sang C, thêm 10,64 kWh mà chỉ thêm 2 điểm VMLU — 0,19 điểm trên mỗi kWh, so với 6,5 điểm trên mỗi kWh ở đoạn đầu. Khi hội đồng hỏi "đề tài này liên quan gì tới tiết kiệm năng lượng?", đừng trả lời bằng định nghĩa — chỉ vào điểm gập trên slide 6 và nói: "điểm này là nơi train thêm bắt đầu đốt điện không sinh đáp án mới". Và câu kết của buổi bảo vệ — quy tắc dừng train ở điểm gập — là thứ người nghe mang về được, không cần đọc lại báo cáo. Tiết kiệm năng lượng, tới ngày 59, không còn là một mục riêng trong báo cáo — nó là câu chuyện của cả buổi bảo vệ.</p>
+</div>
+
+<h2>4. Nhiệm vụ hôm nay</h2>
+<p>Buổi lab tối nay (account khác phụ trách) làm 3 việc, theo đúng thứ tự:</p>
+<ol>
+<li><strong>Làm 10 slide bảo vệ</strong> theo dàn mục 1: mỗi slide 1 ý + 1 con số khóa; slide 6 vẽ đường frontier với điểm gập tô vàng; tập nói 15 phút, bấm giờ từng chặng (3 – 8 – 4 phút).</li>
+<li><strong>Viết đáp án 8 câu hỏi phản biện</strong> theo bảng mục 2, mỗi đáp án 2–3 câu: số khóa trước, giới hạn sau. Đọc to từng đáp án một lần — đáp án nào dài quá 30 giây nói thì cắt ngắn.</li>
+<li><strong>Rà soát toàn bộ báo cáo</strong> theo checklist mục 3: khớp hai chiều danh mục 4 nguồn, phụ lục đủ 3 mục, gạch bỏ mọi con số mới / khẳng định mới còn sót.</li>
+</ol>
+<p>Trước khi làm, mở lại Kết quả Day 56 + Kết luận Day 58 đặt cạnh màn hình — mọi con số trong slide và đáp án phải khớp từng chữ số với hai phần đó. Ngày mai, ngày 60, là ngày cuối: tổng duyệt toàn bộ + tập bảo vệ thử một lượt từ đầu tới cuối, rồi nộp báo cáo.</p>
+
+<h2>📝 Tóm tắt</h2>
+<ul class="check">
+<li>10 slide, 15 phút, 3 chặng (3 – 8 – 4): slide 6 đường frontier bão hòa là slide quan trọng nhất — điểm gập A, 0,19 điểm/kWh từ A sang C.</li>
+<li>8 câu hỏi phản biện chắc chắn gặp — đáp án nào cũng có 2 phần: số khóa + giới hạn đã thừa nhận; không biết thì nói "chưa đo, hướng kiểm chứng là..." thay vì bịa số.</li>
+<li>Rà soát cuối: danh mục khớp hai chiều (4 nguồn lõi: Chinchilla, Muennighoff, Lee, VMLU); phụ lục đủ 3 mục (bảng E0–E5, log train + đo điện, link repo).</li>
+<li>Nhiệm vụ tối nay: làm 10 slide + tập nói 15 phút bấm giờ, viết 8 đáp án phản biện, rà checklist 6 ô trước khi nộp.</li>
+</ul>
+
+<p><a class="btn" href="Day59_quiz.html">📝 Làm quiz tự đánh giá →</a> <a class="btn" href="Day59_video.mp4">🎬 Xem video giới thiệu →</a></p>
+<p class="sub">Phase 2 — Tiny Vietnamese LM • Ngày 59/60 • Ngày mai (60): tổng duyệt toàn bộ + tập bảo vệ thử, rồi nộp báo cáo.</p>
+
+</div>
+</body>
+</html>
