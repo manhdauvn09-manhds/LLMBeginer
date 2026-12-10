@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 60 — Tổng duyệt bảo vệ thử có bấm giờ + Checklist nộp báo cáo</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.75;font-size:16.5px;}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:27px;line-height:1.3;margin:8px 0 6px;}
+h2{font-size:21px;color:var(--gold);margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px;}
+h3{font-size:18px;color:var(--cyan);margin:22px 0 6px;}
+p{margin:10px 0;}
+.sub{color:var(--muted);}
+.hero{width:100%;border-radius:14px;border:1px solid var(--line);margin:14px 0 6px;}
+.cap{color:var(--muted);font-size:14px;text-align:center;margin:0 0 14px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;}
+.card.energy{border-left:5px solid var(--gold);background:#1a1607;}
+.warn{border-left:5px solid var(--red);background:#2a1218;}
+.good{border-left:5px solid var(--green);background:#0f2233;}
+.formula{background:#0a1428;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;text-align:center;font-size:19px;overflow-x:auto;}
+.formula small{display:block;font-size:14px;color:var(--muted);margin-top:6px;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;}
+th{background:#16224a;color:var(--gold);}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;}
+ul,ol{margin:8px 0 8px 22px;padding:0;}
+li{margin:6px 0;}
+code{background:#1a2447;padding:2px 7px;border-radius:6px;font-size:15px;}
+a{color:var(--cyan);}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;text-decoration:none;margin:10px 8px 0 0;}
+.tag{display:inline-block;background:#1a2447;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13.5px;color:var(--muted);margin:2px 4px 2px 0;}
+svg{display:block;margin:14px auto;max-width:100%;}
+.check{list-style:none;margin:8px 0 8px 0;padding:0;}
+.check li{margin:8px 0;padding-left:28px;position:relative;}
+.check li::before{content:"☐";position:absolute;left:0;top:0;color:var(--gold);font-size:18px;}
+blockquote{border-left:4px solid var(--cyan);margin:14px 0;padding:10px 16px;background:#0d1a30;font-style:italic;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="sub">Phase 2 — Đề tài Tiny Vietnamese LM &bull; Ngày 60 / 60 &bull; Ngày cuối khóa — tổng duyệt bảo vệ thử + nộp báo cáo — <strong>không code mới, không train thêm, không viết thêm</strong></p>
+
+<h1>Ngày 60 — Tổng duyệt bảo vệ thử có bấm giờ + Checklist nộp báo cáo</h1>
+<p class="sub">Advisor buổi sáng — đọc ~12 phút. Hôm qua (Day 59) đã dựng dàn 10 slide trong 15 phút, viết đáp án 8 câu hỏi phản biện và rà soát danh mục + phụ lục. Hôm nay là ngày cuối của khóa 60 ngày: <strong>không thêm nội dung mới nào nữa</strong> — chỉ chạy thử một lượt bảo vệ trọn vẹn có bấm giờ như thật, sửa đúng những chỗ vấp, rồi khóa gói nộp báo cáo theo checklist. Mọi con số vẫn là số đã khóa Ngày 53: A đạt 49% VMLU, PPL 7,8 với 3,36 kWh; C hơn 2 điểm mà tốn gấp 4,2 lần điện.</p>
+
+<img class="hero" src="img/hero60.webp" alt="Người thuyết trình đứng tự tin tại bục bảo vệ, màn hình lớn phía sau hiện đường cong vàng đi lên rồi nằm ngang tại điểm gập, đồng hồ bấm giờ và chồng báo cáo đóng quyển trên bàn">
+<p class="cap">Ngày cuối không phải để học thêm. Ngày cuối là để chứng minh 60 ngày qua đã thành một câu chuyện kể được trong 15 phút.</p>
+
+<p>Một buổi tổng duyệt tốt có đúng một mục đích: <strong>phát hiện chỗ vấp hôm nay, thay vì phát hiện trước hội đồng</strong>. Vì vậy hôm nay không sửa slide cho đẹp hơn, không viết lại đoạn nào của báo cáo — chỉ đo ba thứ: nói có đúng 15 phút không, trả lời 8 câu phản biện có gọn trong 30 giây mỗi câu không, và gói nộp có đủ từng mục trong checklist không. Ba thứ đó đạt là nộp.</p>
+
+<h2>🎯 Mục tiêu buổi học</h2>
+<ul>
+<li>Chạy được 1 lượt bảo vệ thử trọn vẹn có bấm giờ: 15 phút trình bày (3 – 8 – 4) + 15 phút hỏi đáp 8 câu, ghi lại đúng chỗ vấp và thời gian từng chặng.</li>
+<li>Khóa được gói nộp báo cáo theo checklist: bản báo cáo cuối, 10 slide, phụ lục 3 mục, link repo — kiểm tra mở được từng file trước khi nộp.</li>
+<li>Đóng khóa 60 ngày bằng một bản tổng kết ngắn: đã học gì, đã chứng minh gì, và bước tiếp theo là gì.</li>
+</ul>
+
+<h2>1. Tổng duyệt một lượt — bấm giờ như thật</h2>
+<p>Quy tắc của buổi tổng duyệt: <strong>không dừng giữa chừng để sửa</strong>. Nói vấp thì ghi lại rồi nói tiếp — hội đồng thật cũng không cho dừng. Chỉ sau khi hết lượt mới quay lại sửa đúng những chỗ đã ghi. Ba chặng trình bày giữ nguyên mốc Day 59:</p>
+
+<svg width="680" height="330" viewBox="0 0 680 330" role="img" aria-label="Sơ đồ tổng duyệt bảo vệ thử: 15 phút trình bày chia 3 chặng và 15 phút hỏi đáp">
+<rect x="40" y="20" width="600" height="56" rx="10" fill="#16224a" stroke="#f5c542" stroke-width="2"/>
+<text x="340" y="46" fill="#f5c542" font-size="16" font-weight="bold" text-anchor="middle">TRÌNH BÀY 15 PHÚT — 10 slide, 3 chặng 3 – 8 – 4</text>
+<text x="340" y="66" fill="#93a0bd" font-size="13.5" text-anchor="middle">Slide 6 (điểm gập) nói chậm nhất: 2,5 phút</text>
+<rect x="40" y="96" width="600" height="56" rx="10" fill="#16224a" stroke="#67e8f9" stroke-width="2"/>
+<text x="340" y="122" fill="#67e8f9" font-size="16" font-weight="bold" text-anchor="middle">HỎI ĐÁP 15 PHÚT — 8 câu phản biện</text>
+<text x="340" y="142" fill="#93a0bd" font-size="13.5" text-anchor="middle">Mỗi đáp án ≤ 30 giây: số khóa trước, giới hạn sau</text>
+<rect x="40" y="172" width="600" height="56" rx="10" fill="#16224a" stroke="#4ade80" stroke-width="2"/>
+<text x="340" y="198" fill="#4ade80" font-size="16" font-weight="bold" text-anchor="middle">GHI LẠI — chỗ vấp + thời gian từng chặng</text>
+<text x="340" y="218" fill="#93a0bd" font-size="13.5" text-anchor="middle">Chỉ sửa chỗ đã ghi, không sửa lan</text>
+<text x="340" y="272" fill="#e8edf7" font-size="15" text-anchor="middle">Đạt = 15 ± 1 phút trình bày, không câu nào quá 30 giây</text>
+<text x="340" y="300" fill="#93a0bd" font-size="14" text-anchor="middle">Quá giờ ở chặng nào thì cắt đúng chặng đó — không nói nhanh hơn</text>
+</svg>
+
+<table>
+<tr><th>Mốc</th><th>Việc làm</th><th>Đạt khi</th></tr>
+<tr><td class="num">0:00–3:00</td><td>Slide 1–3: câu chuyện một dòng, vấn đề, 3 RQ + D/N = 20</td><td class="num">Hết slide 3 trước phút 3</td></tr>
+<tr><td class="num">3:00–11:00</td><td>Slide 4–7: ma trận E0–E5, bảng A/B/C, frontier điểm gập, PPL + VMLU</td><td class="num">Slide 6 đủ 2,5 phút, không lướt</td></tr>
+<tr><td class="num">11:00–15:00</td><td>Slide 8–10: hạn chế, hướng phát triển, câu kết quy tắc điểm gập</td><td class="num">Câu kết nói xong trước phút 15</td></tr>
+<tr><td class="num">15:00–30:00</td><td>8 câu phản biện Day 59, đọc câu hỏi rồi trả lời ngay</td><td class="num">Mỗi đáp án ≤ 30 giây</td></tr>
+</table>
+
+<div class="card warn">
+<p style="margin-top:0;"><strong>⛔ Ba lỗi tổng duyệt hay gặp — và cách tránh:</strong></p>
+<ul>
+<li><strong>Dừng lại sửa giữa chừng:</strong> lượt chạy thử thành buổi sửa slide, không đo được thời gian thật. Vấp chỗ nào ghi giấy chỗ đó, nói tiếp.</li>
+<li><strong>Nói nhanh hơn khi quá giờ:</strong> hội đồng nghe không kịp và tưởng người nói đang hoảng. Quá giờ chặng nào thì cắt một ý ở chặng đó.</li>
+<li><strong>Đáp án dài quá 30 giây:</strong> đáp án dài là đáp án chưa chắc. Cắt về đúng mẫu: một số khóa, một giới hạn, dừng.</li>
+</ul>
+</div>
+
+<h2>2. Checklist nộp báo cáo — khóa gói nộp</h2>
+<p>Nộp báo cáo là việc hành chính, và việc hành chính chỉ hỏng vì thiếu một mục nhỏ. Khóa gói nộp theo đúng checklist dưới đây, mở thử từng file trước khi nộp — file không mở được coi như chưa nộp.</p>
+
+<div class="card">
+<p style="margin-top:0;"><strong>✅ Checklist gói nộp (tích từng ô, mở thử từng file):</strong></p>
+<ul class="check">
+<li>Bản báo cáo cuối: đủ 5 phần (Giới thiệu, Phương pháp, Kết quả, Thảo luận, Kết luận) + danh mục khớp hai chiều + phụ lục 3 mục; mọi số khớp bảng khóa Ngày 53.</li>
+<li>10 slide bảo vệ: slide 6 vẽ rõ điểm gập, bảng A/B/C tô vàng ô A (49% / 3,36 kWh), hạn chế ở slide 8.</li>
+<li>Phụ lục đủ 3 mục: bảng E0–E5, log train + cách đo điện (A ~8 phút, B ~50 phút, C ~110 phút), link repo.</li>
+<li>Repo mở được: <code>github.com/manhdauvn09-manhds/LLMBeginer</code> — code train, đánh giá và bài học 60 ngày đều có mặt.</li>
+<li>8 đáp án phản biện đã in ra giấy, mang theo vào phòng bảo vệ.</li>
+<li>Sao lưu gói nộp ở hai nơi khác nhau trước khi nộp — mất file ngày cuối là lỗi không sửa được.</li>
+</ul>
+</div>
+
+<p><strong>Thứ tự làm hôm nay:</strong> tổng duyệt trước, khóa gói nộp sau. Lý do đơn giản: nếu tổng duyệt phát hiện một con số nói sai, còn kịp sửa slide; nếu khóa gói nộp trước rồi mới phát hiện, phải mở gói ra làm lại. Và nguyên tắc cuối cùng của ngày 60: <strong>không thêm số mới, không thêm khẳng định mới</strong> — mọi thứ nộp đi đều đã được kiểm chứng từ Ngày 53 tới Day 59.</p>
+
+<h2>3. Nhìn lại 60 ngày — và bước tiếp theo</h2>
+<p>Khóa này bắt đầu bằng một câu hỏi thực tế: tự code và train được một mô hình ngôn ngữ tiếng Việt nhỏ, tiết kiệm điện, thì làm thế nào. Sáu mươi ngày sau, câu trả lời không còn là lý thuyết — nó là một đề tài đã chạy thật:</p>
+
+<table>
+<tr><th>Chặng</th><th>Đã làm được</th><th>Bằng chứng</th></tr>
+<tr><td>Ngày 1–30: học LLM</td><td>Tự code transformer, tokenizer BPE, vòng train và đánh giá từ số 0</td><td>30 bài học + bài thực hành trên repo</td></tr>
+<tr><td>Ngày 31–44: đề tài</td><td>Chốt Tiny Vietnamese LM, 3 câu hỏi nghiên cứu, đề cương + baseline</td><td>Ma trận thí nghiệm E0–E5, chạy rẻ trước đắt sau</td></tr>
+<tr><td>Ngày 45–53: thí nghiệm</td><td>Train 3 cấu hình A/B/C giữ D/N = 20, đo PPL, VMLU và điện năng</td><td>A: 49% VMLU, PPL 7,8, 3,36 kWh — cấu hình cuối</td></tr>
+<tr><td>Ngày 54–60: báo cáo</td><td>Viết báo cáo 5 phần, chuẩn bị slide + phản biện, tổng duyệt</td><td>Gói nộp hôm nay + buổi bảo vệ thử 30 phút</td></tr>
+</table>
+
+<p>Kết luận mang theo được sau khóa học chỉ có một câu: <strong>train tới điểm gập rồi dừng — từ A sang C thêm 10,64 kWh chỉ thêm 2 điểm VMLU, 0,19 điểm trên mỗi kWh so với 6,5 điểm ở đoạn đầu</strong>. Bước tiếp theo đã rõ từ Day 58: hướng 1 ablation khử trùng lặp và hướng 2 so tokenizer 8k/16k là hai việc rẻ làm trước, chạy lại cấu hình A, không cần mô hình lớn hơn. Khóa học kết thúc hôm nay; thói quen đo trước khi tin thì giữ lại.</p>
+
+<div class="card energy">
+<h2 style="margin-top:0;border:none;">⚡ Góc tiết kiệm năng lượng</h2>
+<p>Toàn bộ đề tài tốn khoảng 24 kWh điện cho mọi lần train — và chính con số đó là bài học tiết kiệm năng lượng lớn nhất của khóa: biết dừng đúng lúc rẻ hơn mọi mẹo tối ưu. Cấu hình A đạt 49% VMLU với 3,36 kWh; cấu hình C tốn 14 kWh, gấp 4,2 lần, để đổi lấy 2 điểm. Quy tắc điểm gập rút ra từ đó dùng được cho mọi bài toán train sau này: đo đường cong hiệu quả theo điện năng, tìm chỗ nó nằm ngang, và dừng ở đó. Tiết kiệm năng lượng không phải là train ít đi một cách mù quáng — là biết chính xác mỗi kWh thêm vào mua được bao nhiêu điểm, và ngừng mua khi giá quá đắt.</p>
+</div>
+
+<h2>4. Nhiệm vụ hôm nay</h2>
+<p>Ngày cuối làm đúng 3 việc, theo thứ tự:</p>
+<ol>
+<li><strong>Tổng duyệt 1 lượt 30 phút có bấm giờ:</strong> 15 phút trình bày 10 slide (3 – 8 – 4) + 15 phút trả lời 8 câu phản biện, không dừng giữa chừng; ghi lại chỗ vấp và thời gian từng chặng, chỉ sửa đúng chỗ đã ghi.</li>
+<li><strong>Khóa gói nộp theo checklist mục 2:</strong> mở thử từng file (báo cáo, slide, phụ lục, repo), in 8 đáp án phản biện, sao lưu gói nộp ở hai nơi, rồi nộp.</li>
+<li><strong>Viết 5 dòng tổng kết khóa học:</strong> đã học gì, đã chứng minh gì bằng số nào, bước tiếp theo là hướng 1 hay hướng 2 — dán vào đầu repo như lời mở đầu cho chặng sau.</li>
+</ol>
+<p>Không code mới, không train thêm, không viết thêm phần nào của báo cáo. Nếu tổng duyệt đạt 15 ± 1 phút và không đáp án nào quá 30 giây, buổi bảo vệ thật chỉ còn là làm lại đúng lượt chạy thử này trước hội đồng.</p>
+
+<h2>📝 Tóm tắt</h2>
+<ul class="check">
+<li>Tổng duyệt 30 phút có bấm giờ: 15 phút trình bày (3 – 8 – 4, slide 6 điểm gập nói 2,5 phút) + 15 phút hỏi đáp 8 câu, mỗi đáp án ≤ 30 giây; không dừng giữa chừng, chỉ sửa chỗ đã ghi.</li>
+<li>Khóa gói nộp theo checklist 6 ô: báo cáo 5 phần + danh mục khớp hai chiều, 10 slide, phụ lục 3 mục, repo mở được, 8 đáp án in giấy, sao lưu hai nơi.</li>
+<li>60 ngày khép lại bằng một quy tắc đo được: dừng train ở điểm gập — A 49% VMLU với 3,36 kWh, C hơn 2 điểm mà tốn gấp 4,2 lần điện.</li>
+<li>Bước tiếp theo: hướng 1 ablation khử trùng lặp, hướng 2 tokenizer 8k/16k — chạy lại cấu hình A, rẻ trước đắt sau như đã làm suốt đề tài.</li>
+</ul>
+
+<p><a class="btn" href="Day60_quiz.html">📝 Làm quiz tự đánh giá →</a> <a class="btn" href="Day60_video.mp4">🎬 Xem video giới thiệu →</a></p>
+<p class="sub">Phase 2 — Tiny Vietnamese LM • Ngày 60/60 • Ngày cuối khóa: tổng duyệt bảo vệ thử + nộp báo cáo. Chúc mừng đã đi hết 60 ngày!</p>
+
+</div>
+</body>
+</html>

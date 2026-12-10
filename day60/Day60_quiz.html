@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 60 Quiz — Tổng duyệt bảo vệ thử + Checklist nộp báo cáo</title>
+<style>
+:root{--bg:#0a0f1e;--card:#101830;--line:#22305a;--gold:#f5c542;--green:#4ade80;--red:#f87171;--cyan:#67e8f9;--text:#e8edf7;--muted:#93a0bd;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.7;font-size:16.5px;}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px;}
+h1{font-size:26px;line-height:1.3;margin:6px 0 8px;}
+.sub{color:var(--muted);}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;}
+.q h3{margin:0 0 10px;font-size:17px;color:var(--gold);}
+label{display:block;padding:8px 10px;border-radius:8px;cursor:pointer;margin:4px 0;}
+label:hover{background:#1a2447;}
+input{margin-right:8px;}
+.expl{display:none;margin-top:10px;padding:10px 14px;border-left:4px solid var(--green);background:#0f2233;border-radius:0 10px 10px 0;font-size:15.5px;}
+.expl.wrong{border-left-color:var(--red);background:#2a1218;}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:700;border-radius:10px;padding:12px 22px;border:none;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+.btn2{display:inline-block;background:#1a2447;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin:8px 8px 0 0;}
+#result{font-size:18px;font-weight:700;margin:16px 0 6px;}
+#copyBox{width:100%;background:#0a1428;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;}
+.note{color:var(--muted);font-size:14.5px;margin-top:14px;}
+a{color:var(--cyan);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📝 Day 60 Quiz — Tổng duyệt bảo vệ thử + Checklist nộp báo cáo</h1>
+<p class="sub">5 câu trắc nghiệm • Chọn đáp án rồi bấm "Nộp bài" để chấm điểm ngay trong file. File HTML này không tự gửi kết quả về được — làm xong bấm "Copy kết quả" rồi paste vào chat để trợ lý ghi điểm.</p>
+
+<div class="q" id="q1">
+<h3>Câu 1. Buổi tổng duyệt bảo vệ thử ngày cuối chạy thế nào cho đúng?</h3>
+<label><input type="radio" name="q1" value="A"> A. Nói tới đâu sửa tới đó — vấp chỗ nào dừng lại sửa ngay chỗ đó cho hoàn hảo rồi mới nói tiếp</label>
+<label><input type="radio" name="q1" value="B"> B. Chạy trọn 1 lượt không dừng: 15 phút trình bày 10 slide (3 – 8 – 4) + 15 phút hỏi đáp 8 câu, ghi lại chỗ vấp và thời gian từng chặng, hết lượt mới sửa đúng chỗ đã ghi</label>
+<label><input type="radio" name="q1" value="C"> C. Chỉ tập slide 6 thôi — slide quan trọng nhất đạt là cả buổi đạt, các slide còn lại tự trôi</label>
+<label><input type="radio" name="q1" value="D"> D. Đọc thầm slide trong đầu cho đỡ mệt — nói to hay đọc thầm cũng như nhau</label>
+<div class="expl" id="e1"><b>Đúng: B.</b> Tổng duyệt đo thời gian thật nên không được dừng giữa chừng; vấp thì ghi giấy, nói tiếp như trước hội đồng thật. A sai: dừng sửa làm mất mốc thời gian. C sai: quá giờ thường hỏng ở chặng khác, không phải slide 6. D sai: đọc thầm nhanh hơn nói to rất nhiều, không đo được gì.</div>
+</div>
+
+<div class="q" id="q2">
+<h3>Câu 2. Tổng duyệt bị quá giờ ở chặng bằng chứng (slide 4–7). Cách sửa đúng là gì?</h3>
+<label><input type="radio" name="q2" value="A"> A. Nói nhanh hơn ở mọi slide còn lại để bù thời gian</label>
+<label><input type="radio" name="q2" value="B"> B. Bỏ hẳn slide hạn chế (slide 8) cho kịp giờ</label>
+<label><input type="radio" name="q2" value="C"> C. Cắt một ý ở đúng chặng bị quá giờ — giữ nguyên tốc độ nói, giữ slide 6 đủ 2,5 phút và giữ hạn chế ở slide 8</label>
+<label><input type="radio" name="q2" value="D"> D. Xin hội đồng thêm 5 phút — bảo vệ tốt thì quá giờ một chút không sao</label>
+<div class="expl" id="e2"><b>Đúng: C.</b> Quá giờ chặng nào cắt ý chặng đó. A sai: nói nhanh làm hội đồng nghe không kịp. B sai: giấu hạn chế là lỗi Day 59 đã cảnh báo. D sai: mốc 15 phút là luật của buổi bảo vệ, không xin thêm được.</div>
+</div>
+
+<div class="q" id="q3">
+<h3>Câu 3. Checklist gói nộp báo cáo ngày cuối gồm những gì?</h3>
+<label><input type="radio" name="q3" value="A"> A. Chỉ cần file báo cáo — slide và phụ lục mang theo sau cũng được</label>
+<label><input type="radio" name="q3" value="B"> B. Báo cáo 5 phần + danh mục khớp hai chiều, 10 slide (slide 6 điểm gập, tô vàng ô A), phụ lục 3 mục, repo mở được, 8 đáp án in giấy, sao lưu gói nộp hai nơi — mở thử từng file trước khi nộp</label>
+<label><input type="radio" name="q3" value="C"> C. Báo cáo + một bản train thêm cấu hình D cho chắc, nộp kèm số mới nhất</label>
+<label><input type="radio" name="q3" value="D"> D. Gửi link repo là đủ — hội đồng tự vào xem mọi thứ trong đó</label>
+<div class="expl" id="e3"><b>Đúng: B.</b> Gói nộp đủ 6 ô và mở thử từng file; file không mở được coi như chưa nộp. A/D sai: thiếu mục là hỏng việc hành chính. C sai: ngày cuối không train thêm, không thêm số mới — mọi số đã khóa Ngày 53.</div>
+</div>
+
+<div class="q" id="q4">
+<h3>Câu 4. Kết luận cuối cùng của đề tài Tiny Vietnamese LM, nói trong một câu, là gì?</h3>
+<label><input type="radio" name="q4" value="A"> A. Mô hình càng lớn càng tốt — cứ train to nhất có thể trong ngân sách</label>
+<label><input type="radio" name="q4" value="B"> B. Tiếng Việt không train được mô hình ngôn ngữ nhỏ vì thiếu dữ liệu</label>
+<label><input type="radio" name="q4" value="C"> C. Chỉ cần dữ liệu Wikipedia là đủ cho mọi bài toán tiếng Việt</label>
+<label><input type="radio" name="q4" value="D"> D. Dừng train ở điểm gập: A đạt 49% VMLU với 3,36 kWh, C hơn 2 điểm mà tốn gấp 4,2 lần điện (0,19 điểm/kWh so với 6,5 điểm/kWh ở đoạn đầu) — train thêm sau điểm gập là đốt điện không sinh đáp án mới</label>
+<div class="expl" id="e4"><b>Đúng: D.</b> Đó là quy tắc đo được của đề tài, với đúng số khóa. A sai: chính số liệu bác bỏ — C đắt gấp 4,2 lần cho 2 điểm. B sai: A đã đạt 49% VMLU. C sai: chỉ Wikipedia là hạn chế đã thừa nhận, hướng 5 mới kiểm chứng văn bản đời thường.</div>
+</div>
+
+<div class="q" id="q5">
+<h3>Câu 5. Sau khi nộp báo cáo, hai bước tiếp theo rẻ và đúng thứ tự nhất là gì?</h3>
+<label><input type="radio" name="q5" value="A"> A. Train ngay mô hình 1 tỉ tham số để vượt qua C</label>
+<label><input type="radio" name="q5" value="B"> B. Hướng 1 ablation khử trùng lặp + hướng 2 so tokenizer 8k/16k — đều chạy lại cấu hình A, rẻ trước đắt sau</label>
+<label><input type="radio" name="q5" value="C"> C. Viết lại toàn bộ báo cáo bằng tiếng Anh trước khi làm gì khác</label>
+<label><input type="radio" name="q5" value="D"> D. Dừng hẳn — đề tài xong là không còn việc gì đáng làm nữa</label>
+<div class="expl" id="e5"><b>Đúng: B.</b> Hai hướng đầu Day 58 xếp theo tác động/chi phí, chạy lại A không cần mô hình lớn hơn. A sai: đi ngược kết luận điểm gập. C sai: dịch không kiểm chứng thêm điều gì. D sai: 6 hướng phát triển đã xếp sẵn, hai hướng rẻ làm trước.</div>
+</div>
+
+<button class="btn" onclick="grade()">Nộp bài</button>
+<button class="btn2" onclick="copyResult()">Copy kết quả</button>
+<div id="result"></div>
+<input id="copyBox" readonly value="Chưa có kết quả — hãy bấm Nộp bài trước.">
+<p class="note">💡 File HTML này không tự gửi kết quả về được. Sau khi bấm "Copy kết quả", paste chuỗi "Day60 Quiz: 1A 2B … — s/5" vào chat để trợ lý ghi điểm. Điểm dưới 70% (dưới 4/5) — xem lại phần tương ứng trong bài học rồi làm lại nhé.</p>
+<p><a href="Day60_lesson.html">← Quay lại bài học Ngày 60</a></p>
+
+<script>
+const answers = {q1:"B", q2:"C", q3:"B", q4:"D", q5:"B"};
+let resultStr = "";
+function grade(){
+  let score = 0; const letters = [];
+  for(let i=1;i<=5;i++){
+    const sel = document.querySelector('input[name="q'+i+'"]:checked');
+    const expl = document.getElementById('e'+i);
+    const letter = sel ? sel.value : "?";
+    letters.push(letter);
+    if(sel && sel.value === answers["q"+i]){ score++; expl.classList.remove("wrong"); }
+    else if(sel){ expl.classList.add("wrong"); }
+    expl.style.display = "block";
+  }
+  resultStr = "Day60 Quiz: " + letters.map((l,i)=>(i+1)+l).join(" ") + " — " + score + "/5";
+  document.getElementById("result").textContent = "🎯 Bạn được " + score + "/5 câu đúng." + (score<4 ? " Dưới 70% — xem lại phần tương ứng trong bài học rồi làm lại nhé." : " Đạt! Khóa 60 ngày khép lại — tổng duyệt, khóa gói nộp, rồi nộp báo cáo. Chúc mừng!");
+  document.getElementById("copyBox").value = resultStr;
+}
+function copyResult(){
+  const box = document.getElementById("copyBox");
+  if(!resultStr){ alert("Bạn chưa nộp bài — hãy chọn đáp án và bấm Nộp bài trước."); return; }
+  box.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(resultStr); }
+  else { document.execCommand("copy"); }
+  alert("Đã copy: " + resultStr);
+}
+</script>
+</div>
+</body>
+</html>
